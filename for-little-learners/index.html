@@ -112,6 +112,7 @@ var NUMBERS={'one':1,'two':1,'three':1,'four':1,'five':1,'six':1,'seven':1,'eigh
 var SHAPES={'circle':1,'square':1,'triangle':1,'rectangle':1,'star':1,'heart':1,'oval':1,'diamond':1};
 var FEELINGS={'happy':1,'sad':1,'angry':1,'scared':1,'silly':1,'sleepy':1,'surprised':1,'loved':1};
 var ANIMAL_PICS={'butterfly':'/images/learn/animal-butterfly.png','cat':'/images/learn/animal-cat.png','dog':'/images/learn/animal-dog.png','frog':'/images/learn/animal-frog.png','giraffe':'/images/learn/animal-giraffe.png','lion':'/images/learn/animal-lion.png','duck':'/images/didi.jpg','elephant':'/images/bamba.jpg','flamingo':'/images/fifi.jpg','monkey':'/images/momo.jpg','turtle':'/images/toto.jpg','zebra':'/images/zini.jpg'};
+var MYDAY={'wake up':'learn-myday-wake-up.mp3','breakfast':'learn-myday-breakfast.mp3','brush teeth':'learn-myday-brush-teeth.mp3','play':'learn-myday-play.mp3','lunch':'learn-myday-lunch.mp3','nap':'learn-myday-nap.mp3','story':'learn-myday-story.mp3','sleep':'learn-myday-sleep.mp3'};
 var KIND={'please':'kind-please.mp3','thank you':'kind-thank-you.mp3',"you're my friend":'kind-youre-my-friend.mp3','can i help you?':'kind-can-i-help-you.mp3',"i'm sorry":'kind-im-sorry.mp3','well done!':'kind-well-done.mp3','come and play!':'kind-come-and-play.mp3','i love you':'kind-i-love-you.mp3'};
 function sectionOf(el){
   var n=el;
@@ -145,6 +146,7 @@ function resolve(tile){
     if(sec==='shapes'&&SHAPES[key])return{audio:'learn-shapes-'+key+'.mp3'};
     if(sec==='animals'&&ANIMAL_PICS[key])return{audio:'learn-animals-'+key+'.mp3',pic:ANIMAL_PICS[key]};
     if(sec==='feelings'&&FEELINGS[key])return{audio:'learn-feelings-'+key+'.mp3',pic:'/images/learn/feeling-'+key+'.png'};
+    if(sec==='my-day'&&MYDAY[key])return{audio:MYDAY[key]};
     if(sec)return null;
     if(/^[A-Za-z]$/.test(sym)&&LETTER_WORDS[word])return{audio:'learn-letters-'+LETTER_WORDS[word]+'.mp3'};
     if(COLOURS[key]&&!LETTER_WORDS[key])return{audio:'learn-colours-'+key+'.mp3'};
@@ -152,6 +154,7 @@ function resolve(tile){
     if(SHAPES[key])return{audio:'learn-shapes-'+key+'.mp3'};
     if(FEELINGS[key])return{audio:'learn-feelings-'+key+'.mp3',pic:'/images/learn/feeling-'+key+'.png'};
     if(ANIMAL_PICS[key]&&!LETTER_WORDS[key])return{audio:'learn-animals-'+key+'.mp3',pic:ANIMAL_PICS[key]};
+    if(MYDAY[key])return{audio:MYDAY[key]};
     return null;
   }catch(e){return null;}
 }
