@@ -99,4 +99,116 @@ import * as route1 from "/assets/section-B9qXWu3z.js";
 };
   window.__reactRouterRouteModules = {"root":route0,"routes/section":route1};
 
-import("/assets/entry.client-Iv-QlHP8.js");</script><!--$--><script>window.__reactRouterContext.streamController.enqueue("[{\"_1\":2,\"_3\":-5,\"_4\":-5},\"loaderData\",{\"_5\":6,\"_7\":8},\"actionData\",\"errors\",\"root\",{\"_27\":28},\"routes/section\",{\"_9\":10},\"section\",{\"_11\":12,\"_13\":14,\"_15\":16,\"_17\":18,\"_19\":20,\"_21\":22,\"_23\":24,\"_25\":26},\"slug\",\"for-little-learners\",\"title\",\"For Little Learners\",\"eyebrow\",\"Every discovery counts\",\"description\",\"Tap and listen to colours, numbers, letters, animals, shapes and feelings — with tracing worksheets and a playful daily routine.\",\"icon\",\"sparkles\",\"tone\",\"green\",\"media\",\"Teeth-brushing video · loop-8\",\"detail\",\"Explore colours, numbers 1–10, letters A–Z, animals, shapes and feelings together. Print tracing worksheets and enjoy a playful routine checklist.\",\"origin\",\"https://bambaworldkids.com\"]\n");</script><!--$--><script>window.__reactRouterContext.streamController.close();</script><!--/$--><!--/$--></body></html>
+import("/assets/entry.client-Iv-QlHP8.js");</script><!--$--><script>window.__reactRouterContext.streamController.enqueue("[{\"_1\":2,\"_3\":-5,\"_4\":-5},\"loaderData\",{\"_5\":6,\"_7\":8},\"actionData\",\"errors\",\"root\",{\"_27\":28},\"routes/section\",{\"_9\":10},\"section\",{\"_11\":12,\"_13\":14,\"_15\":16,\"_17\":18,\"_19\":20,\"_21\":22,\"_23\":24,\"_25\":26},\"slug\",\"for-little-learners\",\"title\",\"For Little Learners\",\"eyebrow\",\"Every discovery counts\",\"description\",\"Tap and listen to colours, numbers, letters, animals, shapes and feelings — with tracing worksheets and a playful daily routine.\",\"icon\",\"sparkles\",\"tone\",\"green\",\"media\",\"Teeth-brushing video · loop-8\",\"detail\",\"Explore colours, numbers 1–10, letters A–Z, animals, shapes and feelings together. Print tracing worksheets and enjoy a playful routine checklist.\",\"origin\",\"https://bambaworldkids.com\"]\n");</script><!--$--><script>window.__reactRouterContext.streamController.close();</script><!--/$--><!--/$--><!-- bamba-learn-audio v1 -->
+<style>.bamba-learn-pic{display:block;width:64%;max-width:150px;border-radius:18px;margin:0 auto 6px}</style>
+<script>
+(function(){
+'use strict';
+function norm(s){return (s||'').replace(/\s+/g,' ').trim();}
+function keyOf(s){return norm(s).toLowerCase();}
+var LETTER_WORDS={'apple':'a','ball':'b','cat':'c','dog':'d','elephant':'e','fish':'f','giraffe':'g','hat':'h','ice cream':'i','juice':'j','kite':'k','lion':'l','monkey':'m','nose':'n','orange':'o','penguin':'p','queen':'q','rainbow':'r','sun':'s','turtle':'t','umbrella':'u','violin':'v','whale':'w','x-ray':'x','yellow':'y','zebra':'z'};
+var COLOURS={'red':1,'blue':1,'green':1,'yellow':1,'orange':1,'pink':1,'purple':1,'brown':1,'black':1,'white':1};
+var NUMBERS={'one':1,'two':1,'three':1,'four':1,'five':1,'six':1,'seven':1,'eight':1,'nine':1,'ten':1};
+var SHAPES={'circle':1,'square':1,'triangle':1,'rectangle':1,'star':1,'heart':1,'oval':1,'diamond':1};
+var FEELINGS={'happy':1,'sad':1,'angry':1,'scared':1,'silly':1,'sleepy':1,'surprised':1,'loved':1};
+var ANIMAL_PICS={'butterfly':'/images/learn/animal-butterfly.png','cat':'/images/learn/animal-cat.png','dog':'/images/learn/animal-dog.png','frog':'/images/learn/animal-frog.png','giraffe':'/images/learn/animal-giraffe.png','lion':'/images/learn/animal-lion.png','duck':'/images/didi.jpg','elephant':'/images/bamba.jpg','flamingo':'/images/fifi.jpg','monkey':'/images/momo.jpg','turtle':'/images/toto.jpg','zebra':'/images/zini.jpg'};
+var KIND={'please':'kind-please.mp3','thank you':'kind-thank-you.mp3',"you're my friend":'kind-youre-my-friend.mp3','can i help you?':'kind-can-i-help-you.mp3',"i'm sorry":'kind-im-sorry.mp3','well done!':'kind-well-done.mp3','come and play!':'kind-come-and-play.mp3','i love you':'kind-i-love-you.mp3'};
+function sectionOf(el){
+  var n=el;
+  while(n&&n.nodeType===1&&n!==document.documentElement){
+    if(n.querySelector){
+      var h=n.querySelector('h2[id$="-heading"]');
+      if(h)return h.id.replace(/-heading$/,'');
+    }
+    n=n.parentElement;
+  }
+  return '';
+}
+function tileLabel(tile){
+  var s=tile.querySelector?tile.querySelector('strong'):null;
+  if(s)return norm(s.textContent);
+  return norm(tile.textContent);
+}
+function resolve(tile){
+  try{
+    var label=tileLabel(tile),key=keyOf(label),sec=sectionOf(tile);
+    var symEl=tile.querySelector?tile.querySelector('.learning-symbol'):null;
+    var sym=symEl?norm(symEl.textContent):'';
+    var word=key,m=/is for\s+(.+)$/.exec(key);
+    if(m)word=m[1].trim();
+    if(sec==='letters'){
+      var L=/^[A-Za-z]$/.test(sym)?sym.toLowerCase():LETTER_WORDS[word];
+      return L?{audio:'learn-letters-'+L+'.mp3'}:null;
+    }
+    if(sec==='colours'&&COLOURS[key])return{audio:'learn-colours-'+key+'.mp3'};
+    if(sec==='numbers'&&NUMBERS[key])return{audio:'learn-numbers-'+key+'.mp3'};
+    if(sec==='shapes'&&SHAPES[key])return{audio:'learn-shapes-'+key+'.mp3'};
+    if(sec==='animals'&&ANIMAL_PICS[key])return{audio:'learn-animals-'+key+'.mp3',pic:ANIMAL_PICS[key]};
+    if(sec==='feelings'&&FEELINGS[key])return{audio:'learn-feelings-'+key+'.mp3',pic:'/images/learn/feeling-'+key+'.png'};
+    if(sec)return null;
+    if(/^[A-Za-z]$/.test(sym)&&LETTER_WORDS[word])return{audio:'learn-letters-'+LETTER_WORDS[word]+'.mp3'};
+    if(COLOURS[key]&&!LETTER_WORDS[key])return{audio:'learn-colours-'+key+'.mp3'};
+    if(NUMBERS[key])return{audio:'learn-numbers-'+key+'.mp3'};
+    if(SHAPES[key])return{audio:'learn-shapes-'+key+'.mp3'};
+    if(FEELINGS[key])return{audio:'learn-feelings-'+key+'.mp3',pic:'/images/learn/feeling-'+key+'.png'};
+    if(ANIMAL_PICS[key]&&!LETTER_WORDS[key])return{audio:'learn-animals-'+key+'.mp3',pic:ANIMAL_PICS[key]};
+    return null;
+  }catch(e){return null;}
+}
+var player=null;
+function play(file){
+  try{
+    if(!player)player=new Audio();
+    try{player.pause();}catch(e){}
+    player.src='/audio/'+file;
+    var p=player.play();
+    if(p&&typeof p.catch==='function')p.catch(function(){});
+  }catch(e){}
+}
+document.addEventListener('click',function(e){
+  try{
+    var t=e.target;
+    if(t&&t.nodeType!==1)t=t.parentElement;
+    if(!t||typeof t.closest!=='function')return;
+    var tile=t.closest('.learning-tile');
+    if(tile){
+      var r=resolve(tile);
+      if(r&&r.audio){e.stopPropagation();play(r.audio);}
+      return;
+    }
+    var btn=t.closest('button');
+    if(btn&&(btn.closest('.category-word-buttons')||btn.closest('#kind-words'))){
+      var f=KIND[keyOf(btn.textContent)];
+      if(f){e.stopPropagation();play(f);}
+    }
+  }catch(err){}
+},true);
+function scan(){
+  try{
+    var tiles=document.querySelectorAll('.learning-tile');
+    for(var i=0;i<tiles.length;i++){
+      var tile=tiles[i];
+      if(tile.querySelector('img.bamba-learn-pic'))continue;
+      var r=resolve(tile);
+      if(r&&r.pic){
+        var img=document.createElement('img');
+        img.className='bamba-learn-pic';
+        img.src=r.pic;
+        img.alt='';
+        tile.insertBefore(img,tile.firstChild);
+      }
+    }
+  }catch(e){}
+}
+function start(){
+  scan();
+  try{
+    var mo=new MutationObserver(function(){scan();});
+    if(document.body)mo.observe(document.body,{childList:true,subtree:true});
+    setTimeout(function(){try{mo.disconnect();}catch(e){}scan();},15000);
+  }catch(e){}
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',start);}else{start();}
+})();
+</script>
+</body></html>
