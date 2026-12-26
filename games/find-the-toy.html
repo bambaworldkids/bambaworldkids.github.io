@@ -1,0 +1,195 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Find the Toy | Bamba World Kids</title><style>*{box-sizing:border-box;font-family:'Comic Sans MS','Baloo 2',system-ui,sans-serif}body{margin:0;background:linear-gradient(180deg,#ffeef8,#e8f7ff);min-height:100vh;text-align:center;color:#5b3a8e;padding:16px}h1{font-size:clamp(28px,6vw,48px);margin:8px}.sub{font-size:20px}.langs button,.btn{font-size:22px;border:0;border-radius:999px;padding:12px 20px;margin:6px;background:#fff;box-shadow:0 4px 0 #e5c7ff;cursor:pointer}.btn{background:#ffd93d}.grid{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;max-width:900px;margin:24px auto}.card{width:150px;height:150px;border-radius:32px;border:0;background:#fff;font-size:76px;box-shadow:0 6px 0 #d9c7ff;cursor:pointer}.card:active{transform:scale(.95)}#msg{font-size:30px;min-height:44px;font-weight:bold}#stars{font-size:34px;letter-spacing:4px}.big{font-size:110px}.small{font-size:18px}a{color:#7b4bb7}
+.card{overflow:hidden}
+.card img.card-img{width:100%;height:100%;object-fit:cover;display:block}
+img.big-img{width:132px;height:132px;object-fit:cover;border-radius:26px;vertical-align:middle}
+.host-img{width:min(230px,62vw);height:min(230px,62vw);object-fit:cover;border-radius:32px;box-shadow:0 6px 0 #d9c7ff}
+#pos .cell{display:inline-block;width:54px;height:54px;line-height:54px;vertical-align:middle;text-align:center}
+.maze-img{width:54px;height:54px;object-fit:cover;border-radius:14px;vertical-align:middle}
+#celebrate{display:none;position:fixed;inset:0;background:rgba(91,58,142,.5);align-items:center;justify-content:center;z-index:50;padding:16px}
+.cel-box{background:#fff;border-radius:32px;padding:28px 24px;max-width:420px;width:100%;box-shadow:0 10px 0 #d9c7ff;text-align:center}
+.cel-box h2{font-size:40px;margin:6px}
+.cel-box p{font-size:22px}
+.confetti{position:fixed;top:-4vh;width:12px;height:18px;border-radius:3px;z-index:60;pointer-events:none;animation:cfall 3s ease-in forwards}
+@keyframes cfall{to{transform:translateY(112vh) rotate(560deg)}}
+</style></head><body>
+
+<h1>🧸 <span id="title">Find the Toy</span></h1><div id="stars"></div><div id="msg"></div>
+<button class="btn" onclick="if(window.promptText)speak(promptText)">🔊 Listen</button>
+<div class="big" id="promptEmoji"></div><div class="grid" id="grid"></div>
+<p><a href="/games/">🏠 Bamba World Games</a></p>
+
+<div id="celebrate" role="dialog" aria-label="Great job"><div class="cel-box"><div class="big">🎉</div><h2>Hooray!</h2><p>You collected all the stars!</p><button class="btn" onclick="location.reload()">▶️ Play again</button> <a class="btn" href="/games/" style="text-decoration:none;display:inline-block">🏠 Games</a></div></div>
+
+    <script>
+      var soundOn = true;
+      var VOICE = {"Almost! Try again.": "v0004", "Fantastic!": "v0007", "Find the Toy! Let's go!": "v1029", "Find the ball!": "v0811", "Find the dice!": "v0812", "Find the kite!": "v0813", "Find the puzzle!": "v0814", "Find the teddy bear!": "v0815", "Find the yo-yo!": "v0816", "Great job!": "v0005", "Hooray!": "v0010", "Hooray! You collected all the stars! Great job!": "v0003", "Super!": "v0009", "Well done!": "v0006", "You did it!": "v0008", "the ball": "v0817", "the dice": "v0818", "the kite": "v0819", "the puzzle": "v0820", "the teddy bear": "v0821", "the yo-yo": "v0822"};
+      /* ================= voice clips (locked story voice) ================= */
+      /* Serialized clip player: one voice at a time, in order. Every speak
+         request bumps the generation, drops whatever is queued and pauses
+         whatever is playing; a clip whose fetch resolves late (stale
+         generation) is never started. This restores the queueing semantics
+         speechSynthesis had in the original and prevents two clips from
+         ever sounding at once. */
+      var clipCache = {};
+      var clipPending = {};
+      var currentClip = null;
+      var speechQueue = [];
+      var speechBusy = false;
+      var speechGen = 0;
+      function clipURL(slug, cb) {
+        if (clipCache[slug]) { cb(clipCache[slug]); return; }
+        if (clipPending[slug]) { clipPending[slug].push(cb); return; }
+        clipPending[slug] = [cb];
+        fetch("audio/" + slug + ".b64")
+          .then(function (r) { if (!r.ok) throw new Error("clip " + slug); return r.text(); })
+          .then(function (b64) {
+            var bin = atob(b64.replace(/\\s+/g, ""));
+            var bytes = new Uint8Array(bin.length);
+            for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            var url = URL.createObjectURL(new Blob([bytes], { type: "audio/mpeg" }));
+            clipCache[slug] = url;
+            var cbs = clipPending[slug]; delete clipPending[slug];
+            cbs.forEach(function (f) { f(url); });
+          })
+          .catch(function () {
+            var cbs = clipPending[slug] || []; delete clipPending[slug];
+            cbs.forEach(function (f) { f(null); });
+          });
+      }
+      function stopSpeech() {
+        speechGen++;
+        speechQueue.length = 0;
+        speechBusy = false;
+        if (currentClip) { try { currentClip.pause(); } catch (e) {} currentClip = null; }
+      }
+      function pumpSpeech() {
+        if (speechBusy) return;
+        var item = speechQueue.shift();
+        if (!item) return;
+        speechBusy = true;
+        var slug = VOICE[item.text];
+        if (!slug) { speechBusy = false; pumpSpeech(); return; }
+        clipURL(slug, function (url) {
+          if (item.gen !== speechGen) return; /* superseded; the new request owns the player */
+          if (!url) { speechBusy = false; pumpSpeech(); return; }
+          if (!soundOn) { speechQueue.length = 0; speechBusy = false; return; }
+          var a = new Audio(url);
+          currentClip = a;
+          a.onended = function () {
+            if (currentClip === a) currentClip = null;
+            if (item.gen === speechGen) { speechBusy = false; pumpSpeech(); }
+          };
+          var p = a.play();
+          if (p && p.catch) p.catch(function () {
+            if (item.gen === speechGen) { speechBusy = false; pumpSpeech(); }
+          });
+        });
+      }
+      function queueSpeech(texts) {
+        var gen = ++speechGen;
+        if (currentClip) { try { currentClip.pause(); } catch (e) {} currentClip = null; }
+        speechBusy = false;
+        speechQueue = [];
+        for (var i = 0; i < texts.length; i++) if (texts[i]) speechQueue.push({ text: texts[i], gen: gen });
+        pumpSpeech();
+      }
+      function speak(text) {
+        if (!soundOn || !text) return;
+        queueSpeech([text]);
+      }
+      function speakSeq(texts) {
+        if (!soundOn) return;
+        queueSpeech(texts);
+      }
+      function speakAfterPraise(after) {
+        if (after) speakSeq([praise(), after]);
+        else speak(praise());
+      }
+
+
+
+      /* ================= feedback (same lines as the hub games) ================= */
+      const PRAISE = ["Great job!", "Well done!", "Fantastic!", "You did it!", "Super!", "Hooray!"];
+      const TRY_AGAIN = "Almost! Try again.";
+      const CELEBRATE_LINE = "Hooray! You collected all the stars! Great job!";
+      const PAIR_FOUND = "You found a pair!";
+      const FRIEND_IMG = {"🐘": "/images/bamba.jpg", "🚌": "/images/bibo.jpg", "🦓": "/images/zini.jpg", "🐵": "/images/momo.jpg", "🦩": "/images/fifi.jpg", "🐥": "/images/didi.jpg", "🐢": "/images/toto.jpg"};
+      function praise() { return PRAISE[Math.floor(Math.random() * PRAISE.length)]; }
+      function tone(f, d) { d = d || .18; try { let c = tone.c || (tone.c = new (window.AudioContext || window.webkitAudioContext)()); let o = c.createOscillator(), g = c.createGain(); o.frequency.value = f; o.type = 'sine'; g.gain.setValueAtTime(.18, c.currentTime); g.gain.exponentialRampToValueAtTime(.001, c.currentTime + d); o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + d); } catch (e) {} }
+      function good() { [523, 659, 784].forEach((f, i) => setTimeout(() => tone(f, .22), i * 110)); let p = praise(); msg(p); speak(p); }
+      function bad() { tone(220, .2); msg(TRY_AGAIN); speak(TRY_AGAIN); }
+      function msg(t) { document.getElementById('msg').textContent = t; }
+      function shuffle(a) { return a.sort(() => Math.random() - .5); }
+      function setCardFace(el, emoji, big) {
+        if (FRIEND_IMG[emoji]) { el.innerHTML = '<img class="' + (big ? 'big-img' : 'card-img') + '" src="' + FRIEND_IMG[emoji] + '" alt="">'; }
+        else el.textContent = emoji;
+      }
+      /* game entry: intro line first, first prompt second, in queue */
+      let introPending = true;
+      function speakPrompt(t) {
+        if (introPending) { introPending = false; speakSeq([INTRO_LINE, t]); }
+        else speak(t);
+      }
+      let wins = 0;
+      function awardStar() {
+        wins++;
+        document.getElementById('stars').textContent = '⭐'.repeat(Math.min(wins, 5));
+        if (wins >= 5) setTimeout(celebrate, 700);
+      }
+      function roundDone(nextFn, ms) {
+        wins++;
+        document.getElementById('stars').textContent = '⭐'.repeat(Math.min(wins, 5));
+        if (wins >= 5) setTimeout(celebrate, ms); else setTimeout(nextFn, ms);
+      }
+      function confetti() {
+        var colors = ['#ff6b6b', '#4dabf7', '#ffd93d', '#69db7c', '#b197fc', '#ff8fab'];
+        for (var i = 0; i < 40; i++) {
+          var s = document.createElement('span');
+          s.className = 'confetti';
+          s.style.left = Math.random() * 100 + 'vw';
+          s.style.background = colors[i % colors.length];
+          s.style.animationDelay = (Math.random() * 0.4) + 's';
+          document.body.appendChild(s);
+          (function (el) { setTimeout(function () { el.remove(); }, 3600); })(s);
+        }
+      }
+      function celebrate() {
+        stopSpeech();
+        document.getElementById('stars').textContent = '⭐⭐⭐⭐⭐';
+        document.getElementById('celebrate').style.display = 'flex';
+        confetti();
+        speak(CELEBRATE_LINE);
+      }
+
+
+      var promptText = '';
+      const INTRO_LINE = "Find the Toy! Let's go!";
+      const ITEMS = [["🧸", "the teddy bear"], ["🪀", "the yo-yo"], ["🪁", "the kite"], ["⚽", "the ball"], ["🧩", "the puzzle"], ["🎲", "the dice"]];
+      let score = 0, current = null;
+      function next() {
+        let opts = shuffle([...ITEMS]).slice(0, 3);
+        current = opts[Math.floor(Math.random() * 3)];
+        document.getElementById('promptEmoji').textContent = '';
+        promptText = 'Find ' + current[1] + '!';
+        msg(promptText); speakPrompt(promptText);
+        let grid = document.getElementById('grid'); grid.innerHTML = '';
+        opts.forEach(it => {
+          let b = document.createElement('button'); b.className = 'card';
+          setCardFace(b, it[0]);
+          b.onclick = () => {
+            speak(it[1]);
+            if (it === current) {
+              score++;
+              document.getElementById('stars').textContent = '⭐'.repeat(Math.min(score, 5));
+              good();
+              if (score >= 5) setTimeout(celebrate, 1400); else setTimeout(next, 1400);
+            } else bad();
+          };
+          grid.appendChild(b);
+        });
+      }
+      next();
+
+    </script>
+    <script data-goatcounter="https://bambaworldkids.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  </body></html>
