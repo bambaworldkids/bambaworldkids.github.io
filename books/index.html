@@ -149,4 +149,73 @@ if(document.readyState==='loading'){
   start();
 }
 })();
+</script><!-- bamba-books-more v1 -->
+<script>
+(function(){
+'use strict';
+var CSS="#bamba-coloring-more{margin-top:26px}#bamba-books-follow{margin-top:38px}#bamba-books-follow .bbf-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:18px}";
+var COLOR="<section id=\"bamba-coloring-more\" class=\"books-hero glass\" aria-labelledby=\"coloring-more-title\"><div class=\"books-hero-badge\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-sparkles\" aria-hidden=\"true\"><path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"></path><path d=\"M20 3v4\"></path><path d=\"M22 5h-4\"></path><path d=\"M4 17v2\"></path><path d=\"M5 18H3\"></path></svg>For little artists</div><h2 id=\"coloring-more-title\">Colouring time with Bamba and friends</h2><p class=\"books-hero-copy\">Colouring is one of the loveliest quiet moments of the day \u2014 a table, a box of crayons, and a favourite friend waiting to be brought to life. That is exactly what our colouring books are made for: big, friendly pictures of Bamba, Bibo, Zini, Momo, Fifi, Didi and Toto, with bold, forgiving lines that help little hands practise colours, control and patience, one happy page at a time.</p><p class=\"books-hero-copy\">Book 1, Meet the Gang, is out now on Amazon. Book 2, Playtime Parade, and Book 3, Sunny Days Out, are on their way \u2014 and the colouring fun does not stop there: more Bamba World colouring books are already being prepared, so this shelf will keep growing.</p><p class=\"books-buy-note\">New here? You will find the Amazon button for Book 1 at the top of this page.</p></section>";
+var FOLLOW="<section id=\"bamba-books-follow\" class=\"books-hero glass\" aria-labelledby=\"books-follow-title\"><div class=\"books-hero-badge\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-heart\" aria-hidden=\"true\"><path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"></path></svg>Our book shelf is growing</div><h2 id=\"books-follow-title\">More books are on the way</h2><p class=\"books-hero-copy\">This little shelf is only the beginning. More colouring books and more bedtime story books are already being made, and new titles will join Bamba World\u2019s shelves over time \u2014 each one created with the same love, for the same little readers aged 2\u20135.</p><p class=\"books-hero-copy\">Would you like to hear about every new book the moment it arrives? Follow Bamba World and keep an eye on our News page \u2014 that is where we share every release, together with songs, stories and other happy news for parents.</p><div class=\"books-buy bbf-actions\"><a class=\"button primary\" href=\"/news/\">Read our News</a><a class=\"button\" href=\"/follow-us/\">Follow Bamba World</a></div></section>";
+var tries=0;
+function addCss(){
+  if(document.getElementById('bamba-books-more-css'))return;
+  var st=document.createElement('style');
+  st.id='bamba-books-more-css';
+  st.textContent=CSS;
+  (document.head||document.documentElement).appendChild(st);
+}
+function mk(html){var w=document.createElement('div');w.innerHTML=html;return w.firstElementChild;}
+function insertColor(){
+  try{
+    if(document.getElementById('bamba-coloring-more'))return true;
+    var t=document.getElementById('books-title');
+    if(!t)return false;
+    var hero=(t.closest?t.closest('.books-hero'):null);
+    if(!hero||!hero.parentNode)return false;
+    addCss();
+    var node=mk(COLOR);
+    if(!node)return false;
+    hero.parentNode.insertBefore(node,hero.nextSibling);
+    return !!document.getElementById('bamba-coloring-more');
+  }catch(e){return false;}
+}
+function insertFollow(){
+  try{
+    var story=document.getElementById('bamba-story-books');
+    var node=document.getElementById('bamba-books-follow');
+    if(node){
+      if(story&&story.parentNode&&node.parentNode===story.parentNode&&story.nextSibling!==node){
+        story.parentNode.insertBefore(node,story.nextSibling);
+      }
+      return true;
+    }
+    if(!story&&tries<40)return false;
+    var host=document.querySelector('.books-page')||document.querySelector('main')||document.body;
+    if(!host)return false;
+    addCss();
+    node=mk(FOLLOW);
+    if(!node)return false;
+    if(story&&story.parentNode){story.parentNode.insertBefore(node,story.nextSibling);}
+    else{host.appendChild(node);}
+    return !!document.getElementById('bamba-books-follow');
+  }catch(e){return false;}
+}
+function ensure(){insertColor();insertFollow();if(tries<200)tries++;}
+var watching=false;
+function watch(){
+  if(watching)return;
+  watching=true;
+  try{
+    var mo=new MutationObserver(function(){ensure();});
+    mo.observe(document.documentElement,{childList:true,subtree:true});
+    setTimeout(function(){try{mo.disconnect();}catch(e){}},30000);
+  }catch(e){}
+}
+function start(){ensure();watch();}
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',start);
+}else{
+  start();
+}
+})();
 </script></body></html>
