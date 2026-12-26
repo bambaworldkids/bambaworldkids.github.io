@@ -192,7 +192,7 @@
       }
       .only-game-name.show { display: block; }
 
-      /* ---------- fyra spel / four games / cuatro juegos ---------- */
+      /* ---------- four games ---------- */
       .big-games {
         display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 26px;
       }
@@ -384,11 +384,11 @@
 
       
 
-      <!-- HOME: fyra spel / four games / cuatro juegos -->
+      <!-- HOME: four games -->
       <section class="screen active" id="homeScreen">
         <div class="hello">
-          <h1 id="helloTitle">Hej! Vilket spel vill du spela?</h1>
-          <p id="helloSub">Välj ett av Bambas fyra spel!</p>
+          <h1 id="helloTitle">Hi! Which game do you want to play?</h1>
+          <p id="helloSub">Choose one of Bamba's four games!</p>
         </div>
         <div class="big-games" id="bigGames"></div>
         <div class="parent-tip" id="parentTip"></div>
@@ -592,7 +592,7 @@
           g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
           o.connect(g); g.connect(audioCtx.destination);
           o.start(at); o.stop(at + dur + 0.05);
-        } catch (e) { /* ljud är en bonus */ }
+        } catch (e) { /* sound is a bonus */ }
       }
       function popSound() { tone(520, 0, 0.14, "sine", 0.14); tone(780, 0.06, 0.16, "sine", 0.12); }
       function successSound() { [523, 659, 784, 1047].forEach(function (f, i) { tone(f, i * 0.11, 0.28, "triangle", 0.18); }); }
@@ -600,9 +600,18 @@
       function fanfare() { [523, 523, 523, 659, 784, 1047, 784, 1047].forEach(function (f, i) { tone(f, i * 0.16, 0.34, "triangle", 0.2); }); }
 
             /* ================= voice clips (locked story voice) ================= */
+      /* Serialized clip player: one voice at a time, in order. Every speak
+         request bumps the generation, drops whatever is queued and pauses
+         whatever is playing; a clip whose fetch resolves late (stale
+         generation) is never started. This restores the queueing semantics
+         speechSynthesis had in the original and prevents two clips from
+         ever sounding at once. */
       var clipCache = {};
       var clipPending = {};
       var currentClip = null;
+      var speechQueue = [];
+      var speechBusy = false;
+      var speechGen = 0;
       function clipURL(slug, cb) {
         if (clipCache[slug]) { cb(clipCache[slug]); return; }
         if (clipPending[slug]) { clipPending[slug].push(cb); return; }
@@ -618,32 +627,55 @@
             var cbs = clipPending[slug]; delete clipPending[slug];
             cbs.forEach(function (f) { f(url); });
           })
-          .catch(function () { delete clipPending[slug]; });
+          .catch(function () {
+            var cbs = clipPending[slug] || []; delete clipPending[slug];
+            cbs.forEach(function (f) { f(null); });
+          });
       }
       function stopSpeech() {
+        speechGen++;
+        speechQueue.length = 0;
+        speechBusy = false;
         if (currentClip) { try { currentClip.pause(); } catch (e) {} currentClip = null; }
       }
-      function playText(text, next) {
-        var slug = VOICE[text];
-        if (!slug) { if (next) next(); return; }
+      function pumpSpeech() {
+        if (speechBusy) return;
+        var item = speechQueue.shift();
+        if (!item) return;
+        speechBusy = true;
+        var slug = VOICE[item.text];
+        if (!slug) { speechBusy = false; pumpSpeech(); return; }
         clipURL(slug, function (url) {
+          if (item.gen !== speechGen) return; /* superseded; the new request owns the player */
+          if (!url) { speechBusy = false; pumpSpeech(); return; }
+          if (!soundOn) { speechQueue.length = 0; speechBusy = false; return; }
           var a = new Audio(url);
           currentClip = a;
-          if (next) a.onended = function () { next(); };
+          a.onended = function () {
+            if (currentClip === a) currentClip = null;
+            if (item.gen === speechGen) { speechBusy = false; pumpSpeech(); }
+          };
           var p = a.play();
-          if (p && p.catch) p.catch(function () { if (next) next(); });
+          if (p && p.catch) p.catch(function () {
+            if (item.gen === speechGen) { speechBusy = false; pumpSpeech(); }
+          });
         });
+      }
+      function queueSpeech(texts) {
+        var gen = ++speechGen;
+        if (currentClip) { try { currentClip.pause(); } catch (e) {} currentClip = null; }
+        speechBusy = false;
+        speechQueue = [];
+        for (var i = 0; i < texts.length; i++) if (texts[i]) speechQueue.push({ text: texts[i], gen: gen });
+        pumpSpeech();
       }
       function speak(text) {
         if (!soundOn || !text) return;
-        stopSpeech();
-        playText(text, null);
+        queueSpeech([text]);
       }
       function speakSeq(texts) {
         if (!soundOn) return;
-        stopSpeech();
-        var i = 0;
-        (function step() { if (i >= texts.length) return; playText(texts[i++], step); })();
+        queueSpeech(texts);
       }
       function speakAfterPraise(after) {
         if (after) speakSeq([praise(), after]);
@@ -736,7 +768,6 @@
           tile.setAttribute("aria-label", t().playLabel(name));
           tile.addEventListener("click", function () {
             popSound();
-            speak(t().letsGo(name));
             startGame(g.id);
           });
           grid.appendChild(tile);
@@ -894,7 +925,7 @@
         });
       }
 
-      /* djur, frukt, kroppen och fordon / animals, fruit, body and vehicles / animales, frutas, el cuerpo y vehículos */
+      /* animals, fruit, body and vehicles */
       function roundVocab(pool) {
         var r = pickChoices(pool, 3, function (a) { return a.emoji; });
         setPrompt(t().vocabPrompt(loc(r.target)));
@@ -905,7 +936,7 @@
         });
       }
 
-      /* känslor och väder / feelings and weather / emociones y el tiempo */
+      /* feelings and weather */
       function roundDescribe(pool) {
         var r = pickChoices(pool, 3, function (a) { return a.emoji; });
         setPrompt(t().describePrompt(loc(r.target)));
@@ -1070,7 +1101,7 @@
         });
       }
 
-      /* ---------- lek & skapa: piano, måla, bubblor ---------- */
+      /* ---------- play & create: piano, paint, bubbles ---------- */
       function roundPiano() {
         setPrompt(t().pianoPrompt, t().pianoSpeech);
         $("hint").textContent = t().pianoHint;
