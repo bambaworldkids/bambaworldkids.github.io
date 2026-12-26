@@ -68,7 +68,9 @@ ready(function(){
     var LINKS = [
       ['/', 'Home'],
       ['/play-and-learn', 'Play & Learn'],
+      ['/games', 'Games'],
       ['/bedtime-stories', 'Bedtime Stories'],
+      ['/albums', 'Picture Albums'],
       ['/books', 'Books'],
       ['/news', 'News'],
       ['/for-parents', 'For Parents'],
@@ -110,10 +112,42 @@ ready(function(){
     function reactPanel() {
       return header.querySelector('nav.expanded-nav:not([data-bamba-menu-fallback])');
     }
+    function normHref(h) {
+      if (!h) return '';
+      return h.length > 1 ? h.replace(/\/+$/, '') : h;
+    }
+    function orderOf(href) {
+      for (var i = 0; i < LINKS.length; i++) if (LINKS[i][0] === href) return i;
+      return -1;
+    }
+    function augmentPanel(nav) {
+      try {
+        if (!nav || nav.hasAttribute('data-bamba-menu-fallback')) return;
+        for (var i = 0; i < LINKS.length; i++) {
+          var href = LINKS[i][0], present = false, anchors = nav.querySelectorAll('a'), j;
+          for (j = 0; j < anchors.length; j++) {
+            if (normHref(anchors[j].getAttribute('href')) === href) { present = true; break; }
+          }
+          if (present) continue;
+          var a = document.createElement('a');
+          a.href = href;
+          a.textContent = LINKS[i][1];
+          a.setAttribute('data-bamba-menu-added', '');
+          var ref = null;
+          anchors = nav.querySelectorAll('a');
+          for (j = 0; j < anchors.length; j++) {
+            if (orderOf(normHref(anchors[j].getAttribute('href'))) > i) { ref = anchors[j]; break; }
+          }
+          if (ref) nav.insertBefore(a, ref); else nav.appendChild(a);
+        }
+      } catch (e) { /* best effort only: never disturb the site panel */ }
+    }
     button.addEventListener('click', function () {
       setTimeout(function () {
-        if (reactPanel()) {
+        var rp = reactPanel();
+        if (rp) {
           reactResponded = true;
+          augmentPanel(rp);
           if (open) { panel.style.display = 'none'; setIcon(false); open = false; }
           return;
         }
@@ -124,9 +158,18 @@ ready(function(){
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && open && !reactResponded) setOpen(false);
     });
+    if (window.MutationObserver) {
+      try {
+        new MutationObserver(function () {
+          var rp = reactPanel();
+          if (rp) augmentPanel(rp);
+        }).observe(header, { childList: true, subtree: true });
+      } catch (e) { /* the click path above still augments */ }
+    }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+
 </script>
 </body></html>
