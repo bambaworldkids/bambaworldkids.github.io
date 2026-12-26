@@ -61,6 +61,23 @@ ready(function(){
 (function () {
   if (window.__bambaMenuFix) return;
   window.__bambaMenuFix = true;
+  var DEAD_ALL = ['/watch-and-sing', '/sing-along', '/explore-our-world'];
+  var latestAugment = null;
+  function normHrefTop(h) {
+    if (!h) return '';
+    return h.length > 1 ? h.replace(/\/+$/, '') : h;
+  }
+  function sweepDeadLinks() {
+    try {
+      var list = document.querySelectorAll('a[href]');
+      for (var i = list.length - 1; i >= 0; i--) {
+        var a = list[i];
+        if (DEAD_ALL.indexOf(normHrefTop(a.getAttribute('href'))) !== -1 && a.parentNode) {
+          a.parentNode.removeChild(a);
+        }
+      }
+    } catch (e) { /* best effort only: never disturb the page */ }
+  }
   function init() {
     var header = document.querySelector('header.site-header');
     if (!header) return;
@@ -155,6 +172,7 @@ ready(function(){
         }
       } catch (e) { /* best effort only: never disturb the site panel */ }
     }
+    latestAugment = function () { var rp = reactPanel(); if (rp) augmentPanel(rp); };
     button.addEventListener('click', function () {
       setTimeout(function () {
         var rp = reactPanel();
@@ -180,8 +198,25 @@ ready(function(){
       } catch (e) { /* the click path above still augments */ }
     }
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
+  var tickScheduled = false;
+  function tick() {
+    tickScheduled = false;
+    try { init(); } catch (e) { /* best effort only */ }
+    sweepDeadLinks();
+    try { if (latestAugment) latestAugment(); } catch (e) { /* best effort only */ }
+  }
+  function scheduleTick() {
+    if (tickScheduled) return;
+    tickScheduled = true;
+    setTimeout(tick, 60);
+  }
+  if (window.MutationObserver) {
+    try {
+      new MutationObserver(scheduleTick).observe(document.documentElement, { childList: true, subtree: true });
+    } catch (e) { /* the DOMContentLoaded path below still runs */ }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tick);
+  tick();
 })();
 
 </script>
