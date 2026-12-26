@@ -131,4 +131,35 @@ import * as route1 from "/assets/bedtime-story-B132UQ0B.js";
 };
   window.__reactRouterRouteModules = {"root":route0,"routes/bedtime-story":route1};
 
-import("/assets/entry.client-Iv-QlHP8.js");</script><!--$--><script>window.__reactRouterContext.streamController.enqueue("[{\"_1\":2,\"_3\":-5,\"_4\":-5},\"loaderData\",{\"_5\":6,\"_7\":8},\"actionData\",\"errors\",\"root\",{\"_23\":24},\"routes/bedtime-story\",{\"_9\":10},\"story\",{\"_11\":12,\"_13\":14,\"_15\":16,\"_17\":18,\"_19\":20,\"_21\":22},\"number\",6,\"title\",\"Storytime #6 — Fifi Stands on One Leg 🦩\",\"text\",\"Fifi the flamingo slept on one leg.\\nOne leg only! That was her special way.\\n\\n\\\"Good night, left leg,\\\" said Fifi.\\nShe stood on her right leg. Wobble, wobble.\\n\\\"Good night, right leg,\\\" said Fifi.\\nShe stood on her left leg. Wobble, wobble…\\n\\nOh no. Both legs wanted to sleep!\\nFifi wobbled to the left. Fifi wobbled to the right.\\nWobble… wobble… wobble…\\n\\nThen — she did not fall!\\nShe tucked her head under her pink wing,\\nstood very, very still on one leg,\\nand smiled in her sleep.\\n\\n\\\"Don't fall, Fifi…\\\" whispered Didi from the pond.\\nFifi did not fall. Fifi dreamed she was dancing,\\non one leg, under the moon.\\n\\nGood night, little star. 🌟\",\"parentPromo\",\"💛 A new Bamba World bedtime story every day — free, always. Come back tomorrow for Storytime #7! And sing with us on YouTube: @BambaWorldKids 🎵\",\"readingLine\",\"For ages 2–5 · 2 minutes · A new story every day\",\"path\",\"/bedtime-stories/story-6\",\"origin\",\"https://bambaworldkids.com\"]\n");</script><!--$--><script>window.__reactRouterContext.streamController.close();</script><!--/$--><!--/$--></body></html>
+import("/assets/entry.client-Iv-QlHP8.js");</script><!--$--><script>window.__reactRouterContext.streamController.enqueue("[{\"_1\":2,\"_3\":-5,\"_4\":-5},\"loaderData\",{\"_5\":6,\"_7\":8},\"actionData\",\"errors\",\"root\",{\"_23\":24},\"routes/bedtime-story\",{\"_9\":10},\"story\",{\"_11\":12,\"_13\":14,\"_15\":16,\"_17\":18,\"_19\":20,\"_21\":22},\"number\",6,\"title\",\"Storytime #6 — Fifi Stands on One Leg 🦩\",\"text\",\"Fifi the flamingo slept on one leg.\\nOne leg only! That was her special way.\\n\\n\\\"Good night, left leg,\\\" said Fifi.\\nShe stood on her right leg. Wobble, wobble.\\n\\\"Good night, right leg,\\\" said Fifi.\\nShe stood on her left leg. Wobble, wobble…\\n\\nOh no. Both legs wanted to sleep!\\nFifi wobbled to the left. Fifi wobbled to the right.\\nWobble… wobble… wobble…\\n\\nThen — she did not fall!\\nShe tucked her head under her pink wing,\\nstood very, very still on one leg,\\nand smiled in her sleep.\\n\\n\\\"Don't fall, Fifi…\\\" whispered Didi from the pond.\\nFifi did not fall. Fifi dreamed she was dancing,\\non one leg, under the moon.\\n\\nGood night, little star. 🌟\",\"parentPromo\",\"💛 A new Bamba World bedtime story every day — free, always. Come back tomorrow for Storytime #7! And sing with us on YouTube: @BambaWorldKids 🎵\",\"readingLine\",\"For ages 2–5 · 2 minutes · A new story every day\",\"path\",\"/bedtime-stories/story-6\",\"origin\",\"https://bambaworldkids.com\"]\n");</script><!--$--><script>window.__reactRouterContext.streamController.close();</script><!--/$--><!--/$--><!-- bamba-no-lamp v1 -->
+<script>
+(function(){
+'use strict';
+function killLamp(){
+  try{
+    var removed=false;
+    var nodes=document.querySelectorAll('section.reading-lamp');
+    for(var i=0;i<nodes.length;i++){if(nodes[i].parentNode){nodes[i].parentNode.removeChild(nodes[i]);removed=true;}}
+    if(removed)return;
+    var hs=document.querySelectorAll('h1,h2,h3,h4');
+    for(var j=0;j<hs.length;j++){
+      if(hs[j].textContent&&hs[j].textContent.indexOf('Your reading lamp')!==-1){
+        var t=hs[j].closest?hs[j].closest('section'):null;
+        if(!t)t=hs[j].parentElement;
+        if(t&&t.parentNode)t.parentNode.removeChild(t);
+      }
+    }
+  }catch(e){}
+}
+function start(){
+  killLamp();
+  try{
+    var mo=new MutationObserver(function(){killLamp();});
+    if(document.body)mo.observe(document.body,{childList:true,subtree:true});
+    setTimeout(function(){try{mo.disconnect();}catch(e){}},15000);
+  }catch(e){}
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',start);}else{start();}
+})();
+</script>
+</body></html>

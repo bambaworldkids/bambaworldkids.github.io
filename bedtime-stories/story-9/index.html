@@ -132,4 +132,35 @@ import * as route1 from "/assets/bedtime-story-B132UQ0B.js";
 };
   window.__reactRouterRouteModules = {"root":route0,"routes/bedtime-story":route1};
 
-import("/assets/entry.client-Iv-QlHP8.js");</script><!--$--><script>window.__reactRouterContext.streamController.enqueue("[{\"_1\":2,\"_3\":-5,\"_4\":-5},\"loaderData\",{\"_5\":6,\"_7\":8},\"actionData\",\"errors\",\"root\",{\"_23\":24},\"routes/bedtime-story\",{\"_9\":10},\"story\",{\"_11\":12,\"_13\":14,\"_15\":16,\"_17\":18,\"_19\":20,\"_21\":22},\"number\",9,\"title\",\"Storytime #9 — The Night the Fireflies Came ✨\",\"text\",\"One night, the garden went dark. Very dark.\\n\\\"I cannot see the path,\\\" said Bamba.\\n\\nThen — blink! A tiny light.\\nBlink, blink! Two tiny lights.\\nBlink, blink, blink! The fireflies had come!\\n\\n\\\"Follow us,\\\" blinked the fireflies.\\nThey lit the path to the big tree. Blink, blink.\\nThey lit the pond for Didi. Blink, blink.\\nThey lit Toto's bench, where Toto was still coming.\\nSlowly… slowly… \\\"Thank… you…\\\" said Toto.\\n\\nThe fireflies danced one slow, sleepy dance.\\nAround Bamba's trunk. Around Zini's mane.\\nThen, one by one, their lights went soft…\\nand softer… and out.\\n\\n\\\"Good night, little lights,\\\" whispered everyone.\\nThe fireflies were asleep. The garden was asleep.\\nOnly the moon kept watch.\\n\\nGood night, little star. 🌟\",\"parentPromo\",\"💛 A new Bamba World bedtime story every day — free, always. Come back tomorrow for Storytime #10! And sing with us on YouTube: @BambaWorldKids 🎵\",\"readingLine\",\"For ages 2–5 · 2 minutes · A new story every day\",\"path\",\"/bedtime-stories/story-9\",\"origin\",\"https://bambaworldkids.com\"]\n");</script><!--$--><script>window.__reactRouterContext.streamController.close();</script><!--/$--><!--/$--></body></html>
+import("/assets/entry.client-Iv-QlHP8.js");</script><!--$--><script>window.__reactRouterContext.streamController.enqueue("[{\"_1\":2,\"_3\":-5,\"_4\":-5},\"loaderData\",{\"_5\":6,\"_7\":8},\"actionData\",\"errors\",\"root\",{\"_23\":24},\"routes/bedtime-story\",{\"_9\":10},\"story\",{\"_11\":12,\"_13\":14,\"_15\":16,\"_17\":18,\"_19\":20,\"_21\":22},\"number\",9,\"title\",\"Storytime #9 — The Night the Fireflies Came ✨\",\"text\",\"One night, the garden went dark. Very dark.\\n\\\"I cannot see the path,\\\" said Bamba.\\n\\nThen — blink! A tiny light.\\nBlink, blink! Two tiny lights.\\nBlink, blink, blink! The fireflies had come!\\n\\n\\\"Follow us,\\\" blinked the fireflies.\\nThey lit the path to the big tree. Blink, blink.\\nThey lit the pond for Didi. Blink, blink.\\nThey lit Toto's bench, where Toto was still coming.\\nSlowly… slowly… \\\"Thank… you…\\\" said Toto.\\n\\nThe fireflies danced one slow, sleepy dance.\\nAround Bamba's trunk. Around Zini's mane.\\nThen, one by one, their lights went soft…\\nand softer… and out.\\n\\n\\\"Good night, little lights,\\\" whispered everyone.\\nThe fireflies were asleep. The garden was asleep.\\nOnly the moon kept watch.\\n\\nGood night, little star. 🌟\",\"parentPromo\",\"💛 A new Bamba World bedtime story every day — free, always. Come back tomorrow for Storytime #10! And sing with us on YouTube: @BambaWorldKids 🎵\",\"readingLine\",\"For ages 2–5 · 2 minutes · A new story every day\",\"path\",\"/bedtime-stories/story-9\",\"origin\",\"https://bambaworldkids.com\"]\n");</script><!--$--><script>window.__reactRouterContext.streamController.close();</script><!--/$--><!--/$--><!-- bamba-no-lamp v1 -->
+<script>
+(function(){
+'use strict';
+function killLamp(){
+  try{
+    var removed=false;
+    var nodes=document.querySelectorAll('section.reading-lamp');
+    for(var i=0;i<nodes.length;i++){if(nodes[i].parentNode){nodes[i].parentNode.removeChild(nodes[i]);removed=true;}}
+    if(removed)return;
+    var hs=document.querySelectorAll('h1,h2,h3,h4');
+    for(var j=0;j<hs.length;j++){
+      if(hs[j].textContent&&hs[j].textContent.indexOf('Your reading lamp')!==-1){
+        var t=hs[j].closest?hs[j].closest('section'):null;
+        if(!t)t=hs[j].parentElement;
+        if(t&&t.parentNode)t.parentNode.removeChild(t);
+      }
+    }
+  }catch(e){}
+}
+function start(){
+  killLamp();
+  try{
+    var mo=new MutationObserver(function(){killLamp();});
+    if(document.body)mo.observe(document.body,{childList:true,subtree:true});
+    setTimeout(function(){try{mo.disconnect();}catch(e){}},15000);
+  }catch(e){}
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',start);}else{start();}
+})();
+</script>
+</body></html>

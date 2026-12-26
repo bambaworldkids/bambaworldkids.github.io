@@ -132,4 +132,35 @@ import * as route1 from "/assets/bedtime-story-B132UQ0B.js";
 };
   window.__reactRouterRouteModules = {"root":route0,"routes/bedtime-story":route1};
 
-import("/assets/entry.client-Iv-QlHP8.js");</script><!--$--><script>window.__reactRouterContext.streamController.enqueue("[{\"_1\":2,\"_3\":-5,\"_4\":-5},\"loaderData\",{\"_5\":6,\"_7\":8},\"actionData\",\"errors\",\"root\",{\"_23\":24},\"routes/bedtime-story\",{\"_9\":10},\"story\",{\"_11\":12,\"_13\":14,\"_15\":16,\"_17\":18,\"_19\":20,\"_21\":22},\"number\",8,\"title\",\"Storytime #8 — Bamba and the Rainbow Blanket 🐘\",\"text\",\"The night was a little bit cold.\\nBamba the elephant shivered. \\\"Brrr.\\\"\\nHer rainbow trunk shivered too. \\\"Brrr, brrr.\\\"\\n\\nThen Bamba had an idea.\\nShe took her rainbow blanket — red, orange, yellow,\\ngreen, blue and purple — and shook it out.\\nShake, shake, shake!\\n\\n\\\"Come,\\\" said Bamba. \\\"There is room for everyone.\\\"\\nMomo came, with cold toes.\\nFifi came, on one cold leg.\\nDidi came, with a cold little beak. \\\"Quack.\\\"\\n\\nUnder the rainbow blanket, everyone was warm.\\n\\\"Toot,\\\" said Bamba, very softly. \\\"Good night, toes.\\\"\\n\\\"Good night, leg,\\\" said Fifi.\\n\\\"Good night, beak,\\\" said Didi.\\n\\nAnd the rainbow blanket held them all,\\nlike the sky holds the stars.\\n\\nGood night, little star. 🌟\",\"parentPromo\",\"💛 A new Bamba World bedtime story every day — free, always. Come back tomorrow for Storytime #9! And sing with us on YouTube: @BambaWorldKids 🎵\",\"readingLine\",\"For ages 2–5 · 2 minutes · A new story every day\",\"path\",\"/bedtime-stories/story-8\",\"origin\",\"https://bambaworldkids.com\"]\n");</script><!--$--><script>window.__reactRouterContext.streamController.close();</script><!--/$--><!--/$--></body></html>
+import("/assets/entry.client-Iv-QlHP8.js");</script><!--$--><script>window.__reactRouterContext.streamController.enqueue("[{\"_1\":2,\"_3\":-5,\"_4\":-5},\"loaderData\",{\"_5\":6,\"_7\":8},\"actionData\",\"errors\",\"root\",{\"_23\":24},\"routes/bedtime-story\",{\"_9\":10},\"story\",{\"_11\":12,\"_13\":14,\"_15\":16,\"_17\":18,\"_19\":20,\"_21\":22},\"number\",8,\"title\",\"Storytime #8 — Bamba and the Rainbow Blanket 🐘\",\"text\",\"The night was a little bit cold.\\nBamba the elephant shivered. \\\"Brrr.\\\"\\nHer rainbow trunk shivered too. \\\"Brrr, brrr.\\\"\\n\\nThen Bamba had an idea.\\nShe took her rainbow blanket — red, orange, yellow,\\ngreen, blue and purple — and shook it out.\\nShake, shake, shake!\\n\\n\\\"Come,\\\" said Bamba. \\\"There is room for everyone.\\\"\\nMomo came, with cold toes.\\nFifi came, on one cold leg.\\nDidi came, with a cold little beak. \\\"Quack.\\\"\\n\\nUnder the rainbow blanket, everyone was warm.\\n\\\"Toot,\\\" said Bamba, very softly. \\\"Good night, toes.\\\"\\n\\\"Good night, leg,\\\" said Fifi.\\n\\\"Good night, beak,\\\" said Didi.\\n\\nAnd the rainbow blanket held them all,\\nlike the sky holds the stars.\\n\\nGood night, little star. 🌟\",\"parentPromo\",\"💛 A new Bamba World bedtime story every day — free, always. Come back tomorrow for Storytime #9! And sing with us on YouTube: @BambaWorldKids 🎵\",\"readingLine\",\"For ages 2–5 · 2 minutes · A new story every day\",\"path\",\"/bedtime-stories/story-8\",\"origin\",\"https://bambaworldkids.com\"]\n");</script><!--$--><script>window.__reactRouterContext.streamController.close();</script><!--/$--><!--/$--><!-- bamba-no-lamp v1 -->
+<script>
+(function(){
+'use strict';
+function killLamp(){
+  try{
+    var removed=false;
+    var nodes=document.querySelectorAll('section.reading-lamp');
+    for(var i=0;i<nodes.length;i++){if(nodes[i].parentNode){nodes[i].parentNode.removeChild(nodes[i]);removed=true;}}
+    if(removed)return;
+    var hs=document.querySelectorAll('h1,h2,h3,h4');
+    for(var j=0;j<hs.length;j++){
+      if(hs[j].textContent&&hs[j].textContent.indexOf('Your reading lamp')!==-1){
+        var t=hs[j].closest?hs[j].closest('section'):null;
+        if(!t)t=hs[j].parentElement;
+        if(t&&t.parentNode)t.parentNode.removeChild(t);
+      }
+    }
+  }catch(e){}
+}
+function start(){
+  killLamp();
+  try{
+    var mo=new MutationObserver(function(){killLamp();});
+    if(document.body)mo.observe(document.body,{childList:true,subtree:true});
+    setTimeout(function(){try{mo.disconnect();}catch(e){}},15000);
+  }catch(e){}
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',start);}else{start();}
+})();
+</script>
+</body></html>

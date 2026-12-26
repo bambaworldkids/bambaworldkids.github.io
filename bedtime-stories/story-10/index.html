@@ -131,4 +131,35 @@ import * as route1 from "/assets/bedtime-story-B132UQ0B.js";
 };
   window.__reactRouterRouteModules = {"root":route0,"routes/bedtime-story":route1};
 
-import("/assets/entry.client-Iv-QlHP8.js");</script><!--$--><script>window.__reactRouterContext.streamController.enqueue("[{\"_1\":2,\"_3\":-5,\"_4\":-5},\"loaderData\",{\"_5\":6,\"_7\":8},\"actionData\",\"errors\",\"root\",{\"_23\":24},\"routes/bedtime-story\",{\"_9\":10},\"story\",{\"_11\":12,\"_13\":14,\"_15\":16,\"_17\":18,\"_19\":20,\"_21\":22},\"number\",10,\"title\",\"Storytime #10 — Good Night, Rainbow Street 🌈\",\"text\",\"Rainbow Street was quiet.\\nIn the round yellow house, Snorre the snail was home.\\n\\\"Good night, house,\\\" said Snorre, and slid inside his shell.\\n\\nIn the pointy blue house, Leo the lion cub yawned.\\n\\\"Raaah,\\\" yawned Leo — the smallest roar in the world.\\n\\nDoktor Pella the penguin closed her little bag. Click.\\n\\\"Everyone is well,\\\" she said. \\\"Everyone can sleep.\\\"\\nMilla the cow lay down in the meadow. \\\"Mooo… night.\\\"\\nUlla the owl opened her big eyes. \\\"My day is starting!\\\"\\nUlla watches the street all night, so everyone can dream.\\n\\nAnd Toto sat on his bench by the monument stone.\\nHe looked at the golden flower, sleeping under the moon.\\n\\\"…we grew it… together,\\\" said Toto. \\\"Good… night… street.\\\"\\n\\nOne by one, the windows of Rainbow Street went dark.\\nOne by one, the friends dreamed.\\nAnd the street dreamed too — of tomorrow.\\n\\nGood night, little star. 🌟\",\"parentPromo\",\"💛 From 1 January 2027, a brand-new Bamba World bedtime story every day — free, always. And sing with us on YouTube: @BambaWorldKids 🎵\",\"readingLine\",\"For ages 2–5 · 2 minutes · A new story every day\",\"path\",\"/bedtime-stories/story-10\",\"origin\",\"https://bambaworldkids.com\"]\n");</script><!--$--><script>window.__reactRouterContext.streamController.close();</script><!--/$--><!--/$--></body></html>
+import("/assets/entry.client-Iv-QlHP8.js");</script><!--$--><script>window.__reactRouterContext.streamController.enqueue("[{\"_1\":2,\"_3\":-5,\"_4\":-5},\"loaderData\",{\"_5\":6,\"_7\":8},\"actionData\",\"errors\",\"root\",{\"_23\":24},\"routes/bedtime-story\",{\"_9\":10},\"story\",{\"_11\":12,\"_13\":14,\"_15\":16,\"_17\":18,\"_19\":20,\"_21\":22},\"number\",10,\"title\",\"Storytime #10 — Good Night, Rainbow Street 🌈\",\"text\",\"Rainbow Street was quiet.\\nIn the round yellow house, Snorre the snail was home.\\n\\\"Good night, house,\\\" said Snorre, and slid inside his shell.\\n\\nIn the pointy blue house, Leo the lion cub yawned.\\n\\\"Raaah,\\\" yawned Leo — the smallest roar in the world.\\n\\nDoktor Pella the penguin closed her little bag. Click.\\n\\\"Everyone is well,\\\" she said. \\\"Everyone can sleep.\\\"\\nMilla the cow lay down in the meadow. \\\"Mooo… night.\\\"\\nUlla the owl opened her big eyes. \\\"My day is starting!\\\"\\nUlla watches the street all night, so everyone can dream.\\n\\nAnd Toto sat on his bench by the monument stone.\\nHe looked at the golden flower, sleeping under the moon.\\n\\\"…we grew it… together,\\\" said Toto. \\\"Good… night… street.\\\"\\n\\nOne by one, the windows of Rainbow Street went dark.\\nOne by one, the friends dreamed.\\nAnd the street dreamed too — of tomorrow.\\n\\nGood night, little star. 🌟\",\"parentPromo\",\"💛 From 1 January 2027, a brand-new Bamba World bedtime story every day — free, always. And sing with us on YouTube: @BambaWorldKids 🎵\",\"readingLine\",\"For ages 2–5 · 2 minutes · A new story every day\",\"path\",\"/bedtime-stories/story-10\",\"origin\",\"https://bambaworldkids.com\"]\n");</script><!--$--><script>window.__reactRouterContext.streamController.close();</script><!--/$--><!--/$--><!-- bamba-no-lamp v1 -->
+<script>
+(function(){
+'use strict';
+function killLamp(){
+  try{
+    var removed=false;
+    var nodes=document.querySelectorAll('section.reading-lamp');
+    for(var i=0;i<nodes.length;i++){if(nodes[i].parentNode){nodes[i].parentNode.removeChild(nodes[i]);removed=true;}}
+    if(removed)return;
+    var hs=document.querySelectorAll('h1,h2,h3,h4');
+    for(var j=0;j<hs.length;j++){
+      if(hs[j].textContent&&hs[j].textContent.indexOf('Your reading lamp')!==-1){
+        var t=hs[j].closest?hs[j].closest('section'):null;
+        if(!t)t=hs[j].parentElement;
+        if(t&&t.parentNode)t.parentNode.removeChild(t);
+      }
+    }
+  }catch(e){}
+}
+function start(){
+  killLamp();
+  try{
+    var mo=new MutationObserver(function(){killLamp();});
+    if(document.body)mo.observe(document.body,{childList:true,subtree:true});
+    setTimeout(function(){try{mo.disconnect();}catch(e){}},15000);
+  }catch(e){}
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',start);}else{start();}
+})();
+</script>
+</body></html>
