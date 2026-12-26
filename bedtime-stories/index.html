@@ -130,4 +130,60 @@ function start(){
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',start);}else{start();}
 })();
 </script>
+<!-- bamba-story-thumbs v1 -->
+<script>
+(function(){
+'use strict';
+var THUMBS={
+1:{src:'/media/c7dc7fe25a64977bbf052b2ba9c2e501.jpg',alt:'Zini the zebra and Momo the monkey asleep side by side in a blanket tent hung with fairy lights, a soft starry blanket over them and a small lantern glowing beside them.'},
+2:{src:'/media/a2d6f71dd021b52bc59bb3f9ecf008e8.jpg',alt:'Bamba the purple elephant and Toto the green turtle smiling with eyes closed as they share an open blue storybook with a moon and stars on its cover, tucked together in a cozy bed by a warm lamp and a moonlit window.'},
+3:{src:'/media/95bca0bae7417dad45af82a9c85e581c.jpg',alt:'Didi the duckling with her eyes closed in a bubble bath, a pink towel resting on the tub and a little rubber duck floating beside her in a moonlit bathroom.'},
+4:{src:'/media/bb44215a9d5cddee2360a7ae53df9ae5.jpg',alt:'Momo the monkey yawning in a woven hammock, hugging a sleepy banana with closed eyes under a blue blanket patterned with stars, string lights glowing behind him.'},
+5:{src:'/media/9ff123bcb51aae976977e0044765d2c6.jpg',alt:'Bibo the turquoise bus smiling with his eyes closed, tucked under a blue star blanket in a cozy wooden workshop with warm lights and a moonlit window.'},
+6:{src:'/media/c7c4d7d5893da46bbcf10f72961b9e39.jpg',alt:'Fifi the pink flamingo asleep in a pink pillow bed with heart-shaped sunglasses pushed up on her head, a heart lamp and glowing string lights behind her.'},
+7:{src:'/media/8ae4d0ed21e7f7635870e69896c2f46a.jpg',alt:'Zini the zebra with her rainbow mane and striped sweater sitting up in bed, eyes closed, holding an open picture book with a rainbow on its cover beside a glowing lamp.'},
+8:{src:'/media/158221ef59779fa517d35d70fd7ef0c6.jpg',alt:'Bamba the purple elephant asleep in bed with a pink polka-dot bow and a star on her forehead, hugging a brown teddy bear under a lavender star blanket beside a moonlit window.'},
+9:{src:'/media/56fbf416904e1a0ac13e97a20a226eef.jpg',alt:'Toto the green turtle asleep on a mossy garden path at night while glowing fireflies with tiny wings float above him among pink flowers.'},
+10:{src:'/media/bb9f0ae362099f7efbc630b94654ed0b.jpg',alt:'Bamba the purple elephant brushing her rainbow trunk at a bathroom sink with a toothbrush, a rainbow towel hanging nearby and a moonlit night sky in the window.'}
+};
+function addThumb(a){
+  try{
+    if(a.querySelector('img[data-bamba-thumb]'))return;
+    var m=/\/story-(\d+)$/.exec(a.getAttribute('href')||'');
+    if(!m)return;
+    var t=THUMBS[parseInt(m[1],10)];
+    if(!t)return;
+    var span=null,spans=a.querySelectorAll('span');
+    for(var i=0;i<spans.length;i++){if(spans[i].querySelector('strong')){span=spans[i];break;}}
+    if(!span)return;
+    var img=document.createElement('img');
+    img.setAttribute('data-bamba-thumb','1');
+    img.src=t.src;
+    img.alt=t.alt;
+    img.width=72;
+    img.height=72;
+    img.decoding='async';
+    img.setAttribute('style','border-radius:18px;object-fit:cover;flex:none');
+    a.insertBefore(img,span);
+  }catch(e){}
+}
+function ensure(){
+  try{
+    var links=document.querySelectorAll('.newest-story-list a[href^="/bedtime-stories/story-"],.bedtime-story-list a[href^="/bedtime-stories/story-"]');
+    for(var i=0;i<links.length;i++)addThumb(links[i]);
+  }catch(e){}
+}
+function start(){
+  ensure();
+  setTimeout(ensure,1000);
+  setTimeout(ensure,3000);
+  try{
+    var mo=new MutationObserver(function(){ensure();});
+    if(document.body)mo.observe(document.body,{childList:true,subtree:true});
+    setTimeout(function(){try{mo.disconnect();}catch(e){}},15000);
+  }catch(e){}
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',start);}else{start();}
+})();
+</script>
 </body></html>
