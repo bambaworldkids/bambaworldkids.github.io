@@ -1,0 +1,1290 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Bamba World – Learning Games for Kids 2–5</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --sky-top: #7dd3fc;
+        --sky-bottom: #e0f2fe;
+        --ink: #1e3a5f;
+        --ink-soft: #3d5a80;
+        --card: #ffffff;
+        --bubble: #ffffff;
+        --shadow: rgba(30, 58, 95, 0.18);
+        --grass: #4ade80;
+        --grass-dark: #22c55e;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --sky-top: #172554;
+          --sky-bottom: #1e3a5f;
+          --ink: #e0f2fe;
+          --ink-soft: #bae6fd;
+          --card: #243b63;
+          --bubble: #243b63;
+          --shadow: rgba(0, 0, 0, 0.45);
+          --grass: #166534;
+          --grass-dark: #14532d;
+        }
+      }
+      * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        font-family: "Baloo 2", "Comic Sans MS", Tahoma, system-ui, sans-serif;
+        color: var(--ink);
+        background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 70%);
+        min-height: 100dvh;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        overflow-x: hidden;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+      /* ---------- scenery ---------- */
+      .sun {
+        position: fixed; top: 18px; right: 22px; width: 72px; height: 72px;
+        border-radius: 50%; background: #fde047;
+        box-shadow: 0 0 0 10px rgba(253, 224, 71, 0.35), 0 0 42px 14px rgba(253, 224, 71, 0.45);
+        z-index: 0; pointer-events: none;
+      }
+      .cloud {
+        position: fixed; background: rgba(255,255,255,0.9); border-radius: 999px;
+        z-index: 0; pointer-events: none;
+      }
+      .cloud::before, .cloud::after {
+        content: ""; position: absolute; background: inherit; border-radius: 50%;
+      }
+      .cloud.c1 { width: 110px; height: 34px; top: 44px; left: 4%; animation: drift 46s linear infinite alternate; }
+      .cloud.c1::before { width: 52px; height: 52px; top: -26px; left: 16px; }
+      .cloud.c1::after { width: 38px; height: 38px; top: -18px; right: 14px; }
+      .cloud.c2 { width: 84px; height: 26px; top: 130px; right: 12%; opacity: .8; animation: drift 58s linear infinite alternate-reverse; }
+      .cloud.c2::before { width: 40px; height: 40px; top: -20px; left: 12px; }
+      .cloud.c2::after { width: 28px; height: 28px; top: -13px; right: 10px; }
+      .cloud.c3 { width: 70px; height: 22px; top: 210px; left: 10%; opacity: .65; animation: drift 64s linear infinite alternate; }
+      .cloud.c3::before { width: 32px; height: 32px; top: -16px; left: 10px; }
+      .cloud.c3::after { width: 24px; height: 24px; top: -11px; right: 8px; }
+      @keyframes drift { from { transform: translateX(-16px); } to { transform: translateX(42px); } }
+      .grass {
+        position: fixed; left: 0; right: 0; bottom: 0; height: 54px; z-index: 0; pointer-events: none;
+        background:
+          radial-gradient(ellipse 90px 34px at 8% 100%, var(--grass) 98%, transparent),
+          radial-gradient(ellipse 120px 42px at 32% 100%, var(--grass-dark) 98%, transparent),
+          radial-gradient(ellipse 100px 36px at 58% 100%, var(--grass) 98%, transparent),
+          radial-gradient(ellipse 130px 44px at 84% 100%, var(--grass-dark) 98%, transparent),
+          linear-gradient(180deg, transparent 55%, var(--grass) 56%);
+      }
+
+      .wrap { position: relative; z-index: 1; max-width: 920px; margin: 0 auto; padding: 18px 16px 90px; }
+
+      /* ---------- top bar ---------- */
+      .topbar { display: flex; align-items: center; justify-content: space-between; min-height: 56px; }
+      .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.45rem; letter-spacing: .01em; }
+      .brand .bear { font-size: 2.3rem; line-height: 1; display: inline-block; animation: wave 2.6s ease-in-out infinite; transform-origin: 70% 80%; }
+      @keyframes wave { 0%,100% { transform: rotate(0deg); } 12% { transform: rotate(14deg); } 24% { transform: rotate(-8deg); } 36% { transform: rotate(10deg); } 48% { transform: rotate(0deg); } }
+      .top-actions { display: flex; gap: 10px; }
+      .icon-btn {
+        width: 56px; height: 56px; border-radius: 50%; background: var(--card);
+        font-size: 1.6rem; display: grid; place-items: center;
+        box-shadow: 0 4px 0 var(--shadow); transition: transform .12s;
+      }
+      .icon-btn:active { transform: scale(.92); }
+
+      /* ---------- home & language ---------- */
+      .hello { text-align: center; margin: 10px 0 6px; }
+      .hello h1 { font-size: clamp(1.9rem, 6vw, 3rem); margin: 0; font-weight: 800; line-height: 1.12; }
+      .hello p { margin: 6px 0 0; font-size: clamp(1.05rem, 3.4vw, 1.3rem); color: var(--ink-soft); font-weight: 600; }
+      .tiles {
+        display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 26px;
+      }
+      @media (min-width: 640px) { .tiles { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
+      .tile {
+        border-radius: 28px; padding: 22px 10px 18px; text-align: center; color: #fff;
+        box-shadow: 0 7px 0 rgba(0,0,0,.18), 0 14px 24px var(--shadow);
+        transition: transform .14s; min-height: 158px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      }
+      .tile:hover { transform: translateY(-3px) rotate(-.6deg); }
+      .tile:active { transform: scale(.95); }
+      .tile .big { font-size: clamp(3rem, 11vw, 4.2rem); line-height: 1.05; filter: drop-shadow(0 4px 4px rgba(0,0,0,.2)); }
+      .tile .name { font-size: clamp(1.25rem, 4.6vw, 1.6rem); font-weight: 800; text-shadow: 0 2px 0 rgba(0,0,0,.18); }
+      .tile .sub { font-size: .95rem; font-weight: 600; opacity: .92; }
+      .t-red { background: linear-gradient(160deg, #f87171, #dc2626); }
+      .t-orange { background: linear-gradient(160deg, #fb923c, #ea580c); }
+      .t-green { background: linear-gradient(160deg, #4ade80, #16a34a); }
+      .t-blue { background: linear-gradient(160deg, #60a5fa, #2563eb); }
+      .t-purple { background: linear-gradient(160deg, #c084fc, #9333ea); }
+      .t-pink { background: linear-gradient(160deg, #f472b6, #db2777); }
+      .t-yellow { background: linear-gradient(160deg, #fbbf24, #d97706); }
+      .t-teal { background: linear-gradient(160deg, #2dd4bf, #0d9488); }
+      .t-indigo { background: linear-gradient(160deg, #818cf8, #4f46e5); }
+      .t-rose { background: linear-gradient(160deg, #fb7185, #e11d48); }
+      .t-lime { background: linear-gradient(160deg, #a3e635, #65a30d); }
+      .t-cyan { background: linear-gradient(160deg, #22d3ee, #0891b2); }
+
+      .section-title { font-size: clamp(1.45rem, 5vw, 1.95rem); font-weight: 800; margin: 36px 4px 0; }
+      .tiles { margin-top: 14px; }
+      .choice .shadow-emoji { filter: brightness(0); opacity: .55; }
+      .play-stage { display: none; margin: 22px auto 0; max-width: 680px; }
+      .play-stage.show { display: block; }
+      .piano { display: flex; gap: 8px; }
+      .piano-key {
+        flex: 1; height: 200px; border-radius: 14px 14px 20px 20px; color: #fff;
+        font-weight: 800; font-size: 1.15rem; display: flex; align-items: flex-end;
+        justify-content: center; padding-bottom: 16px; min-width: 0;
+        box-shadow: 0 7px 0 var(--shadow); transition: transform .1s;
+        text-shadow: 0 2px 0 rgba(0,0,0,.2);
+      }
+      .piano-key:active, .piano-key.hit { transform: translateY(6px) scale(.97); }
+      @media (max-width: 520px) { .piano-key { height: 160px; font-size: .95rem; } .piano { gap: 5px; } }
+      .paint-shape {
+        display: block; margin: 0 auto; width: min(64vw, 310px); aspect-ratio: 1;
+        background: var(--card); border-radius: 38px; padding: 24px;
+        box-shadow: 0 7px 0 var(--shadow); transition: transform .14s;
+      }
+      .paint-shape:active { transform: scale(.96); }
+      .paint-shape svg { width: 100%; height: 100%; display: block; }
+      .paint-colors { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 22px; }
+      .paint-color {
+        width: 66px; height: 66px; border-radius: 50%; border: 4px solid #fff;
+        box-shadow: inset -6px -8px 0 rgba(0,0,0,.14), inset 5px 6px 0 rgba(255,255,255,.3), 0 5px 0 var(--shadow);
+        transition: transform .12s;
+      }
+      .paint-color:active { transform: scale(.9); }
+      .bubble-stage {
+        position: relative; height: 350px; border-radius: 34px; overflow: hidden;
+        background: rgba(255,255,255,.28); box-shadow: inset 0 0 0 3px rgba(255,255,255,.45);
+      }
+      .pop-bubble {
+        position: absolute; border-radius: 50%; animation: bob 1.7s ease-in-out infinite;
+        box-shadow: inset -8px -10px 18px rgba(255,255,255,.35), inset 6px 8px 14px rgba(255,255,255,.65);
+      }
+      .pop-bubble:active { transform: scale(.92); }
+      .parent-tip {
+        margin: 30px auto 0; max-width: 560px; text-align: center;
+        background: var(--card); border-radius: 20px; padding: 14px 18px;
+        font-size: 1rem; font-weight: 600; color: var(--ink-soft);
+        box-shadow: 0 4px 0 var(--shadow);
+      }
+
+      .lang-tiles {
+        display: grid; grid-template-columns: 1fr; gap: 14px;
+        margin: 30px auto 0; max-width: 440px;
+      }
+      @media (min-width: 640px) {
+        .lang-tiles { grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: 820px; }
+      }
+      .lang-tile { min-height: 118px; }
+      @media (min-width: 640px) { .lang-tile { min-height: 200px; } }
+      .only-game-name {
+        display: none; margin: 18px auto 0; max-width: 560px; text-align: center;
+        background: var(--card); border-radius: 999px; padding: 12px 22px;
+        font-size: clamp(1.25rem, 4.6vw, 1.7rem); font-weight: 800;
+        box-shadow: 0 5px 0 var(--shadow);
+      }
+      .only-game-name.show { display: block; }
+
+      /* ---------- fyra spel / four games / cuatro juegos ---------- */
+      .big-games {
+        display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 26px;
+      }
+      @media (min-width: 640px) { .big-games { gap: 22px; } }
+      .big-game { min-height: 218px; padding: 26px 14px 22px; border-radius: 34px; }
+      @media (max-width: 639px) {
+        .big-game { min-height: 208px; padding: 20px 10px 18px; border-radius: 28px; }
+        .big-game .name { font-size: 1.32rem; }
+        .big-game .sub { font-size: .92rem; }
+      }
+      .big-game .big { font-size: clamp(3.6rem, 12vw, 5rem); }
+      .big-game .name { font-size: clamp(1.45rem, 5.2vw, 2rem); line-height: 1.12; }
+      .big-game .sub { font-size: clamp(.95rem, 3.4vw, 1.1rem); line-height: 1.25; }
+      .count-badge {
+        margin-top: 8px; background: rgba(255,255,255,.28); border-radius: 999px;
+        padding: 4px 14px; font-weight: 800; font-size: .95rem;
+      }
+      .cat-head { margin-top: 6px; }
+      .cat-banner {
+        margin-top: 18px; border-radius: 34px; color: #fff; padding: 24px 24px 22px;
+        display: flex; align-items: center; gap: 18px; text-align: left;
+        box-shadow: 0 7px 0 rgba(0,0,0,.18), 0 14px 24px var(--shadow);
+      }
+      .cat-banner .cat-icon { font-size: clamp(3.4rem, 12vw, 4.8rem); line-height: 1; flex: none; filter: drop-shadow(0 4px 4px rgba(0,0,0,.2)); }
+      .cat-banner h1 { margin: 0; font-size: clamp(1.7rem, 6vw, 2.6rem); font-weight: 800; line-height: 1.1; text-shadow: 0 2px 0 rgba(0,0,0,.18); }
+      .cat-banner p { margin: 4px 0 0; font-size: clamp(1rem, 3.8vw, 1.25rem); font-weight: 700; opacity: .95; }
+      .download-box {
+        margin: 30px auto 0; max-width: 680px; background: var(--card);
+        border-radius: 24px; padding: 18px; box-shadow: 0 4px 0 var(--shadow);
+      }
+      .download-box h2 { margin: 0 0 14px; font-size: 1.15rem; font-weight: 800; text-align: center; color: var(--ink-soft); }
+      .download-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+      @media (min-width: 640px) { .download-grid { grid-template-columns: repeat(2, 1fr); } }
+      .dl-btn {
+        display: block; text-align: center; text-decoration: none; color: var(--ink);
+        background: var(--sky-bottom); border-radius: 18px; padding: 14px 12px;
+        font-weight: 800; font-size: 1.05rem; box-shadow: 0 4px 0 var(--shadow);
+        transition: transform .12s;
+      }
+      .dl-btn:active { transform: scale(.96); }
+      .lang-tile .flag { font-size: clamp(3.4rem, 12vw, 4.6rem); line-height: 1.1; filter: drop-shadow(0 4px 4px rgba(0,0,0,.25)); }
+      .lang-tile .name { font-size: clamp(1.7rem, 6vw, 2.1rem); }
+      .lang-tile .sub { font-size: 1.1rem; }
+
+      /* ---------- game screen ---------- */
+      .screen { display: none; }
+      .screen.active { display: block; }
+      .game-head { display: flex; align-items: center; gap: 12px; margin-top: 6px; }
+      .back-btn {
+        display: inline-flex; align-items: center; gap: 6px;
+        background: var(--card); border-radius: 999px; padding: 10px 20px 10px 14px;
+        font-size: 1.2rem; font-weight: 800; box-shadow: 0 4px 0 var(--shadow);
+        min-height: 56px; transition: transform .12s;
+      }
+      .back-btn:active { transform: scale(.94); }
+      .stars { margin-left: auto; display: flex; gap: 3px; font-size: clamp(1.5rem, 5.5vw, 2rem); line-height: 1; }
+      .stars span { filter: grayscale(1); opacity: .35; transition: all .3s; }
+      .stars span.on { filter: none; opacity: 1; transform: scale(1.18) rotate(-8deg); }
+
+      .prompt-row { display: flex; align-items: flex-end; gap: 12px; margin: 26px 0 8px; }
+      .mascot { font-size: clamp(3.2rem, 12vw, 4.6rem); line-height: 1; flex: none; animation: bob 2.2s ease-in-out infinite; }
+      @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+      .bubble {
+        position: relative; background: var(--bubble); border-radius: 24px;
+        padding: 14px 20px; font-size: clamp(1.45rem, 5.6vw, 2.1rem); font-weight: 800;
+        line-height: 1.2; box-shadow: 0 5px 0 var(--shadow); flex: 1;
+      }
+      .bubble::before {
+        content: ""; position: absolute; left: -10px; bottom: 20px;
+        border: 12px solid transparent; border-right-color: var(--bubble); border-left: 0;
+      }
+      .speak-btn {
+        flex: none; width: 64px; height: 64px; border-radius: 50%;
+        background: #facc15; font-size: 1.9rem; display: grid; place-items: center;
+        box-shadow: 0 5px 0 rgba(0,0,0,.18); transition: transform .12s;
+      }
+      .speak-btn:active { transform: scale(.9); }
+
+      .hint { text-align: center; font-size: 1.1rem; font-weight: 700; color: var(--ink-soft); min-height: 1.6em; margin: 6px 0 0; }
+
+      .count-stage {
+        display: none; flex-wrap: wrap; justify-content: center; gap: 8px 14px;
+        margin: 14px auto 4px; max-width: 560px; min-height: 96px; align-items: center;
+      }
+      .count-stage.show { display: flex; }
+      .count-item {
+        font-size: clamp(3.4rem, 13vw, 4.6rem); line-height: 1.1; padding: 2px 6px;
+        border-radius: 20px; transition: transform .18s, background .18s; min-width: 64px; min-height: 64px;
+      }
+      .count-item.counted { transform: scale(1.22) rotate(-6deg); background: rgba(250, 204, 21, .45); }
+
+      .choices {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+        margin: 22px auto 0; max-width: 680px;
+      }
+      @media (min-width: 640px) { .choices { gap: 22px; } }
+      .choice {
+        background: var(--card); border-radius: 30px; aspect-ratio: 1 / 1.02;
+        display: grid; place-items: center; padding: 10px;
+        box-shadow: 0 7px 0 var(--shadow); transition: transform .15s;
+        font-weight: 800;
+      }
+      .choice:hover { transform: translateY(-3px); }
+      .choice:active { transform: scale(.94); }
+      .choice .emoji { font-size: clamp(3.6rem, 15vw, 5.6rem); line-height: 1.1; }
+      .choice .glyph { font-size: clamp(3.4rem, 14vw, 5.2rem); line-height: 1; }
+      .choice svg { width: 72%; height: 72%; }
+      .choice.correct { background: #bbf7d0; animation: pop .55s ease; }
+      .choice.wrong { animation: wiggle .45s ease; opacity: .55; }
+      @keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.14) rotate(2deg); } 100% { transform: scale(1.05); } }
+      @keyframes wiggle { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-8px) rotate(-2deg); } 75% { transform: translateX(8px) rotate(2deg); } }
+
+      .blob {
+        width: 76%; aspect-ratio: 1; border-radius: 46% 54% 52% 48% / 52% 46% 54% 48%;
+        position: relative; box-shadow: inset -8px -10px 0 rgba(0,0,0,.12), inset 6px 8px 0 rgba(255,255,255,.28);
+      }
+      .blob::before, .blob::after {
+        content: ""; position: absolute; top: 34%; width: 11%; aspect-ratio: 1;
+        background: #1e293b; border-radius: 50%;
+        box-shadow: inset 2px 2px 0 rgba(255,255,255,.85);
+      }
+      .blob::before { left: 28%; } .blob::after { right: 28%; }
+      .blob .mouth {
+        position: absolute; left: 50%; top: 52%; width: 34%; height: 20%;
+        transform: translateX(-50%); border-bottom: 5px solid #1e293b; border-radius: 50%;
+      }
+
+      /* ---------- memory ---------- */
+      .memory-grid {
+        display: none; grid-template-columns: repeat(3, 1fr); gap: 14px;
+        margin: 22px auto 0; max-width: 520px;
+      }
+      .memory-grid.show { display: grid; }
+      .mem-card {
+        aspect-ratio: 1 / 1.08; border-radius: 26px; font-size: clamp(3.2rem, 13vw, 4.6rem);
+        display: grid; place-items: center; line-height: 1;
+        background: linear-gradient(160deg, #c084fc, #9333ea); color: #fff;
+        box-shadow: 0 7px 0 var(--shadow); transition: transform .18s, background .18s;
+      }
+      .mem-card:active { transform: scale(.94); }
+      .mem-card.flipped { background: var(--card); }
+      .mem-card.matched { background: #bbf7d0; animation: pop .5s ease; }
+
+      /* ---------- celebration ---------- */
+      .celebrate {
+        position: fixed; inset: 0; z-index: 40; display: none;
+        place-items: center; background: rgba(30, 58, 95, .45); padding: 18px;
+      }
+      .celebrate.show { display: grid; }
+      .celebrate-card {
+        background: var(--card); border-radius: 36px; text-align: center;
+        padding: 30px 26px 26px; max-width: 460px; width: 100%;
+        box-shadow: 0 18px 44px rgba(0,0,0,.3); animation: pop .5s ease;
+      }
+      .celebrate-card .trophy { font-size: 5.2rem; line-height: 1.1; }
+      .celebrate-card h2 { margin: 4px 0 2px; font-size: 2.2rem; font-weight: 800; }
+      .celebrate-card p { margin: 0 0 20px; font-size: 1.2rem; font-weight: 700; color: var(--ink-soft); }
+      .celebrate-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+      .big-btn {
+        border-radius: 999px; padding: 14px 26px; font-size: 1.3rem; font-weight: 800; color: #fff;
+        box-shadow: 0 6px 0 rgba(0,0,0,.2); min-height: 60px; transition: transform .12s;
+      }
+      .big-btn:active { transform: scale(.94); }
+      .big-btn.green { background: linear-gradient(160deg, #4ade80, #16a34a); }
+      .big-btn.blue { background: linear-gradient(160deg, #60a5fa, #2563eb); }
+
+      .confetti { position: fixed; top: -16px; z-index: 50; pointer-events: none; border-radius: 3px; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .cloud, .mascot, .brand .bear { animation: none; }
+        .choice, .tile, .mem-card { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sun" aria-hidden="true"></div>
+    <div class="cloud c1" aria-hidden="true"></div>
+    <div class="cloud c2" aria-hidden="true"></div>
+    <div class="cloud c3" aria-hidden="true"></div>
+    <div class="grass" aria-hidden="true"></div>
+
+    <div class="wrap">
+      <div class="topbar">
+        <a class="brand" href="/" style="text-decoration:none;color:inherit"><span class="bear" aria-hidden="true">🐻</span> Bamba</a>
+        <div class="top-actions">
+          <button class="icon-btn" id="soundBtn" aria-label="Sound on or off">🔊</button>
+        </div>
+      </div>
+
+      
+
+      <!-- HOME: fyra spel / four games / cuatro juegos -->
+      <section class="screen active" id="homeScreen">
+        <div class="hello">
+          <h1 id="helloTitle">Hej! Vilket spel vill du spela?</h1>
+          <p id="helloSub">Välj ett av Bambas fyra spel!</p>
+        </div>
+        <div class="big-games" id="bigGames"></div>
+        <div class="parent-tip" id="parentTip"></div>
+        </section>
+
+      <!-- ETT SPEL / ONE GAME / UN JUEGO -->
+      <section class="screen" id="categoryScreen">
+        <div class="cat-head">
+          <button class="back-btn" id="catBackBtn" aria-label="Back to all games">⬅️ All games</button>
+        </div>
+        <div class="cat-banner" id="catBanner"></div>
+        <div class="tiles" id="catTiles"></div>
+      </section>
+
+      <!-- GAME -->
+      <section class="screen" id="gameScreen">
+        <div class="game-head">
+          <button class="back-btn" id="backBtn" aria-label="Back to the games">⬅️ Games</button>
+          <div class="stars" id="stars" aria-label="Stars"></div>
+        </div>
+        <div class="prompt-row">
+          <div class="mascot" aria-hidden="true">🐻</div>
+          <div class="bubble" id="prompt">…</div>
+          <button class="speak-btn" id="speakBtn" aria-label="Hear the question again">🔊</button>
+        </div>
+        <p class="hint" id="hint"></p>
+        <div class="count-stage" id="countStage"></div>
+        <div class="choices" id="choices"></div>
+        <div class="memory-grid" id="memoryGrid"></div>
+        <div class="play-stage" id="playStage"></div>
+      </section>
+    </div>
+
+    <!-- CELEBRATION -->
+    <div class="celebrate" id="celebrate" role="dialog" aria-label="Great job">
+      <div class="celebrate-card">
+        <div class="trophy" aria-hidden="true">🏆</div>
+        <h2 id="celebrateTitle">Hooray!</h2>
+        <p id="celebrateText">You collected all the stars!</p>
+        <div class="celebrate-btns">
+          <button class="big-btn green" id="againBtn">▶️ Play again</button>
+          <button class="big-btn blue" id="homeBtn">🏠 Home</button>
+        </div>
+      </div>
+    </div>
+
+    
+    <script>      "use strict";
+
+      function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+      var STR = {
+          locale: "en-US",
+          title: "Learning games for kids 2–5",
+          hello: "Hi! Which game do you want to play?",
+          helloSub: "Choose one of Bamba's four games!",
+          tip: "💡 Tip for grown-ups: there are four different games to choose from. Turn the sound on 🔊 and the game will talk and say what to look for. Wrong answers are never punished — your child can always try again.",
+          greeting: "Hello! Let's play!",
+          letsGo: function (n) { return n + "! Let's go!"; },
+          back: "⬅️ Home", home: "🏠 Home", again: "▶️ Play again",
+          soundOn: "Sound on!",
+          praise: ["Great job!", "Well done!", "Fantastic!", "You did it!", "Super!", "Hooray!"],
+          wrongHint: "Almost! Try again 💪",
+          wrongSpeech: "Almost! Try again.",
+          celebrateText: function (g) { return "You collected all " + g + " stars! ⭐⭐⭐⭐⭐"; },
+          celebrateSpeech: "Hooray! You collected all the stars! Great job!",
+          colorPrompt: function (c) { return "Find the " + c.name + " one!"; },
+          colorPromptSpeech: function (c) { return "Find the " + c.name + " one!"; },
+          colorCorrect: function (c) { return "That's " + c.name + "!"; },
+          vocabPrompt: function (v) { return "Where is " + v.def + "?"; },
+          vocabCorrect: function (v) { return "That's " + v.indef + "!" + (v.sound ? " " + v.sound : ""); },
+          shapePrompt: function (s) { return "Find the " + s.name + "!"; },
+          shapeCorrect: function (s) { return "That's " + s.indef + "!"; },
+          letterPrompt: function (ch) { return "Find the letter " + ch + "!"; },
+          letterCorrect: function (l) { return l.ch + " is for " + l.word + "! " + l.emoji; },
+          describePrompt: function (o) { return "Find " + o.prompt + "!"; },
+          countPrompt: function (f) { return "How many " + f.plural + " do you see?"; },
+          countPromptSpeech: function (f) { return "How many " + f.plural + " do you see? Count them!"; },
+          countHint: "Tap the fruit to count 👆",
+          countDone: function (n, f, num) { return (n === 1 ? cap(f.one) : cap(num) + " " + f.plural) + "! Pick the right number 👇"; },
+          countCorrect: function (n, f, num) { return n === 1 ? "That's " + f.one + "!" : "That's " + num + " " + f.plural + "!"; },
+          memoryPrompt: "Find two that match!",
+          memorySpeech: "Memory! Tap the cards and find two that match.",
+          memoryHint: "Flip the cards 🃏",
+          pairFound: "You found a pair!",
+          soundLabel: "Turn sound on or off", langLabel: "Change language",
+          speakLabel: "Hear the question again", backLabel: "Back to the games",
+          starsLabel: "Stars", celebrateLabel: "Great job",
+          playLabel: function (n) { return "Play " + n; },
+          letterLabel: function (ch) { return "Letter " + ch; },
+          numberLabel: function (n) { return "Number " + n; },
+          countLabel: "Count", memLabel: "Memory card",
+          allGames: "⬅️ All games", backGames: "⬅️ Games", miniWord: "mini-games",
+          downloadTitle: "For the website: download each game as its own HTML file",
+          soundPrompt: function (v) { return "Who says “" + v.sound + "”?"; },
+          shadowPrompt: function (e) { return "Find the shadow! " + e; },
+          samePrompt: function (e) { return "Find the same one! " + e; },
+          sortPrompt: function (c) { return "Find " + c + "!"; },
+          numberPrompt: function (n) { return "Find the number " + n + "!"; },
+          numberCorrect: function (w) { return "That's " + w + "!"; },
+          pianoPrompt: "Play the piano! 🎹", pianoSpeech: "Play the piano! Tap the keys and make music!",
+          pianoHint: "Tap the keys 🎵",
+          paintPrompt: "Paint! 🎨", paintSpeech: "Paint! Pick a color. Tap the picture for a new shape.",
+          paintHint: "Pick a color 👇 Tap the picture for a new shape",
+          bubblesPrompt: "Pop the bubbles! 🫧", bubblesSpeech: "Pop the bubbles! Tap the bubble.",
+          bubblesHint: "Tap the bubble 👆"
+      };
+      function t() { return STR; }
+      function loc(item) { return item; }
+
+      /* ================= data ================= */
+      var COLORS = [{"hex": "#ef4444", "name": "red"}, {"hex": "#3b82f6", "name": "blue"}, {"hex": "#facc15", "name": "yellow"}, {"hex": "#22c55e", "name": "green"}, {"hex": "#f97316", "name": "orange"}, {"hex": "#a855f7", "name": "purple"}, {"hex": "#ec4899", "name": "pink"}, {"hex": "#b45309", "name": "brown"}];
+      var ANIMALS = [{"emoji": "🐶", "indef": "a dog", "def": "the dog", "sound": "Woof woof!"}, {"emoji": "🐱", "indef": "a cat", "def": "the cat", "sound": "Meow!"}, {"emoji": "🐮", "indef": "a cow", "def": "the cow", "sound": "Moo!"}, {"emoji": "🐷", "indef": "a pig", "def": "the pig", "sound": "Oink oink!"}, {"emoji": "🦆", "indef": "a duck", "def": "the duck", "sound": "Quack quack!"}, {"emoji": "🐸", "indef": "a frog", "def": "the frog", "sound": "Ribbit ribbit!"}, {"emoji": "🐴", "indef": "a horse", "def": "the horse", "sound": "Neigh!"}, {"emoji": "🐑", "indef": "a sheep", "def": "the sheep", "sound": "Baa!"}, {"emoji": "🦁", "indef": "a lion", "def": "the lion", "sound": "Roar!"}, {"emoji": "🐘", "indef": "an elephant", "def": "the elephant", "sound": "Toot toot!"}, {"emoji": "🐵", "indef": "a monkey", "def": "the monkey", "sound": "Ooh ooh ah ah!"}, {"emoji": "🐻", "indef": "a bear", "def": "the bear", "sound": "Grr!"}];
+      var FRUIT_VOCAB = [{"emoji": "🍎", "indef": "an apple", "def": "the apple"}, {"emoji": "🍌", "indef": "a banana", "def": "the banana"}, {"emoji": "🍓", "indef": "a strawberry", "def": "the strawberry"}, {"emoji": "🍊", "indef": "an orange", "def": "the orange"}, {"emoji": "🍐", "indef": "a pear", "def": "the pear"}, {"emoji": "🍋", "indef": "a lemon", "def": "the lemon"}, {"emoji": "🍇", "indef": "a grape", "def": "the grape"}, {"emoji": "🍍", "indef": "a pineapple", "def": "the pineapple"}, {"emoji": "🍒", "indef": "a cherry", "def": "the cherry"}, {"emoji": "🍉", "indef": "a watermelon", "def": "the watermelon"}, {"emoji": "🍑", "indef": "a peach", "def": "the peach"}, {"emoji": "🫐", "indef": "a blueberry", "def": "the blueberry"}];
+      var BODY = [{"emoji": "👃", "indef": "a nose", "def": "the nose"}, {"emoji": "👁️", "indef": "an eye", "def": "the eye"}, {"emoji": "👂", "indef": "an ear", "def": "the ear"}, {"emoji": "👄", "indef": "a mouth", "def": "the mouth"}, {"emoji": "✋", "indef": "a hand", "def": "the hand"}, {"emoji": "🦶", "indef": "a foot", "def": "the foot"}, {"emoji": "🦵", "indef": "a leg", "def": "the leg"}, {"emoji": "💪", "indef": "an arm", "def": "the arm"}, {"emoji": "🦷", "indef": "a tooth", "def": "the tooth"}];
+      var FEELINGS = [{"emoji": "😊", "prompt": "the happy one", "sentence": "The face is happy!"}, {"emoji": "😢", "prompt": "the sad one", "sentence": "The face is sad."}, {"emoji": "😠", "prompt": "the angry one", "sentence": "The face is angry!"}, {"emoji": "😴", "prompt": "the sleepy one", "sentence": "The face is sleepy and wants to sleep."}, {"emoji": "😲", "prompt": "the surprised one", "sentence": "The face is surprised!"}, {"emoji": "😨", "prompt": "the scared one", "sentence": "The face looks scared."}, {"emoji": "🤒", "prompt": "the sick one", "sentence": "The face is sick."}, {"emoji": "😋", "prompt": "the hungry one", "sentence": "The face is hungry! Time to eat!"}, {"emoji": "😂", "prompt": "the laughing one", "sentence": "The face is laughing!"}];
+      var VEHICLES = [{"emoji": "🚗", "indef": "a car", "def": "the car", "sound": "Beep beep!"}, {"emoji": "🚌", "indef": "a bus", "def": "the bus", "sound": "Beep beep!"}, {"emoji": "🚂", "indef": "a train", "def": "the train", "sound": "Choo choo!"}, {"emoji": "✈️", "indef": "an airplane", "def": "the airplane", "sound": "Whoosh!"}, {"emoji": "🚁", "indef": "a helicopter", "def": "the helicopter", "sound": "Whop whop whop!"}, {"emoji": "🚲", "indef": "a bicycle", "def": "the bicycle", "sound": "Ring ring!"}, {"emoji": "⛵", "indef": "a boat", "def": "the boat", "sound": "Splish splash!"}, {"emoji": "🚓", "indef": "a police car", "def": "the police car", "sound": "Wee-oo wee-oo!"}, {"emoji": "🚒", "indef": "a fire truck", "def": "the fire truck", "sound": "Wee-oo wee-oo!"}, {"emoji": "🚑", "indef": "an ambulance", "def": "the ambulance", "sound": "Wee-oo wee-oo!"}, {"emoji": "🚜", "indef": "a tractor", "def": "the tractor", "sound": "Vroom vroom!"}, {"emoji": "🚀", "indef": "a rocket", "def": "the rocket", "sound": "Whoosh! To the moon!"}];
+      var WEATHER = [{"emoji": "☀️", "prompt": "the sun", "sentence": "The sun is shining! It's sunny."}, {"emoji": "🌧️", "prompt": "the rain", "sentence": "It's raining! Splish splash!"}, {"emoji": "❄️", "prompt": "the snow", "sentence": "It's snowing! Snowflakes are falling."}, {"emoji": "☁️", "prompt": "the cloud", "sentence": "A cloud in the sky!"}, {"emoji": "🌈", "prompt": "the rainbow", "sentence": "A rainbow! So many colors!"}, {"emoji": "⛈️", "prompt": "the thunderstorm", "sentence": "It's a thunderstorm! Rumble, rumble!"}, {"emoji": "💨", "prompt": "the wind", "sentence": "It's windy! Whoosh!"}, {"emoji": "🌫️", "prompt": "the fog", "sentence": "It's foggy outside."}, {"emoji": "🌪️", "prompt": "the tornado", "sentence": "A tornado is spinning round and round!"}];
+      var OPPOSITES = [{"a": {"emoji": "🐘", "prompt": "the big one", "sentence": "The elephant is big!"}, "b": {"emoji": "🐭", "prompt": "the small one", "sentence": "The mouse is small!"}}, {"a": {"emoji": "🔥", "prompt": "the hot one", "sentence": "The fire is hot!"}, "b": {"emoji": "❄️", "prompt": "the cold one", "sentence": "The snowflake is cold!"}}, {"a": {"emoji": "😊", "prompt": "the happy one", "sentence": "The face is happy!"}, "b": {"emoji": "😢", "prompt": "the sad one", "sentence": "The face is sad."}}, {"a": {"emoji": "🐆", "prompt": "the fast one", "sentence": "The cheetah is fast!"}, "b": {"emoji": "🐌", "prompt": "the slow one", "sentence": "The snail is slow!"}}, {"a": {"emoji": "☀️", "prompt": "the day", "sentence": "The sun shines in the day!"}, "b": {"emoji": "🌙", "prompt": "the night", "sentence": "The moon shines at night!"}}, {"a": {"emoji": "🪨", "prompt": "the heavy one", "sentence": "The rock is heavy!"}, "b": {"emoji": "🪶", "prompt": "the light one", "sentence": "The feather is light!"}}];
+      var SHAPES = [{"color": "#ef4444", "svg": "<circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"COLOR\"/>", "name": "circle", "indef": "a circle"}, {"color": "#3b82f6", "svg": "<rect x=\"12\" y=\"12\" width=\"76\" height=\"76\" rx=\"8\" fill=\"COLOR\"/>", "name": "square", "indef": "a square"}, {"color": "#22c55e", "svg": "<path d=\"M50 10 L92 86 L8 86 Z\" fill=\"COLOR\" stroke-linejoin=\"round\"/>", "name": "triangle", "indef": "a triangle"}, {"color": "#f59e0b", "svg": "<path d=\"M50 6 L62 38 L96 39 L69 60 L79 93 L50 73 L21 93 L31 60 L4 39 L38 38 Z\" fill=\"COLOR\" stroke-linejoin=\"round\"/>", "name": "star", "indef": "a star"}, {"color": "#ec4899", "svg": "<path d=\"M50 88 C20 64 8 46 8 30 C8 16 19 8 31 8 C41 8 48 14 50 20 C52 14 59 8 69 8 C81 8 92 16 92 30 C92 46 80 64 50 88 Z\" fill=\"COLOR\"/>", "name": "heart", "indef": "a heart"}, {"color": "#a855f7", "svg": "<rect x=\"6\" y=\"26\" width=\"88\" height=\"48\" rx=\"8\" fill=\"COLOR\"/>", "name": "rectangle", "indef": "a rectangle"}];
+      var LETTERS = [{"ch": "A", "word": "apple", "emoji": "🍎"}, {"ch": "B", "word": "banana", "emoji": "🍌"}, {"ch": "C", "word": "cat", "emoji": "🐱"}, {"ch": "D", "word": "dog", "emoji": "🐶"}, {"ch": "E", "word": "elephant", "emoji": "🐘"}, {"ch": "F", "word": "fish", "emoji": "🐠"}, {"ch": "G", "word": "grapes", "emoji": "🍇"}, {"ch": "H", "word": "horse", "emoji": "🐴"}, {"ch": "I", "word": "ice cream", "emoji": "🍦"}, {"ch": "J", "word": "jellyfish", "emoji": "🪼"}, {"ch": "K", "word": "kite", "emoji": "🪁"}, {"ch": "L", "word": "lion", "emoji": "🦁"}, {"ch": "M", "word": "monkey", "emoji": "🐵"}, {"ch": "N", "word": "nose", "emoji": "👃"}, {"ch": "O", "word": "orange", "emoji": "🍊"}, {"ch": "P", "word": "penguin", "emoji": "🐧"}, {"ch": "Q", "word": "queen", "emoji": "👸"}, {"ch": "R", "word": "rabbit", "emoji": "🐰"}, {"ch": "S", "word": "sun", "emoji": "☀️"}, {"ch": "T", "word": "tiger", "emoji": "🐯"}, {"ch": "U", "word": "umbrella", "emoji": "☂️"}, {"ch": "V", "word": "van", "emoji": "🚐"}, {"ch": "W", "word": "whale", "emoji": "🐳"}, {"ch": "X", "word": "fox", "emoji": "🦊"}, {"ch": "Y", "word": "yo-yo", "emoji": "🪀"}, {"ch": "Z", "word": "zebra", "emoji": "🦓"}];
+      var COUNT_FRUITS = [{"emoji": "🍎", "plural": "apples", "one": "one apple"}, {"emoji": "🍌", "plural": "bananas", "one": "one banana"}, {"emoji": "🍓", "plural": "strawberries", "one": "one strawberry"}, {"emoji": "🍊", "plural": "oranges", "one": "one orange"}, {"emoji": "🍐", "plural": "pears", "one": "one pear"}];
+      var NUM_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+      var FLAGS = [{"emoji": "🇸🇪", "prompt": "the flag of Sweden", "sentence": "That's the flag of Sweden! Blue and yellow."}, {"emoji": "🇪🇸", "prompt": "the flag of Spain", "sentence": "That's the flag of Spain! Red and yellow."}, {"emoji": "🇬🇧", "prompt": "the flag of the United Kingdom", "sentence": "That's the flag of the United Kingdom!"}, {"emoji": "🇳🇴", "prompt": "the flag of Norway", "sentence": "That's the flag of Norway!"}, {"emoji": "🇩🇰", "prompt": "the flag of Denmark", "sentence": "That's the flag of Denmark! Red and white."}, {"emoji": "🇫🇮", "prompt": "the flag of Finland", "sentence": "That's the flag of Finland! Blue and white."}, {"emoji": "🇫🇷", "prompt": "the flag of France", "sentence": "That's the flag of France!"}, {"emoji": "🇮🇹", "prompt": "the flag of Italy", "sentence": "That's the flag of Italy! Green, white and red."}, {"emoji": "🇩🇪", "prompt": "the flag of Germany", "sentence": "That's the flag of Germany!"}, {"emoji": "🇺🇸", "prompt": "the flag of the United States", "sentence": "That's the flag of the United States! With stars."}, {"emoji": "🇧🇷", "prompt": "the flag of Brazil", "sentence": "That's the flag of Brazil! Green and yellow."}, {"emoji": "🇯🇵", "prompt": "the flag of Japan", "sentence": "That's the flag of Japan! White with a red sun."}];
+      var SEA = [{"emoji": "🐠", "indef": "a fish", "def": "the fish"}, {"emoji": "🐙", "indef": "an octopus", "def": "the octopus"}, {"emoji": "🦀", "indef": "a crab", "def": "the crab"}, {"emoji": "🐢", "indef": "a turtle", "def": "the turtle"}, {"emoji": "🐬", "indef": "a dolphin", "def": "the dolphin"}, {"emoji": "🐳", "indef": "a whale", "def": "the whale"}, {"emoji": "🦈", "indef": "a shark", "def": "the shark"}, {"emoji": "🐚", "indef": "a shell", "def": "the shell"}, {"emoji": "🦐", "indef": "a shrimp", "def": "the shrimp"}, {"emoji": "🪼", "indef": "a jellyfish", "def": "the jellyfish"}, {"emoji": "🦭", "indef": "a seal", "def": "the seal"}, {"emoji": "🐧", "indef": "a penguin", "def": "the penguin"}];
+      var WILD = [{"emoji": "🦒", "indef": "a giraffe", "def": "the giraffe"}, {"emoji": "🦓", "indef": "a zebra", "def": "the zebra"}, {"emoji": "🐯", "indef": "a tiger", "def": "the tiger"}, {"emoji": "🐼", "indef": "a panda", "def": "the panda"}, {"emoji": "🐨", "indef": "a koala", "def": "the koala"}, {"emoji": "🦘", "indef": "a kangaroo", "def": "the kangaroo"}, {"emoji": "🦛", "indef": "a hippo", "def": "the hippo"}, {"emoji": "🦏", "indef": "a rhino", "def": "the rhino"}, {"emoji": "🦊", "indef": "a fox", "def": "the fox"}, {"emoji": "🐺", "indef": "a wolf", "def": "the wolf"}, {"emoji": "🦉", "indef": "an owl", "def": "the owl"}, {"emoji": "🦩", "indef": "a flamingo", "def": "the flamingo"}];
+      var BUGS = [{"emoji": "🦋", "indef": "a butterfly", "def": "the butterfly"}, {"emoji": "🐝", "indef": "a bee", "def": "the bee"}, {"emoji": "🐞", "indef": "a ladybug", "def": "the ladybug"}, {"emoji": "🐜", "indef": "an ant", "def": "the ant"}, {"emoji": "🕷️", "indef": "a spider", "def": "the spider"}, {"emoji": "🐌", "indef": "a snail", "def": "the snail"}, {"emoji": "🦗", "indef": "a cricket", "def": "the cricket"}, {"emoji": "🪲", "indef": "a beetle", "def": "the beetle"}, {"emoji": "🐛", "indef": "a caterpillar", "def": "the caterpillar"}, {"emoji": "🪱", "indef": "a worm", "def": "the worm"}];
+      var VEGETABLES = [{"emoji": "🥕", "indef": "a carrot", "def": "the carrot"}, {"emoji": "🥔", "indef": "a potato", "def": "the potato"}, {"emoji": "🍅", "indef": "a tomato", "def": "the tomato"}, {"emoji": "🥒", "indef": "a cucumber", "def": "the cucumber"}, {"emoji": "🌽", "indef": "corn", "def": "the corn"}, {"emoji": "🧅", "indef": "an onion", "def": "the onion"}, {"emoji": "🥦", "indef": "broccoli", "def": "the broccoli"}, {"emoji": "🍆", "indef": "an eggplant", "def": "the eggplant"}, {"emoji": "🫑", "indef": "a pepper", "def": "the pepper"}, {"emoji": "🥬", "indef": "lettuce", "def": "the lettuce"}, {"emoji": "🎃", "indef": "a pumpkin", "def": "the pumpkin"}, {"emoji": "🧄", "indef": "garlic", "def": "the garlic"}];
+      var NATURE = [{"emoji": "🌳", "indef": "a tree", "def": "the tree"}, {"emoji": "🌸", "indef": "a flower", "def": "the flower"}, {"emoji": "🍃", "indef": "a leaf", "def": "the leaf"}, {"emoji": "🍄", "indef": "a mushroom", "def": "the mushroom"}, {"emoji": "⛰️", "indef": "a mountain", "def": "the mountain"}, {"emoji": "🌊", "indef": "a wave", "def": "the wave"}, {"emoji": "🌵", "indef": "a cactus", "def": "the cactus"}, {"emoji": "🌲", "indef": "a pine tree", "def": "the pine tree"}, {"emoji": "🌻", "indef": "a sunflower", "def": "the sunflower"}, {"emoji": "🪨", "indef": "a rock", "def": "the rock"}];
+      var SEASONS = [{"emoji": "🌸", "prompt": "spring", "sentence": "It's spring! The flowers are blooming."}, {"emoji": "🏖️", "prompt": "summer", "sentence": "It's summer! Time to swim."}, {"emoji": "🍂", "prompt": "autumn", "sentence": "It's autumn! The leaves are falling."}, {"emoji": "⛄", "prompt": "winter", "sentence": "It's winter! Time for a snowman."}];
+      var SPACE = [{"emoji": "🌙", "indef": "the moon", "def": "the moon"}, {"emoji": "☀️", "indef": "the sun", "def": "the sun"}, {"emoji": "⭐", "indef": "a star", "def": "the star"}, {"emoji": "🌍", "indef": "Earth", "def": "the Earth"}, {"emoji": "🪐", "indef": "a planet", "def": "the planet"}, {"emoji": "☄️", "indef": "a comet", "def": "the comet"}, {"emoji": "👽", "indef": "an alien", "def": "the alien"}, {"emoji": "🔭", "indef": "a telescope", "def": "the telescope"}, {"emoji": "👩‍🚀", "indef": "an astronaut", "def": "the astronaut"}, {"emoji": "🌌", "indef": "a galaxy", "def": "the galaxy"}];
+      var FOOD = [{"emoji": "🍞", "indef": "bread", "def": "the bread"}, {"emoji": "🧀", "indef": "cheese", "def": "the cheese"}, {"emoji": "🥚", "indef": "an egg", "def": "the egg"}, {"emoji": "🥛", "indef": "milk", "def": "the milk"}, {"emoji": "🍕", "indef": "a pizza", "def": "the pizza"}, {"emoji": "🍦", "indef": "an ice cream", "def": "the ice cream"}, {"emoji": "🎂", "indef": "a cake", "def": "the cake"}, {"emoji": "🍝", "indef": "pasta", "def": "the pasta"}, {"emoji": "🍚", "indef": "rice", "def": "the rice"}, {"emoji": "🥞", "indef": "pancakes", "def": "the pancakes"}, {"emoji": "🍪", "indef": "a cookie", "def": "the cookie"}, {"emoji": "🍯", "indef": "honey", "def": "the honey"}];
+      var CLOTHES = [{"emoji": "👕", "indef": "a T-shirt", "def": "the T-shirt"}, {"emoji": "👗", "indef": "a dress", "def": "the dress"}, {"emoji": "👖", "indef": "a pair of trousers", "def": "the trousers"}, {"emoji": "👟", "indef": "a shoe", "def": "the shoe"}, {"emoji": "🥾", "indef": "a boot", "def": "the boot"}, {"emoji": "🧢", "indef": "a cap", "def": "the cap"}, {"emoji": "👒", "indef": "a hat", "def": "the hat"}, {"emoji": "🧣", "indef": "a scarf", "def": "the scarf"}, {"emoji": "🧤", "indef": "a glove", "def": "the glove"}, {"emoji": "🧥", "indef": "a coat", "def": "the coat"}, {"emoji": "🎒", "indef": "a backpack", "def": "the backpack"}, {"emoji": "👑", "indef": "a crown", "def": "the crown"}];
+      var HOME = [{"emoji": "🛏️", "indef": "a bed", "def": "the bed"}, {"emoji": "🪑", "indef": "a chair", "def": "the chair"}, {"emoji": "🚪", "indef": "a door", "def": "the door"}, {"emoji": "🔑", "indef": "a key", "def": "the key"}, {"emoji": "💡", "indef": "a lamp", "def": "the lamp"}, {"emoji": "📖", "indef": "a book", "def": "the book"}, {"emoji": "🕐", "indef": "a clock", "def": "the clock"}, {"emoji": "🛁", "indef": "a bathtub", "def": "the bathtub"}, {"emoji": "🧸", "indef": "a teddy bear", "def": "the teddy bear"}, {"emoji": "🪥", "indef": "a toothbrush", "def": "the toothbrush"}, {"emoji": "☎️", "indef": "a telephone", "def": "the telephone"}, {"emoji": "🧹", "indef": "a broom", "def": "the broom"}];
+      var FAMILY = [{"emoji": "👩", "indef": "mom", "def": "the mom"}, {"emoji": "👨", "indef": "dad", "def": "the dad"}, {"emoji": "👶", "indef": "a baby", "def": "the baby"}, {"emoji": "👵", "indef": "grandma", "def": "the grandma"}, {"emoji": "👴", "indef": "grandpa", "def": "the grandpa"}, {"emoji": "👧", "indef": "a girl", "def": "the girl"}, {"emoji": "👦", "indef": "a boy", "def": "the boy"}, {"emoji": "👨‍👩‍👧", "indef": "a family", "def": "the family"}];
+      var JOBS = [{"emoji": "👮", "indef": "a police officer", "def": "the police officer"}, {"emoji": "👩‍🚒", "indef": "a firefighter", "def": "the firefighter"}, {"emoji": "👩‍⚕️", "indef": "a doctor", "def": "the doctor"}, {"emoji": "👩‍🏫", "indef": "a teacher", "def": "the teacher"}, {"emoji": "👨‍🌾", "indef": "a farmer", "def": "the farmer"}, {"emoji": "👨‍🍳", "indef": "a cook", "def": "the cook"}, {"emoji": "👷", "indef": "a builder", "def": "the builder"}, {"emoji": "🧑‍🎨", "indef": "an artist", "def": "the artist"}, {"emoji": "💇‍♀️", "indef": "a hairdresser", "def": "the hairdresser"}, {"emoji": "🧑‍✈️", "indef": "a pilot", "def": "the pilot"}];
+      var ROUTINE = [{"emoji": "🪥", "prompt": "the toothbrush", "sentence": "Time to brush your teeth!"}, {"emoji": "🧼", "prompt": "the soap", "sentence": "We wash our hands with soap!"}, {"emoji": "🛁", "prompt": "the bathtub", "sentence": "Bath time! Splish splash!"}, {"emoji": "🛏️", "prompt": "the bed", "sentence": "Time to sleep. Good night!"}, {"emoji": "📖", "prompt": "the book", "sentence": "Time for a bedtime story!"}, {"emoji": "🍽️", "prompt": "the plate", "sentence": "Time to eat!"}, {"emoji": "🎒", "prompt": "the backpack", "sentence": "Time for preschool!"}, {"emoji": "👕", "prompt": "the shirt", "sentence": "Time to get dressed!"}, {"emoji": "🚽", "prompt": "the toilet", "sentence": "Time for the potty!"}];
+      var KINDNESS = [{"emoji": "🤗", "prompt": "the one giving a hug", "sentence": "A hug makes someone happy!"}, {"emoji": "👋", "prompt": "the one saying hello", "sentence": "Hello! Nice to see you!"}, {"emoji": "🍪", "prompt": "the one sharing", "sentence": "Sharing makes everyone happy!"}, {"emoji": "🙏", "prompt": "the one saying thank you", "sentence": "Thank you very much!"}, {"emoji": "🧸", "prompt": "the one giving a toy", "sentence": "How kind to give a toy!"}, {"emoji": "👂", "prompt": "the one listening", "sentence": "Listening is kind!"}, {"emoji": "🤝", "prompt": "the one helping", "sentence": "Helping is kind!"}, {"emoji": "😊", "prompt": "the one smiling", "sentence": "A smile is contagious!"}];
+      var MUSIC = [{"emoji": "🎹", "indef": "a piano", "def": "the piano", "sound": "Plink plink!"}, {"emoji": "🎸", "indef": "a guitar", "def": "the guitar", "sound": "Strum strum!"}, {"emoji": "🥁", "indef": "a drum", "def": "the drum", "sound": "Boom boom!"}, {"emoji": "🎺", "indef": "a trumpet", "def": "the trumpet", "sound": "Toot toot!"}, {"emoji": "🎻", "indef": "a violin", "def": "the violin"}, {"emoji": "🪕", "indef": "a banjo", "def": "the banjo"}, {"emoji": "🎷", "indef": "a saxophone", "def": "the saxophone"}, {"emoji": "🔔", "indef": "a bell", "def": "the bell", "sound": "Ding ding!"}, {"emoji": "🎤", "indef": "a microphone", "def": "the microphone"}, {"emoji": "🪗", "indef": "an accordion", "def": "the accordion"}];
+      var BALLS = [{"emoji": "⚽", "indef": "a soccer ball", "def": "the soccer ball"}, {"emoji": "🏀", "indef": "a basketball", "def": "the basketball"}, {"emoji": "🎾", "indef": "a tennis ball", "def": "the tennis ball"}, {"emoji": "🏐", "indef": "a volleyball", "def": "the volleyball"}, {"emoji": "🏈", "indef": "an American football", "def": "the American football"}, {"emoji": "⚾", "indef": "a baseball", "def": "the baseball"}, {"emoji": "🎳", "indef": "a bowling ball", "def": "the bowling ball"}, {"emoji": "🏸", "indef": "a shuttlecock", "def": "the shuttlecock"}, {"emoji": "🥎", "indef": "a softball", "def": "the softball"}, {"emoji": "🎱", "indef": "a pool ball", "def": "the pool ball"}];
+      var LETTER_COLORS = ["#dc2626", "#2563eb", "#16a34a", "#ea580c", "#9333ea", "#db2777"];
+      var SORT_CATS = [
+        { pool: ANIMALS, prompt: "an animal", correct: "Yes! That's an animal!" },
+        { pool: FRUIT_VOCAB, prompt: "a fruit", correct: "Yes! That's a fruit!" },
+        { pool: VEHICLES, prompt: "a vehicle", correct: "Yes! That's a vehicle!" },
+        { pool: CLOTHES, prompt: "clothes", correct: "Yes! Those are clothes!" },
+        { pool: FOOD, prompt: "food", correct: "Yes! That's food!" },
+        { pool: MUSIC, prompt: "an instrument", correct: "Yes! That's an instrument!" }
+      ];
+      var GAMES = [{"id": "colors", "cat": "learn", "icon": "🎨", "cls": "t-red", "name": "Colors", "sub": "Find the color"}, {"id": "animals", "cat": "world", "icon": "🐶", "cls": "t-orange", "name": "Animals", "sub": "Find the animal"}, {"id": "fruit", "cat": "world", "icon": "🍌", "cls": "t-yellow", "name": "Fruit", "sub": "Find the fruit"}, {"id": "count", "cat": "learn", "icon": "🍎", "cls": "t-green", "name": "Counting", "sub": "1, 2, 3 …"}, {"id": "shapes", "cat": "learn", "icon": "⭐", "cls": "t-blue", "name": "Shapes", "sub": "Circle & triangle"}, {"id": "letters", "cat": "learn", "icon": "🔤", "cls": "t-purple", "name": "Letters", "sub": "A, B, C …"}, {"id": "body", "cat": "everyday", "icon": "👃", "cls": "t-teal", "name": "My Body", "sub": "Nose, eye, hand …"}, {"id": "opposites", "cat": "learn", "icon": "🌗", "cls": "t-indigo", "name": "Opposites", "sub": "Big & small"}, {"id": "feelings", "cat": "everyday", "icon": "😊", "cls": "t-rose", "name": "Feelings", "sub": "Happy, sad, angry …"}, {"id": "vehicles", "cat": "everyday", "icon": "🚗", "cls": "t-lime", "name": "Vehicles", "sub": "Car, train & plane"}, {"id": "weather", "cat": "world", "icon": "🌈", "cls": "t-cyan", "name": "Weather", "sub": "Sun, rain & snow"}, {"id": "memory", "cat": "play", "icon": "🃏", "cls": "t-pink", "name": "Memory", "sub": "Find the pairs"}, {"id": "numbers", "cat": "learn", "icon": "🔢", "cls": "t-indigo", "name": "Numbers", "sub": "1 to 10"}, {"id": "sounds", "cat": "learn", "icon": "🔊", "cls": "t-orange", "name": "Animal Sounds", "sub": "Who says meow?"}, {"id": "shadow", "cat": "learn", "icon": "👥", "cls": "t-purple", "name": "Shadows", "sub": "Find the shadow"}, {"id": "same", "cat": "learn", "icon": "🧩", "cls": "t-teal", "name": "Same One", "sub": "Find the same one"}, {"id": "sort", "cat": "learn", "icon": "🧺", "cls": "t-green", "name": "Sorting", "sub": "What belongs?"}, {"id": "flags", "cat": "world", "icon": "🚩", "cls": "t-blue", "name": "Countries & Flags", "sub": "Sweden, Spain …"}, {"id": "sea", "cat": "world", "icon": "🐙", "cls": "t-cyan", "name": "The Sea", "sub": "Fish & octopus"}, {"id": "wild", "cat": "world", "icon": "🦒", "cls": "t-yellow", "name": "Wild Animals", "sub": "Giraffe & zebra"}, {"id": "bugs", "cat": "world", "icon": "🦋", "cls": "t-pink", "name": "Bugs", "sub": "Butterfly & ladybug"}, {"id": "vegetables", "cat": "world", "icon": "🥕", "cls": "t-lime", "name": "Vegetables", "sub": "Carrot & cucumber"}, {"id": "nature", "cat": "world", "icon": "🌳", "cls": "t-green", "name": "Nature", "sub": "Trees & flowers"}, {"id": "seasons", "cat": "world", "icon": "🍂", "cls": "t-orange", "name": "Seasons", "sub": "Spring, summer, autumn, winter"}, {"id": "space", "cat": "world", "icon": "🚀", "cls": "t-indigo", "name": "Space", "sub": "Moon & stars"}, {"id": "food", "cat": "everyday", "icon": "🍕", "cls": "t-red", "name": "Food & Drink", "sub": "Pizza & ice cream"}, {"id": "clothes", "cat": "everyday", "icon": "👕", "cls": "t-purple", "name": "Clothes", "sub": "Shirt, shoe & hat"}, {"id": "home", "cat": "everyday", "icon": "🏠", "cls": "t-teal", "name": "At Home", "sub": "Bed, chair & book"}, {"id": "family", "cat": "everyday", "icon": "👨‍👩‍👧", "cls": "t-rose", "name": "My Family", "sub": "Mom, dad & baby"}, {"id": "jobs", "cat": "everyday", "icon": "👩‍🚒", "cls": "t-blue", "name": "Jobs", "sub": "Police & firefighter"}, {"id": "routine", "cat": "everyday", "icon": "🪥", "cls": "t-cyan", "name": "Every Day", "sub": "Brush, bath, sleep"}, {"id": "kindness", "cat": "everyday", "icon": "💛", "cls": "t-yellow", "name": "Kindness", "sub": "Share & help"}, {"id": "music", "cat": "play", "icon": "🎸", "cls": "t-purple", "name": "Music", "sub": "Guitar & drum"}, {"id": "balls", "cat": "play", "icon": "⚽", "cls": "t-green", "name": "Balls", "sub": "Soccer & basketball"}, {"id": "piano", "cat": "play", "icon": "🎹", "cls": "t-pink", "name": "Piano", "sub": "Play music"}, {"id": "paint", "cat": "play", "icon": "🖌️", "cls": "t-rose", "name": "Painting", "sub": "Pick colors"}, {"id": "bubbles", "cat": "play", "icon": "🫧", "cls": "t-cyan", "name": "Bubbles", "sub": "Pop the bubbles"}];
+      var BIG_GAMES = [{"id": "learn", "icon": "📚", "cls": "t-purple", "name": "Bamba Learns", "sub": "Colors, letters, numbers & shapes"}, {"id": "world", "icon": "🦁", "cls": "t-green", "name": "Animals & Weather with Bamba", "sub": "Animals, weather, the sea & flags"}, {"id": "everyday", "icon": "🌞", "cls": "t-orange", "name": "Bamba's Every Day", "sub": "Food, clothes, feelings & family"}, {"id": "play", "icon": "🎨", "cls": "t-pink", "name": "Play & Create with Bamba", "sub": "Piano, painting, bubbles & memory"}];
+      var ONLY_GAME = null;
+      function bigGame(id) {
+        for (var i = 0; i < BIG_GAMES.length; i++) if (BIG_GAMES[i].id === id) return BIG_GAMES[i];
+        return BIG_GAMES[0];
+      }
+
+      var VOICE = {"Hello! Let's play!": "v0001", "Sound on!": "v0002", "Hooray! You collected all the stars! Great job!": "v0003", "Almost! Try again.": "v0004", "Great job!": "v0005", "Well done!": "v0006", "Fantastic!": "v0007", "You did it!": "v0008", "Super!": "v0009", "Hooray!": "v0010", "Bamba Learns!": "v0011", "Animals & Weather with Bamba!": "v0012", "Bamba's Every Day!": "v0013", "Play & Create with Bamba!": "v0014", "Colors! Let's go!": "v0015", "Animals! Let's go!": "v0016", "Fruit! Let's go!": "v0017", "Counting! Let's go!": "v0018", "Shapes! Let's go!": "v0019", "Letters! Let's go!": "v0020", "My Body! Let's go!": "v0021", "Opposites! Let's go!": "v0022", "Feelings! Let's go!": "v0023", "Vehicles! Let's go!": "v0024", "Weather! Let's go!": "v0025", "Memory! Let's go!": "v0026", "Numbers! Let's go!": "v0027", "Animal Sounds! Let's go!": "v0028", "Shadows! Let's go!": "v0029", "Same One! Let's go!": "v0030", "Sorting! Let's go!": "v0031", "Countries & Flags! Let's go!": "v0032", "The Sea! Let's go!": "v0033", "Wild Animals! Let's go!": "v0034", "Bugs! Let's go!": "v0035", "Vegetables! Let's go!": "v0036", "Nature! Let's go!": "v0037", "Seasons! Let's go!": "v0038", "Space! Let's go!": "v0039", "Food & Drink! Let's go!": "v0040", "Clothes! Let's go!": "v0041", "At Home! Let's go!": "v0042", "My Family! Let's go!": "v0043", "Jobs! Let's go!": "v0044", "Every Day! Let's go!": "v0045", "Kindness! Let's go!": "v0046", "Music! Let's go!": "v0047", "Balls! Let's go!": "v0048", "Piano! Let's go!": "v0049", "Painting! Let's go!": "v0050", "Bubbles! Let's go!": "v0051", "Find the red one!": "v0052", "That's red!": "v0053", "Find the blue one!": "v0054", "That's blue!": "v0055", "Find the yellow one!": "v0056", "That's yellow!": "v0057", "Find the green one!": "v0058", "That's green!": "v0059", "Find the orange one!": "v0060", "That's orange!": "v0061", "Find the purple one!": "v0062", "That's purple!": "v0063", "Find the pink one!": "v0064", "That's pink!": "v0065", "Find the brown one!": "v0066", "That's brown!": "v0067", "Where is the dog?": "v0068", "That's a dog! Woof woof!": "v0069", "Where is the cat?": "v0070", "That's a cat! Meow!": "v0071", "Where is the cow?": "v0072", "That's a cow! Moo!": "v0073", "Where is the pig?": "v0074", "That's a pig! Oink oink!": "v0075", "Where is the duck?": "v0076", "That's a duck! Quack quack!": "v0077", "Where is the frog?": "v0078", "That's a frog! Ribbit ribbit!": "v0079", "Where is the horse?": "v0080", "That's a horse! Neigh!": "v0081", "Where is the sheep?": "v0082", "That's a sheep! Baa!": "v0083", "Where is the lion?": "v0084", "That's a lion! Roar!": "v0085", "Where is the elephant?": "v0086", "That's an elephant! Toot toot!": "v0087", "Where is the monkey?": "v0088", "That's a monkey! Ooh ooh ah ah!": "v0089", "Where is the bear?": "v0090", "That's a bear! Grr!": "v0091", "Where is the apple?": "v0092", "That's an apple!": "v0093", "Where is the banana?": "v0094", "That's a banana!": "v0095", "Where is the strawberry?": "v0096", "That's a strawberry!": "v0097", "Where is the orange?": "v0098", "That's an orange!": "v0099", "Where is the pear?": "v0100", "That's a pear!": "v0101", "Where is the lemon?": "v0102", "That's a lemon!": "v0103", "Where is the grape?": "v0104", "That's a grape!": "v0105", "Where is the pineapple?": "v0106", "That's a pineapple!": "v0107", "Where is the cherry?": "v0108", "That's a cherry!": "v0109", "Where is the watermelon?": "v0110", "That's a watermelon!": "v0111", "Where is the peach?": "v0112", "That's a peach!": "v0113", "Where is the blueberry?": "v0114", "That's a blueberry!": "v0115", "Where is the nose?": "v0116", "That's a nose!": "v0117", "Where is the eye?": "v0118", "That's an eye!": "v0119", "Where is the ear?": "v0120", "That's an ear!": "v0121", "Where is the mouth?": "v0122", "That's a mouth!": "v0123", "Where is the hand?": "v0124", "That's a hand!": "v0125", "Where is the foot?": "v0126", "That's a foot!": "v0127", "Where is the leg?": "v0128", "That's a leg!": "v0129", "Where is the arm?": "v0130", "That's an arm!": "v0131", "Where is the tooth?": "v0132", "That's a tooth!": "v0133", "Where is the car?": "v0134", "That's a car! Beep beep!": "v0135", "Where is the bus?": "v0136", "That's a bus! Beep beep!": "v0137", "Where is the train?": "v0138", "That's a train! Choo choo!": "v0139", "Where is the airplane?": "v0140", "That's an airplane! Whoosh!": "v0141", "Where is the helicopter?": "v0142", "That's a helicopter! Whop whop whop!": "v0143", "Where is the bicycle?": "v0144", "That's a bicycle! Ring ring!": "v0145", "Where is the boat?": "v0146", "That's a boat! Splish splash!": "v0147", "Where is the police car?": "v0148", "That's a police car! Wee-oo wee-oo!": "v0149", "Where is the fire truck?": "v0150", "That's a fire truck! Wee-oo wee-oo!": "v0151", "Where is the ambulance?": "v0152", "That's an ambulance! Wee-oo wee-oo!": "v0153", "Where is the tractor?": "v0154", "That's a tractor! Vroom vroom!": "v0155", "Where is the rocket?": "v0156", "That's a rocket! Whoosh! To the moon!": "v0157", "Where is the fish?": "v0158", "That's a fish!": "v0159", "Where is the octopus?": "v0160", "That's an octopus!": "v0161", "Where is the crab?": "v0162", "That's a crab!": "v0163", "Where is the turtle?": "v0164", "That's a turtle!": "v0165", "Where is the dolphin?": "v0166", "That's a dolphin!": "v0167", "Where is the whale?": "v0168", "That's a whale!": "v0169", "Where is the shark?": "v0170", "That's a shark!": "v0171", "Where is the shell?": "v0172", "That's a shell!": "v0173", "Where is the shrimp?": "v0174", "That's a shrimp!": "v0175", "Where is the jellyfish?": "v0176", "That's a jellyfish!": "v0177", "Where is the seal?": "v0178", "That's a seal!": "v0179", "Where is the penguin?": "v0180", "That's a penguin!": "v0181", "Where is the giraffe?": "v0182", "That's a giraffe!": "v0183", "Where is the zebra?": "v0184", "That's a zebra!": "v0185", "Where is the tiger?": "v0186", "That's a tiger!": "v0187", "Where is the panda?": "v0188", "That's a panda!": "v0189", "Where is the koala?": "v0190", "That's a koala!": "v0191", "Where is the kangaroo?": "v0192", "That's a kangaroo!": "v0193", "Where is the hippo?": "v0194", "That's a hippo!": "v0195", "Where is the rhino?": "v0196", "That's a rhino!": "v0197", "Where is the fox?": "v0198", "That's a fox!": "v0199", "Where is the wolf?": "v0200", "That's a wolf!": "v0201", "Where is the owl?": "v0202", "That's an owl!": "v0203", "Where is the flamingo?": "v0204", "That's a flamingo!": "v0205", "Where is the butterfly?": "v0206", "That's a butterfly!": "v0207", "Where is the bee?": "v0208", "That's a bee!": "v0209", "Where is the ladybug?": "v0210", "That's a ladybug!": "v0211", "Where is the ant?": "v0212", "That's an ant!": "v0213", "Where is the spider?": "v0214", "That's a spider!": "v0215", "Where is the snail?": "v0216", "That's a snail!": "v0217", "Where is the cricket?": "v0218", "That's a cricket!": "v0219", "Where is the beetle?": "v0220", "That's a beetle!": "v0221", "Where is the caterpillar?": "v0222", "That's a caterpillar!": "v0223", "Where is the worm?": "v0224", "That's a worm!": "v0225", "Where is the carrot?": "v0226", "That's a carrot!": "v0227", "Where is the potato?": "v0228", "That's a potato!": "v0229", "Where is the tomato?": "v0230", "That's a tomato!": "v0231", "Where is the cucumber?": "v0232", "That's a cucumber!": "v0233", "Where is the corn?": "v0234", "That's corn!": "v0235", "Where is the onion?": "v0236", "That's an onion!": "v0237", "Where is the broccoli?": "v0238", "That's broccoli!": "v0239", "Where is the eggplant?": "v0240", "That's an eggplant!": "v0241", "Where is the pepper?": "v0242", "That's a pepper!": "v0243", "Where is the lettuce?": "v0244", "That's lettuce!": "v0245", "Where is the pumpkin?": "v0246", "That's a pumpkin!": "v0247", "Where is the garlic?": "v0248", "That's garlic!": "v0249", "Where is the tree?": "v0250", "That's a tree!": "v0251", "Where is the flower?": "v0252", "That's a flower!": "v0253", "Where is the leaf?": "v0254", "That's a leaf!": "v0255", "Where is the mushroom?": "v0256", "That's a mushroom!": "v0257", "Where is the mountain?": "v0258", "That's a mountain!": "v0259", "Where is the wave?": "v0260", "That's a wave!": "v0261", "Where is the cactus?": "v0262", "That's a cactus!": "v0263", "Where is the pine tree?": "v0264", "That's a pine tree!": "v0265", "Where is the sunflower?": "v0266", "That's a sunflower!": "v0267", "Where is the rock?": "v0268", "That's a rock!": "v0269", "Where is the moon?": "v0270", "That's the moon!": "v0271", "Where is the sun?": "v0272", "That's the sun!": "v0273", "Where is the star?": "v0274", "That's a star!": "v0275", "Where is the Earth?": "v0276", "That's Earth!": "v0277", "Where is the planet?": "v0278", "That's a planet!": "v0279", "Where is the comet?": "v0280", "That's a comet!": "v0281", "Where is the alien?": "v0282", "That's an alien!": "v0283", "Where is the telescope?": "v0284", "That's a telescope!": "v0285", "Where is the astronaut?": "v0286", "That's an astronaut!": "v0287", "Where is the galaxy?": "v0288", "That's a galaxy!": "v0289", "Where is the bread?": "v0290", "That's bread!": "v0291", "Where is the cheese?": "v0292", "That's cheese!": "v0293", "Where is the egg?": "v0294", "That's an egg!": "v0295", "Where is the milk?": "v0296", "That's milk!": "v0297", "Where is the pizza?": "v0298", "That's a pizza!": "v0299", "Where is the ice cream?": "v0300", "That's an ice cream!": "v0301", "Where is the cake?": "v0302", "That's a cake!": "v0303", "Where is the pasta?": "v0304", "That's pasta!": "v0305", "Where is the rice?": "v0306", "That's rice!": "v0307", "Where is the pancakes?": "v0308", "That's pancakes!": "v0309", "Where is the cookie?": "v0310", "That's a cookie!": "v0311", "Where is the honey?": "v0312", "That's honey!": "v0313", "Where is the T-shirt?": "v0314", "That's a T-shirt!": "v0315", "Where is the dress?": "v0316", "That's a dress!": "v0317", "Where is the trousers?": "v0318", "That's a pair of trousers!": "v0319", "Where is the shoe?": "v0320", "That's a shoe!": "v0321", "Where is the boot?": "v0322", "That's a boot!": "v0323", "Where is the cap?": "v0324", "That's a cap!": "v0325", "Where is the hat?": "v0326", "That's a hat!": "v0327", "Where is the scarf?": "v0328", "That's a scarf!": "v0329", "Where is the glove?": "v0330", "That's a glove!": "v0331", "Where is the coat?": "v0332", "That's a coat!": "v0333", "Where is the backpack?": "v0334", "That's a backpack!": "v0335", "Where is the crown?": "v0336", "That's a crown!": "v0337", "Where is the bed?": "v0338", "That's a bed!": "v0339", "Where is the chair?": "v0340", "That's a chair!": "v0341", "Where is the door?": "v0342", "That's a door!": "v0343", "Where is the key?": "v0344", "That's a key!": "v0345", "Where is the lamp?": "v0346", "That's a lamp!": "v0347", "Where is the book?": "v0348", "That's a book!": "v0349", "Where is the clock?": "v0350", "That's a clock!": "v0351", "Where is the bathtub?": "v0352", "That's a bathtub!": "v0353", "Where is the teddy bear?": "v0354", "That's a teddy bear!": "v0355", "Where is the toothbrush?": "v0356", "That's a toothbrush!": "v0357", "Where is the telephone?": "v0358", "That's a telephone!": "v0359", "Where is the broom?": "v0360", "That's a broom!": "v0361", "Where is the mom?": "v0362", "That's mom!": "v0363", "Where is the dad?": "v0364", "That's dad!": "v0365", "Where is the baby?": "v0366", "That's a baby!": "v0367", "Where is the grandma?": "v0368", "That's grandma!": "v0369", "Where is the grandpa?": "v0370", "That's grandpa!": "v0371", "Where is the girl?": "v0372", "That's a girl!": "v0373", "Where is the boy?": "v0374", "That's a boy!": "v0375", "Where is the family?": "v0376", "That's a family!": "v0377", "Where is the police officer?": "v0378", "That's a police officer!": "v0379", "Where is the firefighter?": "v0380", "That's a firefighter!": "v0381", "Where is the doctor?": "v0382", "That's a doctor!": "v0383", "Where is the teacher?": "v0384", "That's a teacher!": "v0385", "Where is the farmer?": "v0386", "That's a farmer!": "v0387", "Where is the cook?": "v0388", "That's a cook!": "v0389", "Where is the builder?": "v0390", "That's a builder!": "v0391", "Where is the artist?": "v0392", "That's an artist!": "v0393", "Where is the hairdresser?": "v0394", "That's a hairdresser!": "v0395", "Where is the pilot?": "v0396", "That's a pilot!": "v0397", "Where is the piano?": "v0398", "That's a piano! Plink plink!": "v0399", "Where is the guitar?": "v0400", "That's a guitar! Strum strum!": "v0401", "Where is the drum?": "v0402", "That's a drum! Boom boom!": "v0403", "Where is the trumpet?": "v0404", "That's a trumpet! Toot toot!": "v0405", "Where is the violin?": "v0406", "That's a violin!": "v0407", "Where is the banjo?": "v0408", "That's a banjo!": "v0409", "Where is the saxophone?": "v0410", "That's a saxophone!": "v0411", "Where is the bell?": "v0412", "That's a bell! Ding ding!": "v0413", "Where is the microphone?": "v0414", "That's a microphone!": "v0415", "Where is the accordion?": "v0416", "That's an accordion!": "v0417", "Where is the soccer ball?": "v0418", "That's a soccer ball!": "v0419", "Where is the basketball?": "v0420", "That's a basketball!": "v0421", "Where is the tennis ball?": "v0422", "That's a tennis ball!": "v0423", "Where is the volleyball?": "v0424", "That's a volleyball!": "v0425", "Where is the American football?": "v0426", "That's an American football!": "v0427", "Where is the baseball?": "v0428", "That's a baseball!": "v0429", "Where is the bowling ball?": "v0430", "That's a bowling ball!": "v0431", "Where is the shuttlecock?": "v0432", "That's a shuttlecock!": "v0433", "Where is the softball?": "v0434", "That's a softball!": "v0435", "Where is the pool ball?": "v0436", "That's a pool ball!": "v0437", "Who says “Woof woof!”?": "v0438", "Who says “Meow!”?": "v0439", "Who says “Moo!”?": "v0440", "Who says “Oink oink!”?": "v0441", "Who says “Quack quack!”?": "v0442", "Who says “Ribbit ribbit!”?": "v0443", "Who says “Neigh!”?": "v0444", "Who says “Baa!”?": "v0445", "Who says “Roar!”?": "v0446", "Who says “Toot toot!”?": "v0447", "Who says “Ooh ooh ah ah!”?": "v0448", "Who says “Grr!”?": "v0449", "Find the happy one!": "v0450", "The face is happy!": "v0451", "Find the sad one!": "v0452", "The face is sad.": "v0453", "Find the angry one!": "v0454", "The face is angry!": "v0455", "Find the sleepy one!": "v0456", "The face is sleepy and wants to sleep.": "v0457", "Find the surprised one!": "v0458", "The face is surprised!": "v0459", "Find the scared one!": "v0460", "The face looks scared.": "v0461", "Find the sick one!": "v0462", "The face is sick.": "v0463", "Find the hungry one!": "v0464", "The face is hungry! Time to eat!": "v0465", "Find the laughing one!": "v0466", "The face is laughing!": "v0467", "Find the sun!": "v0468", "The sun is shining! It's sunny.": "v0469", "Find the rain!": "v0470", "It's raining! Splish splash!": "v0471", "Find the snow!": "v0472", "It's snowing! Snowflakes are falling.": "v0473", "Find the cloud!": "v0474", "A cloud in the sky!": "v0475", "Find the rainbow!": "v0476", "A rainbow! So many colors!": "v0477", "Find the thunderstorm!": "v0478", "It's a thunderstorm! Rumble, rumble!": "v0479", "Find the wind!": "v0480", "It's windy! Whoosh!": "v0481", "Find the fog!": "v0482", "It's foggy outside.": "v0483", "Find the tornado!": "v0484", "A tornado is spinning round and round!": "v0485", "Find the flag of Sweden!": "v0486", "That's the flag of Sweden! Blue and yellow.": "v0487", "Find the flag of Spain!": "v0488", "That's the flag of Spain! Red and yellow.": "v0489", "Find the flag of the United Kingdom!": "v0490", "That's the flag of the United Kingdom!": "v0491", "Find the flag of Norway!": "v0492", "That's the flag of Norway!": "v0493", "Find the flag of Denmark!": "v0494", "That's the flag of Denmark! Red and white.": "v0495", "Find the flag of Finland!": "v0496", "That's the flag of Finland! Blue and white.": "v0497", "Find the flag of France!": "v0498", "That's the flag of France!": "v0499", "Find the flag of Italy!": "v0500", "That's the flag of Italy! Green, white and red.": "v0501", "Find the flag of Germany!": "v0502", "That's the flag of Germany!": "v0503", "Find the flag of the United States!": "v0504", "That's the flag of the United States! With stars.": "v0505", "Find the flag of Brazil!": "v0506", "That's the flag of Brazil! Green and yellow.": "v0507", "Find the flag of Japan!": "v0508", "That's the flag of Japan! White with a red sun.": "v0509", "Find spring!": "v0510", "It's spring! The flowers are blooming.": "v0511", "Find summer!": "v0512", "It's summer! Time to swim.": "v0513", "Find autumn!": "v0514", "It's autumn! The leaves are falling.": "v0515", "Find winter!": "v0516", "It's winter! Time for a snowman.": "v0517", "Find the toothbrush!": "v0518", "Time to brush your teeth!": "v0519", "Find the soap!": "v0520", "We wash our hands with soap!": "v0521", "Find the bathtub!": "v0522", "Bath time! Splish splash!": "v0523", "Find the bed!": "v0524", "Time to sleep. Good night!": "v0525", "Find the book!": "v0526", "Time for a bedtime story!": "v0527", "Find the plate!": "v0528", "Time to eat!": "v0529", "Find the backpack!": "v0530", "Time for preschool!": "v0531", "Find the shirt!": "v0532", "Time to get dressed!": "v0533", "Find the toilet!": "v0534", "Time for the potty!": "v0535", "Find the one giving a hug!": "v0536", "A hug makes someone happy!": "v0537", "Find the one saying hello!": "v0538", "Hello! Nice to see you!": "v0539", "Find the one sharing!": "v0540", "Sharing makes everyone happy!": "v0541", "Find the one saying thank you!": "v0542", "Thank you very much!": "v0543", "Find the one giving a toy!": "v0544", "How kind to give a toy!": "v0545", "Find the one listening!": "v0546", "Listening is kind!": "v0547", "Find the one helping!": "v0548", "Helping is kind!": "v0549", "Find the one smiling!": "v0550", "A smile is contagious!": "v0551", "Find the big one!": "v0552", "The elephant is big!": "v0553", "Find the small one!": "v0554", "The mouse is small!": "v0555", "Find the hot one!": "v0556", "The fire is hot!": "v0557", "Find the cold one!": "v0558", "The snowflake is cold!": "v0559", "Find the fast one!": "v0560", "The cheetah is fast!": "v0561", "Find the slow one!": "v0562", "The snail is slow!": "v0563", "Find the day!": "v0564", "The sun shines in the day!": "v0565", "Find the night!": "v0566", "The moon shines at night!": "v0567", "Find the heavy one!": "v0568", "The rock is heavy!": "v0569", "Find the light one!": "v0570", "The feather is light!": "v0571", "Find the circle!": "v0572", "That's a circle!": "v0573", "Circle!": "v0574", "Find the square!": "v0575", "That's a square!": "v0576", "Square!": "v0577", "Find the triangle!": "v0578", "That's a triangle!": "v0579", "Triangle!": "v0580", "Find the star!": "v0581", "Star!": "v0582", "Find the heart!": "v0583", "That's a heart!": "v0584", "Heart!": "v0585", "Find the rectangle!": "v0586", "That's a rectangle!": "v0587", "Rectangle!": "v0588", "Find the letter A!": "v0589", "A is for apple! 🍎": "v0590", "Find the letter B!": "v0591", "B is for banana! 🍌": "v0592", "Find the letter C!": "v0593", "C is for cat! 🐱": "v0594", "Find the letter D!": "v0595", "D is for dog! 🐶": "v0596", "Find the letter E!": "v0597", "E is for elephant! 🐘": "v0598", "Find the letter F!": "v0599", "F is for fish! 🐠": "v0600", "Find the letter G!": "v0601", "G is for grapes! 🍇": "v0602", "Find the letter H!": "v0603", "H is for horse! 🐴": "v0604", "Find the letter I!": "v0605", "I is for ice cream! 🍦": "v0606", "Find the letter J!": "v0607", "J is for jellyfish! 🪼": "v0608", "Find the letter K!": "v0609", "K is for kite! 🪁": "v0610", "Find the letter L!": "v0611", "L is for lion! 🦁": "v0612", "Find the letter M!": "v0613", "M is for monkey! 🐵": "v0614", "Find the letter N!": "v0615", "N is for nose! 👃": "v0616", "Find the letter O!": "v0617", "O is for orange! 🍊": "v0618", "Find the letter P!": "v0619", "P is for penguin! 🐧": "v0620", "Find the letter Q!": "v0621", "Q is for queen! 👸": "v0622", "Find the letter R!": "v0623", "R is for rabbit! 🐰": "v0624", "Find the letter S!": "v0625", "S is for sun! ☀️": "v0626", "Find the letter T!": "v0627", "T is for tiger! 🐯": "v0628", "Find the letter U!": "v0629", "U is for umbrella! ☂️": "v0630", "Find the letter V!": "v0631", "V is for van! 🚐": "v0632", "Find the letter W!": "v0633", "W is for whale! 🐳": "v0634", "Find the letter X!": "v0635", "X is for fox! 🦊": "v0636", "Find the letter Y!": "v0637", "Y is for yo-yo! 🪀": "v0638", "Find the letter Z!": "v0639", "Z is for zebra! 🦓": "v0640", "How many apples do you see? Count them!": "v0641", "That's one apple!": "v0642", "That's two apples!": "v0643", "That's three apples!": "v0644", "That's four apples!": "v0645", "That's five apples!": "v0646", "How many bananas do you see? Count them!": "v0647", "That's one banana!": "v0648", "That's two bananas!": "v0649", "That's three bananas!": "v0650", "That's four bananas!": "v0651", "That's five bananas!": "v0652", "How many strawberries do you see? Count them!": "v0653", "That's one strawberry!": "v0654", "That's two strawberries!": "v0655", "That's three strawberries!": "v0656", "That's four strawberries!": "v0657", "That's five strawberries!": "v0658", "How many oranges do you see? Count them!": "v0659", "That's one orange!": "v0660", "That's two oranges!": "v0661", "That's three oranges!": "v0662", "That's four oranges!": "v0663", "That's five oranges!": "v0664", "How many pears do you see? Count them!": "v0665", "That's one pear!": "v0666", "That's two pears!": "v0667", "That's three pears!": "v0668", "That's four pears!": "v0669", "That's five pears!": "v0670", "One!": "v0671", "Two!": "v0672", "Three!": "v0673", "Four!": "v0674", "Five!": "v0675", "Find the number 1!": "v0676", "That's one!": "v0677", "Find the number 2!": "v0678", "That's two!": "v0679", "Find the number 3!": "v0680", "That's three!": "v0681", "Find the number 4!": "v0682", "That's four!": "v0683", "Find the number 5!": "v0684", "That's five!": "v0685", "Find the number 6!": "v0686", "That's six!": "v0687", "Find the number 7!": "v0688", "That's seven!": "v0689", "Find the number 8!": "v0690", "That's eight!": "v0691", "Find the number 9!": "v0692", "That's nine!": "v0693", "Find the number 10!": "v0694", "That's ten!": "v0695", "Memory! Tap the cards and find two that match.": "v0696", "You found a pair!": "v0697", "Play the piano! Tap the keys and make music!": "v0698", "Paint! Pick a color. Tap the picture for a new shape.": "v0699", "Pop the bubbles! Tap the bubble.": "v0700", "Find an animal!": "v0701", "Yes! That's an animal!": "v0702", "Find a fruit!": "v0703", "Yes! That's a fruit!": "v0704", "Find a vehicle!": "v0705", "Yes! That's a vehicle!": "v0706", "Find clothes!": "v0707", "Yes! Those are clothes!": "v0708", "Find food!": "v0709", "Yes! That's food!": "v0710", "Find an instrument!": "v0711", "Yes! That's an instrument!": "v0712", "Find the shadow!": "v0713", "Find the same one!": "v0714"};
+/* ================= state ================= */
+      var soundOn = true;
+      var currentGame = null;
+      var currentCat = null;
+      var stars = 0;
+      var STAR_GOAL = 5;
+      var currentPromptSpeech = "";
+      var locked = false;
+      var lastTargetKey = "";
+
+      /* ================= helpers ================= */
+      function $(id) { return document.getElementById(id); }
+      function rand(n) { return Math.floor(Math.random() * n); }
+      function shuffle(arr) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = rand(i + 1), tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+        }
+        return a;
+      }
+      function pickChoices(pool, count, keyFn) {
+        var shuffled = shuffle(pool);
+        var target = shuffled[0];
+        if (keyFn(target) === lastTargetKey && shuffled.length > count) target = shuffled[count];
+        lastTargetKey = keyFn(target);
+        var others = shuffled.filter(function (x) { return x !== target; }).slice(0, count - 1);
+        return { target: target, options: shuffle([target].concat(others)) };
+      }
+      function praise() { return t().praise[rand(t().praise.length)]; }
+
+      /* ================= audio ================= */
+      var audioCtx = null;
+      function tone(freq, start, dur, type, vol) {
+        if (!soundOn) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+          o.type = type || "sine"; o.frequency.value = freq;
+          var at = audioCtx.currentTime + start;
+          g.gain.setValueAtTime(0.0001, at);
+          g.gain.exponentialRampToValueAtTime(vol || 0.16, at + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+          o.connect(g); g.connect(audioCtx.destination);
+          o.start(at); o.stop(at + dur + 0.05);
+        } catch (e) { /* ljud är en bonus */ }
+      }
+      function popSound() { tone(520, 0, 0.14, "sine", 0.14); tone(780, 0.06, 0.16, "sine", 0.12); }
+      function successSound() { [523, 659, 784, 1047].forEach(function (f, i) { tone(f, i * 0.11, 0.28, "triangle", 0.18); }); }
+      function tryAgainSound() { tone(330, 0, 0.18, "sine", 0.1); tone(262, 0.13, 0.22, "sine", 0.1); }
+      function fanfare() { [523, 523, 523, 659, 784, 1047, 784, 1047].forEach(function (f, i) { tone(f, i * 0.16, 0.34, "triangle", 0.2); }); }
+
+            /* ================= voice clips (locked story voice) ================= */
+      var clipCache = {};
+      var clipPending = {};
+      var currentClip = null;
+      function clipURL(slug, cb) {
+        if (clipCache[slug]) { cb(clipCache[slug]); return; }
+        if (clipPending[slug]) { clipPending[slug].push(cb); return; }
+        clipPending[slug] = [cb];
+        fetch("audio/" + slug + ".b64")
+          .then(function (r) { if (!r.ok) throw new Error("clip " + slug); return r.text(); })
+          .then(function (b64) {
+            var bin = atob(b64.replace(/\s+/g, ""));
+            var bytes = new Uint8Array(bin.length);
+            for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            var url = URL.createObjectURL(new Blob([bytes], { type: "audio/mpeg" }));
+            clipCache[slug] = url;
+            var cbs = clipPending[slug]; delete clipPending[slug];
+            cbs.forEach(function (f) { f(url); });
+          })
+          .catch(function () { delete clipPending[slug]; });
+      }
+      function stopSpeech() {
+        if (currentClip) { try { currentClip.pause(); } catch (e) {} currentClip = null; }
+      }
+      function playText(text, next) {
+        var slug = VOICE[text];
+        if (!slug) { if (next) next(); return; }
+        clipURL(slug, function (url) {
+          var a = new Audio(url);
+          currentClip = a;
+          if (next) a.onended = function () { next(); };
+          var p = a.play();
+          if (p && p.catch) p.catch(function () { if (next) next(); });
+        });
+      }
+      function speak(text) {
+        if (!soundOn || !text) return;
+        stopSpeech();
+        playText(text, null);
+      }
+      function speakSeq(texts) {
+        if (!soundOn) return;
+        stopSpeech();
+        var i = 0;
+        (function step() { if (i >= texts.length) return; playText(texts[i++], step); })();
+      }
+      function speakAfterPraise(after) {
+        if (after) speakSeq([praise(), after]);
+        else speak(praise());
+      }
+
+/* ================= confetti ================= */
+      var CONF_COLORS = ["#ef4444", "#f59e0b", "#22c55e", "#3b82f6", "#a855f7", "#ec4899", "#facc15"];
+      function confetti(count) {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        for (var i = 0; i < count; i++) {
+          var p = document.createElement("div");
+          p.className = "confetti";
+          var size = 8 + rand(9);
+          p.style.width = size + "px";
+          p.style.height = (size * (0.5 + Math.random())) + "px";
+          p.style.left = rand(100) + "vw";
+          p.style.background = CONF_COLORS[rand(CONF_COLORS.length)];
+          if (Math.random() < 0.35) p.style.borderRadius = "50%";
+          document.body.appendChild(p);
+          var fall = 1900 + rand(1400);
+          var driftX = (Math.random() - 0.5) * 220;
+          p.animate([
+            { transform: "translate(0, -20px) rotate(0deg)", opacity: 1 },
+            { transform: "translate(" + driftX + "px, 105vh) rotate(" + (360 + rand(540)) + "deg)", opacity: 0.9 }
+          ], { duration: fall, delay: rand(350), easing: "cubic-bezier(.2,.6,.6,1)" });
+          (function (el, ms) { setTimeout(function () { el.remove(); }, ms + 500); })(p, fall + 350);
+        }
+      }
+
+      /* ================= screens & language ================= */
+      function showScreen(id) {
+        ["homeScreen", "categoryScreen", "gameScreen"].forEach(function (s) {
+          $(s).classList.toggle("active", s === id);
+        });
+        window.scrollTo(0, 0);
+      }
+      function renderStars() {
+        var html = "";
+        for (var i = 0; i < STAR_GOAL; i++) {
+          html += '<span class="' + (i < stars ? "on" : "") + '">⭐</span>';
+        }
+        $("stars").innerHTML = html;
+      }
+      function setPrompt(text, speech) {
+        $("prompt").textContent = text;
+        currentPromptSpeech = speech || text;
+        speak(currentPromptSpeech);
+      }
+
+      function renderBigGames() {
+        var wrap = $("bigGames");
+        wrap.innerHTML = "";
+        BIG_GAMES.forEach(function (big) {
+          if (ONLY_GAME && big.id !== ONLY_GAME) return;
+          var count = GAMES.filter(function (g) { return g.cat === big.id; }).length;
+          var tile = document.createElement("button");
+          tile.className = "tile big-game " + big.cls;
+          tile.innerHTML = '<span class="big" aria-hidden="true">' + big.icon + '</span>' +
+            '<span class="name">' + loc(big).name + '</span>' +
+            '<span class="sub">' + loc(big).sub + '</span>' +
+            '<span class="count-badge">' + count + " " + t().miniWord + "</span>";
+          tile.setAttribute("aria-label", t().playLabel(loc(big).name));
+          tile.addEventListener("click", function () {
+            popSound();
+            speak(loc(big).name + "!");
+            openCategory(big.id);
+          });
+          wrap.appendChild(tile);
+        });
+      }
+
+      function renderCategory(catId) {
+        currentCat = catId;
+        var big = bigGame(catId);
+        var banner = $("catBanner");
+        banner.className = "cat-banner " + big.cls;
+        banner.innerHTML = '<span class="cat-icon" aria-hidden="true">' + big.icon + "</span>" +
+          "<div><h1>" + loc(big).name + "</h1><p>" + loc(big).sub + "</p></div>";
+        $("catBackBtn").style.display = ONLY_GAME ? "none" : "";
+        var grid = $("catTiles");
+        grid.innerHTML = "";
+        GAMES.filter(function (g) { return g.cat === catId; }).forEach(function (g) {
+          var name = loc(g).name;
+          var tile = document.createElement("button");
+          tile.className = "tile " + g.cls;
+          tile.innerHTML = '<span class="big" aria-hidden="true">' + g.icon + '</span>' +
+            '<span class="name">' + name + '</span>' +
+            '<span class="sub">' + loc(g).sub + "</span>";
+          tile.setAttribute("aria-label", t().playLabel(name));
+          tile.addEventListener("click", function () {
+            popSound();
+            speak(t().letsGo(name));
+            startGame(g.id);
+          });
+          grid.appendChild(tile);
+        });
+      }
+      function openCategory(catId) {
+        renderCategory(catId);
+        showScreen("categoryScreen");
+      }
+
+      function initEnglish() {
+        document.documentElement.lang = "en";
+        document.title = STR.title;
+        $("helloTitle").textContent = STR.hello;
+        $("helloSub").textContent = STR.helloSub;
+        $("parentTip").textContent = STR.tip;
+        $("backBtn").textContent = STR.backGames;
+        $("catBackBtn").textContent = STR.allGames;
+        $("catBackBtn").setAttribute("aria-label", STR.allGames);
+        $("backBtn").setAttribute("aria-label", STR.backLabel);
+        $("againBtn").textContent = STR.again;
+        $("homeBtn").textContent = STR.home;
+        $("soundBtn").setAttribute("aria-label", STR.soundLabel);
+        $("speakBtn").setAttribute("aria-label", STR.speakLabel);
+        $("stars").setAttribute("aria-label", STR.starsLabel);
+        $("celebrate").setAttribute("aria-label", STR.celebrateLabel);
+        renderBigGames();
+        showScreen("homeScreen");
+      }
+
+      function startGame(id) {
+        currentGame = id;
+        for (var i = 0; i < GAMES.length; i++) if (GAMES[i].id === id) currentCat = GAMES[i].cat;
+        stars = 0;
+        lastTargetKey = "";
+        renderStars();
+        showScreen("gameScreen");
+        nextRound();
+      }
+      function goHome() {
+        currentGame = null;
+        if (ONLY_GAME) openCategory(ONLY_GAME);
+        else showScreen("homeScreen");
+      }
+      function goCategory() {
+        currentGame = null;
+        openCategory(currentCat || ONLY_GAME || "learn");
+      }
+
+      function celebrate() {
+        fanfare();
+        confetti(90);
+        $("celebrateTitle").textContent = praise();
+        $("celebrateText").textContent = t().celebrateText(STAR_GOAL);
+        $("celebrate").classList.add("show");
+        speak(t().celebrateSpeech);
+      }
+
+      function onCorrect(btn, speechAfter) {
+        locked = true;
+        btn.classList.add("correct");
+        successSound();
+        confetti(36);
+        stars++;
+        renderStars();
+        speakAfterPraise(speechAfter);
+        setTimeout(function () {
+          locked = false;
+          if (stars >= STAR_GOAL) celebrate();
+          else nextRound();
+        }, 1750);
+      }
+      function onWrong(btn) {
+        if (btn.classList.contains("wrong")) return;
+        btn.classList.add("wrong");
+        tryAgainSound();
+        $("hint").textContent = t().wrongHint;
+        speak(t().wrongSpeech);
+      }
+
+      /* ================= rounds ================= */
+      function clearStage() {
+        $("choices").innerHTML = "";
+        $("memoryGrid").innerHTML = "";
+        $("memoryGrid").classList.remove("show");
+        $("countStage").innerHTML = "";
+        $("countStage").classList.remove("show");
+        $("playStage").innerHTML = "";
+        $("playStage").classList.remove("show");
+        $("hint").textContent = "";
+        locked = false;
+      }
+
+      function makeChoice(innerHTML, label, isTarget, speechAfter) {
+        var b = document.createElement("button");
+        b.className = "choice";
+        b.innerHTML = innerHTML;
+        b.setAttribute("aria-label", label);
+        b.addEventListener("click", function () {
+          if (locked) return;
+          if (isTarget) onCorrect(b, speechAfter);
+          else onWrong(b);
+        });
+        return b;
+      }
+
+      function nextRound() {
+        clearStage();
+        if (currentGame === "colors") roundColors();
+        else if (currentGame === "animals") roundVocab(ANIMALS);
+        else if (currentGame === "fruit") roundVocab(FRUIT_VOCAB);
+        else if (currentGame === "body") roundVocab(BODY);
+        else if (currentGame === "feelings") roundDescribe(FEELINGS);
+        else if (currentGame === "vehicles") roundVocab(VEHICLES);
+        else if (currentGame === "weather") roundDescribe(WEATHER);
+        else if (currentGame === "opposites") roundOpposites();
+        else if (currentGame === "count") roundCount();
+        else if (currentGame === "shapes") roundShapes();
+        else if (currentGame === "letters") roundLetters();
+        else if (currentGame === "memory") roundMemory();
+        else if (currentGame === "numbers") roundNumbers();
+        else if (currentGame === "sounds") roundSounds();
+        else if (currentGame === "shadow") roundShadowSame(true);
+        else if (currentGame === "same") roundShadowSame(false);
+        else if (currentGame === "sort") roundSort();
+        else if (currentGame === "flags") roundDescribe(FLAGS);
+        else if (currentGame === "sea") roundVocab(SEA);
+        else if (currentGame === "wild") roundVocab(WILD);
+        else if (currentGame === "bugs") roundVocab(BUGS);
+        else if (currentGame === "vegetables") roundVocab(VEGETABLES);
+        else if (currentGame === "nature") roundVocab(NATURE);
+        else if (currentGame === "seasons") roundDescribe(SEASONS);
+        else if (currentGame === "space") roundVocab(SPACE);
+        else if (currentGame === "food") roundVocab(FOOD);
+        else if (currentGame === "clothes") roundVocab(CLOTHES);
+        else if (currentGame === "home") roundVocab(HOME);
+        else if (currentGame === "family") roundVocab(FAMILY);
+        else if (currentGame === "jobs") roundVocab(JOBS);
+        else if (currentGame === "routine") roundDescribe(ROUTINE);
+        else if (currentGame === "kindness") roundDescribe(KINDNESS);
+        else if (currentGame === "music") roundVocab(MUSIC);
+        else if (currentGame === "balls") roundVocab(BALLS);
+        else if (currentGame === "piano") roundPiano();
+        else if (currentGame === "paint") roundPaint();
+        else if (currentGame === "bubbles") roundBubbles();
+      }
+
+      function roundColors() {
+        var r = pickChoices(COLORS, 3, function (c) { return c.hex; });
+        setPrompt(t().colorPrompt(loc(r.target)), t().colorPromptSpeech(loc(r.target)));
+        r.options.forEach(function (c) {
+          var html = '<span class="blob" style="background:' + c.hex + '"><span class="mouth"></span></span>';
+          $("choices").appendChild(makeChoice(html, loc(c).name, c === r.target,
+            t().colorCorrect(loc(c))));
+        });
+      }
+
+      /* djur, frukt, kroppen och fordon / animals, fruit, body and vehicles / animales, frutas, el cuerpo y vehículos */
+      function roundVocab(pool) {
+        var r = pickChoices(pool, 3, function (a) { return a.emoji; });
+        setPrompt(t().vocabPrompt(loc(r.target)));
+        r.options.forEach(function (a) {
+          var html = '<span class="emoji">' + a.emoji + "</span>";
+          $("choices").appendChild(makeChoice(html, loc(a).def, a === r.target,
+            t().vocabCorrect(loc(a))));
+        });
+      }
+
+      /* känslor och väder / feelings and weather / emociones y el tiempo */
+      function roundDescribe(pool) {
+        var r = pickChoices(pool, 3, function (a) { return a.emoji; });
+        setPrompt(t().describePrompt(loc(r.target)));
+        r.options.forEach(function (a) {
+          var html = '<span class="emoji">' + a.emoji + "</span>";
+          $("choices").appendChild(makeChoice(html, loc(a).prompt, a === r.target,
+            loc(a).sentence));
+        });
+      }
+
+      function roundOpposites() {
+        var pairIdx = rand(OPPOSITES.length);
+        var side = rand(2) === 0 ? "a" : "b";
+        if ("opp-" + pairIdx + side === lastTargetKey) side = side === "a" ? "b" : "a";
+        lastTargetKey = "opp-" + pairIdx + side;
+        var pair = OPPOSITES[pairIdx];
+        var target = pair[side];
+        var other = pair[side === "a" ? "b" : "a"];
+        var distractor = null;
+        while (!distractor) {
+          var cand = OPPOSITES[rand(OPPOSITES.length)];
+          if (cand !== pair) distractor = rand(2) === 0 ? cand.a : cand.b;
+        }
+        setPrompt(t().describePrompt(loc(target)));
+        shuffle([target, other, distractor]).forEach(function (o) {
+          var html = '<span class="emoji">' + o.emoji + "</span>";
+          $("choices").appendChild(makeChoice(html, loc(o).prompt, o === target, loc(o).sentence));
+        });
+      }
+
+      function roundShapes() {
+        var r = pickChoices(SHAPES, 3, function (s) { return s.color; });
+        setPrompt(t().shapePrompt(loc(r.target)));
+        r.options.forEach(function (s) {
+          var html = '<svg viewBox="0 0 100 100" aria-hidden="true">' +
+            s.svg.replace(/COLOR/g, s.color) + "</svg>";
+          $("choices").appendChild(makeChoice(html, loc(s).name, s === r.target,
+            t().shapeCorrect(loc(s))));
+        });
+      }
+
+      function roundLetters() {
+        var r = pickChoices(LETTERS, 3, function (l) { return l.ch; });
+        setPrompt(t().letterPrompt(r.target.ch));
+        r.options.forEach(function (l, i) {
+          var html = '<span class="glyph" style="color:' +
+            LETTER_COLORS[(i + rand(LETTER_COLORS.length)) % LETTER_COLORS.length] + '">' + l.ch + "</span>";
+          $("choices").appendChild(makeChoice(html, t().letterLabel(l.ch), l === r.target,
+            t().letterCorrect(l)));
+        });
+      }
+
+      function roundCount() {
+        var fruit = COUNT_FRUITS[rand(COUNT_FRUITS.length)];
+        var f = loc(fruit);
+        var nums = NUM_WORDS;
+        var n = 1 + rand(5); /* 1–5 */
+        if ("count-" + n === lastTargetKey) n = (n % 5) + 1;
+        lastTargetKey = "count-" + n;
+
+        setPrompt(t().countPrompt(f), t().countPromptSpeech(f));
+        $("hint").textContent = t().countHint;
+
+        var stage = $("countStage");
+        stage.classList.add("show");
+        var counted = 0;
+        for (var i = 0; i < n; i++) {
+          (function () {
+            var item = document.createElement("button");
+            item.className = "count-item";
+            item.textContent = fruit.emoji;
+            item.setAttribute("aria-label", t().countLabel);
+            item.addEventListener("click", function () {
+              if (item.classList.contains("counted")) return;
+              item.classList.add("counted");
+              counted++;
+              popSound();
+              speak(cap(nums[counted]) + "!");
+              if (counted === n) {
+                $("hint").textContent = t().countDone(n, f, nums[n]);
+              }
+            });
+            stage.appendChild(item);
+          })();
+        }
+
+        var options = [n];
+        while (options.length < 3) {
+          var cand = 1 + rand(6);
+          if (options.indexOf(cand) === -1) options.push(cand);
+        }
+        shuffle(options).forEach(function (num, i) {
+          var html = '<span class="glyph" style="color:' +
+            LETTER_COLORS[(num + i) % LETTER_COLORS.length] + '">' + num + "</span>";
+          $("choices").appendChild(makeChoice(html, t().numberLabel(num), num === n,
+            t().countCorrect(n, f, nums[n])));
+        });
+      }
+
+
+      function roundNumbers() {
+        var n = 1 + rand(10);
+        if ("num-" + n === lastTargetKey) n = (n % 10) + 1;
+        lastTargetKey = "num-" + n;
+        setPrompt(t().numberPrompt(n));
+        var options = [n];
+        while (options.length < 3) {
+          var cand = 1 + rand(10);
+          if (options.indexOf(cand) === -1) options.push(cand);
+        }
+        shuffle(options).forEach(function (num, i) {
+          var html = '<span class="glyph" style="color:' +
+            LETTER_COLORS[(num + i) % LETTER_COLORS.length] + '">' + num + "</span>";
+          $("choices").appendChild(makeChoice(html, t().numberLabel(num), num === n,
+            t().numberCorrect(NUM_WORDS[n])));
+        });
+      }
+
+      function roundSounds() {
+        var r = pickChoices(ANIMALS, 3, function (a) { return a.emoji; });
+        setPrompt(t().soundPrompt(loc(r.target)));
+        r.options.forEach(function (a) {
+          var html = '<span class="emoji">' + a.emoji + "</span>";
+          $("choices").appendChild(makeChoice(html, loc(a).def, a === r.target,
+            t().vocabCorrect(loc(a))));
+        });
+      }
+
+      function dedupePool(pool) {
+        var seen = {}, out = [];
+        pool.forEach(function (x) {
+          if (!seen[x.emoji]) { seen[x.emoji] = true; out.push(x); }
+        });
+        return out;
+      }
+
+      function roundShadowSame(shadow) {
+        var pool = dedupePool(ANIMALS.concat(FRUIT_VOCAB, VEHICLES, SEA, WILD));
+        var r = pickChoices(pool, 3, function (a) { return a.emoji; });
+        setPrompt(shadow ? t().shadowPrompt(r.target.emoji) : t().samePrompt(r.target.emoji),
+          shadow ? "Find the shadow!" : "Find the same one!");
+        r.options.forEach(function (a) {
+          var html = '<span class="emoji' + (shadow ? " shadow-emoji" : "") + '">' + a.emoji + "</span>";
+          $("choices").appendChild(makeChoice(html, loc(a).def, a === r.target,
+            t().vocabCorrect(loc(a))));
+        });
+      }
+
+      function roundSort() {
+        var catIdx = rand(SORT_CATS.length);
+        if ("sort-" + catIdx === lastTargetKey) catIdx = (catIdx + 1) % SORT_CATS.length;
+        lastTargetKey = "sort-" + catIdx;
+        var cat = SORT_CATS[catIdx];
+        var target = cat.pool[rand(cat.pool.length)];
+        var others = shuffle(SORT_CATS.filter(function (c) { return c !== cat; })).slice(0, 2);
+        var options = [target];
+        others.forEach(function (c) { options.push(c.pool[rand(c.pool.length)]); });
+        setPrompt(t().sortPrompt(loc(cat).prompt));
+        shuffle(options).forEach(function (a) {
+          var html = '<span class="emoji">' + a.emoji + "</span>";
+          $("choices").appendChild(makeChoice(html, loc(a).def, a === target, loc(cat).correct));
+        });
+      }
+
+      /* ---------- lek & skapa: piano, måla, bubblor ---------- */
+      function roundPiano() {
+        setPrompt(t().pianoPrompt, t().pianoSpeech);
+        $("hint").textContent = t().pianoHint;
+        var notes = [
+          { name: "do", freq: 262, color: "#ef4444" }, { name: "re", freq: 294, color: "#f97316" },
+          { name: "mi", freq: 330, color: "#facc15" }, { name: "fa", freq: 349, color: "#22c55e" },
+          { name: "sol", freq: 392, color: "#14b8a6" }, { name: "la", freq: 440, color: "#3b82f6" },
+          { name: "si", freq: 494, color: "#a855f7" }
+        ];
+        var stage = $("playStage");
+        stage.classList.add("show");
+        var piano = document.createElement("div");
+        piano.className = "piano";
+        var taps = 0, done = false;
+        notes.forEach(function (note) {
+          var key = document.createElement("button");
+          key.className = "piano-key";
+          key.style.background = "linear-gradient(180deg," + note.color + "," + note.color + "cc)";
+          key.textContent = note.name;
+          key.setAttribute("aria-label", note.name);
+          key.addEventListener("click", function () {
+            if (done) return;
+            tone(note.freq, 0, 0.55, "triangle", 0.22);
+            key.classList.add("hit");
+            setTimeout(function () { key.classList.remove("hit"); }, 160);
+            $("hint").textContent = "🎵 " + note.name + "!";
+            taps++;
+            stars = Math.min(STAR_GOAL, Math.floor(taps / 2));
+            renderStars();
+            if (taps >= STAR_GOAL * 2) {
+              done = true;
+              successSound(); confetti(36);
+              speak(praise());
+              setTimeout(celebrate, 900);
+            }
+          });
+          piano.appendChild(key);
+        });
+        stage.appendChild(piano);
+      }
+
+      function roundPaint() {
+        setPrompt(t().paintPrompt, t().paintSpeech);
+        $("hint").textContent = t().paintHint;
+        var stage = $("playStage");
+        stage.classList.add("show");
+        var shapeIdx = rand(SHAPES.length);
+        var fill = "#ec4899";
+        var painted = 0, done = false;
+        var shapeBtn = document.createElement("button");
+        shapeBtn.className = "paint-shape";
+        function drawShape() {
+          var sh = SHAPES[shapeIdx];
+          shapeBtn.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true">' +
+            sh.svg.replace(/COLOR/g, fill) + "</svg>";
+          shapeBtn.setAttribute("aria-label", loc(sh).name);
+        }
+        drawShape();
+        shapeBtn.addEventListener("click", function () {
+          if (done) return;
+          shapeIdx = (shapeIdx + 1) % SHAPES.length;
+          drawShape();
+          popSound();
+          speak(cap(loc(SHAPES[shapeIdx]).name) + "!");
+        });
+        stage.appendChild(shapeBtn);
+        var row = document.createElement("div");
+        row.className = "paint-colors";
+        COLORS.forEach(function (c) {
+          var b = document.createElement("button");
+          b.className = "paint-color";
+          b.style.background = c.hex;
+          b.setAttribute("aria-label", loc(c).name);
+          b.addEventListener("click", function () {
+            if (done) return;
+            var changed = fill !== c.hex;
+            fill = c.hex;
+            drawShape();
+            tone(440 + rand(300), 0, 0.25, "sine", 0.14);
+            speak(t().colorCorrect(loc(c)));
+            if (changed) {
+              painted++;
+              stars = Math.min(STAR_GOAL, painted);
+              renderStars();
+              if (painted >= STAR_GOAL) {
+                done = true;
+                successSound(); confetti(36);
+                setTimeout(celebrate, 1100);
+              }
+            }
+          });
+          row.appendChild(b);
+        });
+        stage.appendChild(row);
+      }
+
+      function roundBubbles() {
+        setPrompt(t().bubblesPrompt, t().bubblesSpeech);
+        $("hint").textContent = t().bubblesHint;
+        var stage = $("playStage");
+        stage.classList.add("show");
+        var area = document.createElement("div");
+        area.className = "bubble-stage";
+        stage.appendChild(area);
+        var bubbleColors = ["#38bdf8", "#f472b6", "#a78bfa", "#34d399", "#fbbf24", "#fb7185"];
+        var popped = 0, done = false;
+        function spawn() {
+          if (done) return;
+          area.innerHTML = "";
+          var size = 96 + rand(56);
+          var b = document.createElement("button");
+          b.className = "pop-bubble";
+          var col = bubbleColors[rand(bubbleColors.length)];
+          b.style.width = size + "px";
+          b.style.height = size + "px";
+          b.style.left = (3 + rand(58)) + "%";
+          b.style.top = (5 + rand(50)) + "%";
+          b.style.background = "radial-gradient(circle at 32% 30%, rgba(255,255,255,.95), rgba(255,255,255,.25) 45%, " + col + "bb)";
+          b.setAttribute("aria-label", t().bubblesPrompt);
+          b.addEventListener("click", function () {
+            if (done) return;
+            popped++;
+            stars = Math.min(STAR_GOAL, popped);
+            renderStars();
+            tone(700 + popped * 90, 0, 0.2, "sine", 0.18);
+            confetti(10);
+            speak(cap(NUM_WORDS[popped]) + "!");
+            $("hint").textContent = "🫧 " + cap(NUM_WORDS[popped]) + "!";
+            if (popped >= STAR_GOAL) {
+              done = true;
+              area.innerHTML = "";
+              successSound();
+              setTimeout(celebrate, 900);
+            } else {
+              spawn();
+            }
+          });
+          area.appendChild(b);
+        }
+        spawn();
+      }
+
+      /* ================= memory ================= */
+      var memFirst = null, memLock = false, memPairsLeft = 0;
+      var MEM_POOL = ["🐶", "🐱", "🍎", "🍌", "🦁", "🐸", "🚗", "⭐", "🐘", "🍓", "😊", "🌈", "✈️", "🦋", "🚀", "🎸", "🇸🇪", "🐙", "🦒", "⚽", "🍕", "🌻"];
+      function roundMemory() {
+        setPrompt(t().memoryPrompt, t().memorySpeech);
+        $("hint").textContent = t().memoryHint;
+        var pairs = shuffle(MEM_POOL).slice(0, 3);
+        var deck = shuffle(pairs.concat(pairs));
+        memFirst = null; memLock = false; memPairsLeft = pairs.length;
+        var grid = $("memoryGrid");
+        grid.classList.add("show");
+        deck.forEach(function (emoji) {
+          var card = document.createElement("button");
+          card.className = "mem-card";
+          card.textContent = "⭐";
+          card.setAttribute("aria-label", t().memLabel);
+          card.dataset.emoji = emoji;
+          card.addEventListener("click", function () {
+            if (memLock || card.classList.contains("flipped")) return;
+            card.classList.add("flipped");
+            card.textContent = emoji;
+            popSound();
+            if (!memFirst) { memFirst = card; return; }
+            if (memFirst.dataset.emoji === emoji) {
+              card.classList.add("matched");
+              memFirst.classList.add("matched");
+              memFirst = null;
+              memPairsLeft--;
+              successSound();
+              confetti(22);
+              speakSeq([praise(), t().pairFound]);
+              if (memPairsLeft === 0) {
+                stars = STAR_GOAL;
+                renderStars();
+                setTimeout(celebrate, 1100);
+              }
+            } else {
+              memLock = true;
+              var a = memFirst;
+              memFirst = null;
+              setTimeout(function () {
+                a.classList.remove("flipped"); a.textContent = "⭐";
+                card.classList.remove("flipped"); card.textContent = "⭐";
+                memLock = false;
+              }, 950);
+            }
+          });
+          grid.appendChild(card);
+        });
+      }
+
+      /* ================= wiring ================= */
+      $("backBtn").addEventListener("click", goCategory);
+      $("catBackBtn").addEventListener("click", goHome);
+      $("speakBtn").addEventListener("click", function () { speak(currentPromptSpeech); });
+      $("soundBtn").addEventListener("click", function () {
+        soundOn = !soundOn;
+        $("soundBtn").textContent = soundOn ? "🔊" : "🔇";
+        if (!soundOn) stopSpeech();
+        if (soundOn) { popSound(); speak(t().soundOn); }
+      });
+      $("againBtn").addEventListener("click", function () {
+        $("celebrate").classList.remove("show");
+        startGame(currentGame);
+      });
+      $("homeBtn").addEventListener("click", function () {
+        $("celebrate").classList.remove("show");
+        goHome();
+      });
+
+      initEnglish();
+        </script>
+    <script data-goatcounter="https://bambaworldkids.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  </body>
+</html>
