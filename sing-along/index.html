@@ -99,4 +99,35 @@ import * as route1 from "/assets/section-B9qXWu3z.js";
 };
   window.__reactRouterRouteModules = {"root":route0,"routes/section":route1};
 
-import("/assets/entry.client-Iv-QlHP8.js");</script><!--$--><script>window.__reactRouterContext.streamController.enqueue("[{\"_1\":2,\"_3\":-5,\"_4\":-5},\"loaderData\",{\"_5\":6,\"_7\":8},\"actionData\",\"errors\",\"root\",{\"_27\":28},\"routes/section\",{\"_9\":10},\"section\",{\"_11\":12,\"_13\":14,\"_15\":16,\"_17\":18,\"_19\":20,\"_21\":22,\"_23\":24,\"_25\":26},\"slug\",\"sing-along\",\"title\",\"Sing Along\",\"eyebrow\",\"Find your happy voice\",\"description\",\"A bright little place to sing, move and join in.\",\"icon\",\"music\",\"tone\",\"pink\",\"media\",\"Sing-along artwork and lyrics\",\"detail\",\"Sing together at your own pace. This space is ready for the original songs, lyrics and listening activities.\",\"origin\",\"https://bambaworldkids.com\"]\n");</script><!--$--><script>window.__reactRouterContext.streamController.close();</script><!--/$--><!--/$--></body></html>
+import("/assets/entry.client-Iv-QlHP8.js");</script><!--$--><script>window.__reactRouterContext.streamController.enqueue("[{\"_1\":2,\"_3\":-5,\"_4\":-5},\"loaderData\",{\"_5\":6,\"_7\":8},\"actionData\",\"errors\",\"root\",{\"_27\":28},\"routes/section\",{\"_9\":10},\"section\",{\"_11\":12,\"_13\":14,\"_15\":16,\"_17\":18,\"_19\":20,\"_21\":22,\"_23\":24,\"_25\":26},\"slug\",\"sing-along\",\"title\",\"Sing Along\",\"eyebrow\",\"Find your happy voice\",\"description\",\"A bright little place to sing, move and join in.\",\"icon\",\"music\",\"tone\",\"pink\",\"media\",\"Sing-along artwork and lyrics\",\"detail\",\"Sing together at your own pace. This space is ready for the original songs, lyrics and listening activities.\",\"origin\",\"https://bambaworldkids.com\"]\n");</script><!--$--><script>window.__reactRouterContext.streamController.close();</script><!--/$--><!--/$--><!-- bamba-singalong v1 -->
+<style>
+.bamba-singalong{margin-top:1rem}
+.bamba-singalong .bs-video{position:relative;width:100%;padding-top:56.25%;border-radius:16px;overflow:hidden;background:#000}
+.bamba-singalong .bs-video iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+.bamba-singalong .bs-lyrics{margin-top:1.25rem;text-align:center;line-height:1.9;font-size:1.05rem}
+.bamba-singalong .bs-lyrics h3{margin:0 0 .5rem}
+.bamba-singalong .bs-lyrics p{margin:.15rem 0}
+</style>
+<script>(function(){
+var LYRICS='<div class="bs-video"><iframe src="https://www.youtube.com/embed/1pa3I3PP2Ms" title="Bamba World welcome video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><div class="bs-lyrics"><h3>Hello Bamba! — sing with us</h3><p><strong>Everyone:</strong> &ldquo;Hello, Bamba World!&rdquo;</p><p><strong>Bamba:</strong> Trumpet! Trumpet! &hellip; &ldquo;Bamba!&rdquo;</p><p><strong>Bibo:</strong> &ldquo;Beep beep!&rdquo; &hellip; &ldquo;Bibo!&rdquo;</p><p><strong>Zini:</strong> Clip clop, clip clop!</p><p><strong>Momo:</strong> &ldquo;Ooh ooh ah ah!&rdquo;</p><p><strong>Fifi:</strong> &ldquo;La la la!&rdquo;</p><p><strong>Didi:</strong> &ldquo;Quack quack!&rdquo;</p><p><strong>Toto:</strong> &ldquo;Hello&hellip; hello&hellip;&rdquo;</p><p><strong>Everyone:</strong> &ldquo;Hello, Bamba World!&rdquo;</p><p><strong>Toto:</strong> &ldquo;Bye bye&hellip;&rdquo;</p></div>';
+function fill(){
+  if(document.querySelector('.bamba-singalong'))return true;
+  var phs=document.querySelectorAll('.media-placeholder'),ph=null,i;
+  for(i=0;i<phs.length;i++){if((phs[i].getAttribute('aria-label')||phs[i].textContent||'').indexOf('Sing-along')>-1){ph=phs[i];break;}}
+  if(!ph)ph=phs[0];
+  if(!ph)return false;
+  var slot=ph.closest('.media-slot')||ph.parentElement;
+  ph.style.display='none';
+  var panel=slot.closest('section')||document;
+  var notes=panel.querySelectorAll('p.quiet-note');
+  for(i=0;i<notes.length;i++){if(/Reserved for customer-supplied/i.test(notes[i].textContent))notes[i].style.display='none';}
+  var wrap=document.createElement('div');
+  wrap.className='bamba-singalong';
+  wrap.innerHTML=LYRICS;
+  slot.appendChild(wrap);
+  return true;
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',fill);}else{fill();}
+var n=0,iv=setInterval(function(){if(fill()||++n>25){clearInterval(iv);}},400);
+})();</script>
+</body></html>
