@@ -229,9 +229,20 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
       for (var i = 0; i < LINKS.length; i++) if (LINKS[i][0] === href) return i;
       return -1;
     }
+    var DEAD = ['/watch-and-sing', '/explore-our-world'];
     function augmentPanel(nav) {
       try {
         if (!nav || nav.hasAttribute('data-bamba-menu-fallback')) return;
+        var deadAnchors = nav.querySelectorAll('a');
+        for (var d = deadAnchors.length - 1; d >= 0; d--) {
+          var dh = normHref(deadAnchors[d].getAttribute('href'));
+          for (var k = 0; k < DEAD.length; k++) {
+            if (dh === DEAD[k]) {
+              if (deadAnchors[d].parentNode) deadAnchors[d].parentNode.removeChild(deadAnchors[d]);
+              break;
+            }
+          }
+        }
         for (var i = 0; i < LINKS.length; i++) {
           var href = LINKS[i][0], present = false, anchors = nav.querySelectorAll('a'), j;
           for (j = 0; j < anchors.length; j++) {
