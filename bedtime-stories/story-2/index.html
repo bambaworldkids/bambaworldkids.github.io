@@ -172,4 +172,7 @@ function start(){
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',start);}else{start();}
 })();
 </script>
+
+<!-- bamba-sig-pic v1 -->
+<script>(function(){var SRC="/media/a3e724677cac3e1e7b8c1222e345bb7a-c5zeR.jpg",ALT="A little cloud train puffs across the night sky";function find(){var v=document.querySelector("section.signature .signature-media video");if(!v)return null;var s=(v.getAttribute("src")||"");var so=v.querySelector("source");if(so)s+=" "+(so.getAttribute("src")||"");return s.indexOf("84a3a4b3")>-1?v:null;}function swap(){var v=find();if(!v)return;var img=document.createElement("img");img.className="signature-video";img.src=SRC;img.alt=ALT;img.loading="lazy";img.decoding="async";v.parentNode.replaceChild(img,v);}function run(){swap();var n=0;var iv=setInterval(function(){swap();if(++n>40)clearInterval(iv);},300);if(window.MutationObserver){var mo=new MutationObserver(swap);mo.observe(document.documentElement,{childList:true,subtree:true});setTimeout(function(){mo.disconnect();},20000);}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();})();</script>
 </body></html>
