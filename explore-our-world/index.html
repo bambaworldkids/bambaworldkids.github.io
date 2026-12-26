@@ -99,4 +99,77 @@ import * as route1 from "/assets/section-B9qXWu3z.js";
 };
   window.__reactRouterRouteModules = {"root":route0,"routes/section":route1};
 
-import("/assets/entry.client-Iv-QlHP8.js");</script><!--$--><script>window.__reactRouterContext.streamController.enqueue("[{\"_1\":2,\"_3\":-5,\"_4\":-5},\"loaderData\",{\"_5\":6,\"_7\":8},\"actionData\",\"errors\",\"root\",{\"_27\":28},\"routes/section\",{\"_9\":10},\"section\",{\"_11\":12,\"_13\":14,\"_15\":16,\"_17\":18,\"_19\":20,\"_21\":22,\"_23\":24,\"_25\":26},\"slug\",\"explore-our-world\",\"title\",\"Explore Our World\",\"eyebrow\",\"Let curiosity lead the way\",\"description\",\"Meet all seven friends, discover their favourite things, explore five places and try the tap-the-friend quiz.\",\"icon\",\"globe\",\"tone\",\"blue\",\"media\",\"Beach video · loop-7\",\"detail\",\"Say hello to Bamba, Bibo, Zini, Momo, Fifi, Didi and Toto. Discover Rainbow Meadow, Sleepy Hill, Splash Pond, Music Tree and Kindness Garden.\",\"origin\",\"https://bambaworldkids.com\"]\n");</script><!--$--><script>window.__reactRouterContext.streamController.close();</script><!--/$--><!--/$--></body></html>
+import("/assets/entry.client-Iv-QlHP8.js");</script><!--$--><script>window.__reactRouterContext.streamController.enqueue("[{\"_1\":2,\"_3\":-5,\"_4\":-5},\"loaderData\",{\"_5\":6,\"_7\":8},\"actionData\",\"errors\",\"root\",{\"_27\":28},\"routes/section\",{\"_9\":10},\"section\",{\"_11\":12,\"_13\":14,\"_15\":16,\"_17\":18,\"_19\":20,\"_21\":22,\"_23\":24,\"_25\":26},\"slug\",\"explore-our-world\",\"title\",\"Explore Our World\",\"eyebrow\",\"Let curiosity lead the way\",\"description\",\"Meet all seven friends, discover their favourite things, explore five places and try the tap-the-friend quiz.\",\"icon\",\"globe\",\"tone\",\"blue\",\"media\",\"Beach video · loop-7\",\"detail\",\"Say hello to Bamba, Bibo, Zini, Momo, Fifi, Didi and Toto. Discover Rainbow Meadow, Sleepy Hill, Splash Pond, Music Tree and Kindness Garden.\",\"origin\",\"https://bambaworldkids.com\"]\n");</script><!--$--><script>window.__reactRouterContext.streamController.close();</script><!--/$--><!--/$--><!-- bamba-explore-audio v1 -->
+<style>.bamba-quiz-pic{display:block;width:64px;height:64px;object-fit:cover;border-radius:50%;margin:0 auto 6px}</style>
+<script>
+(function(){
+'use strict';
+function norm(s){return (s||'').replace(/\s+/g,' ').trim();}
+var FRIENDS={'bamba':1,'bibo':1,'zini':1,'momo':1,'fifi':1,'didi':1,'toto':1};
+var QUESTIONS={'who is the elephant?':'quiz-q1.mp3','who is the bus?':'quiz-q2.mp3','who is the zebra?':'quiz-q3.mp3','who is the duckling?':'quiz-q4.mp3','who is the turtle?':'quiz-q5.mp3'};
+var player=null;
+function play(file){
+  try{
+    if(!player)player=new Audio();
+    try{player.pause();}catch(e){}
+    player.src='/audio/'+file;
+    var p=player.play();
+    if(p&&typeof p.catch==='function')p.catch(function(){});
+  }catch(e){}
+}
+document.addEventListener('click',function(e){
+  try{
+    var t=e.target;
+    if(t&&t.nodeType!==1)t=t.parentElement;
+    if(!t||typeof t.closest!=='function')return;
+    var btn=t.closest('button');
+    if(!btn)return;
+    var label=norm(btn.textContent);
+    var m=/^Say hello,\s*([A-Za-z]+)!/.exec(label);
+    if(m){
+      var name=m[1].toLowerCase();
+      if(FRIENDS[name]){e.stopPropagation();play('hello-'+name+'.mp3');}
+      return;
+    }
+    if(label==='Listen to the question'){
+      var quiz=document.getElementById('friend-quiz');
+      var h=quiz?quiz.querySelector('h3'):null;
+      var q=h?norm(h.textContent).toLowerCase():'';
+      var f=QUESTIONS[q];
+      if(f){e.stopPropagation();play(f);}
+      return;
+    }
+  }catch(err){}
+},true);
+function scan(){
+  try{
+    var wrap=document.querySelector('.friend-quiz-options');
+    if(!wrap)return;
+    var btns=wrap.querySelectorAll('button');
+    for(var i=0;i<btns.length;i++){
+      var b=btns[i];
+      if(b.querySelector('img.bamba-quiz-pic'))continue;
+      var s=b.querySelector('strong');
+      var name=s?norm(s.textContent).toLowerCase():norm(b.textContent).toLowerCase();
+      if(FRIENDS[name]){
+        var img=document.createElement('img');
+        img.className='bamba-quiz-pic';
+        img.src='/images/'+name+'.jpg';
+        img.alt='';
+        b.insertBefore(img,b.firstChild);
+      }
+    }
+  }catch(e){}
+}
+function start(){
+  scan();
+  try{
+    var mo=new MutationObserver(function(){scan();});
+    if(document.body)mo.observe(document.body,{childList:true,subtree:true});
+    setTimeout(function(){try{mo.disconnect();}catch(e){}},15000);
+  }catch(e){}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
+</body></html>
