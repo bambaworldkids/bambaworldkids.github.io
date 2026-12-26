@@ -164,4 +164,78 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
 <!-- bamba-sig-pic v1 -->
 <script>(function(){var SRC="/media/c458cae2aa0764f9850e46c099261e5a-h6lfd.jpg",ALT="The gang rests by a warm fireplace in a cabin";function find(){var v=document.querySelector("section.signature .signature-media video");if(!v)return null;var s=(v.getAttribute("src")||"");var so=v.querySelector("source");if(so)s+=" "+(so.getAttribute("src")||"");return s.indexOf("84a3a4b3")>-1?v:null;}function swap(){var v=find();if(!v)return;var img=document.createElement("img");img.className="signature-video";img.src=SRC;img.alt=ALT;img.loading="lazy";img.decoding="async";v.parentNode.replaceChild(img,v);}function run(){swap();var n=0;var iv=setInterval(function(){swap();if(++n>40)clearInterval(iv);},300);if(window.MutationObserver){var mo=new MutationObserver(swap);mo.observe(document.documentElement,{childList:true,subtree:true});setTimeout(function(){mo.disconnect();},20000);}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();})();</script>
 <script data-goatcounter="https://bambaworldkids.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script id="bamba-menu-fix">
+(function () {
+  if (window.__bambaMenuFix) return;
+  window.__bambaMenuFix = true;
+  function init() {
+    var header = document.querySelector('header.site-header');
+    if (!header) return;
+    var button = header.querySelector('.menu-button');
+    if (!button || button.__bambaMenuBound) return;
+    button.__bambaMenuBound = true;
+    var LINKS = [
+      ['/', 'Home'],
+      ['/play-and-learn', 'Play & Learn'],
+      ['/bedtime-stories', 'Bedtime Stories'],
+      ['/books', 'Books'],
+      ['/news', 'News'],
+      ['/for-parents', 'For Parents'],
+      ['/for-little-learners', 'For Little Learners'],
+      ['/kindness-first', 'Kindness First'],
+      ['/follow-us', 'Follow Us'],
+      ['/privacy-policy', 'Privacy Policy']
+    ];
+    var X_PATHS = '<path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>';
+    var panel = null, open = false, reactResponded = false, svg = button.querySelector('svg'), menuPaths = svg ? svg.innerHTML : null;
+    function buildPanel() {
+      var nav = document.createElement('nav');
+      nav.className = 'expanded-nav glass';
+      nav.setAttribute('aria-label', 'All sections');
+      nav.setAttribute('data-bamba-menu-fallback', '');
+      var controls = button.getAttribute('aria-controls');
+      if (controls && !document.getElementById(controls)) nav.id = controls;
+      for (var i = 0; i < LINKS.length; i++) {
+        var a = document.createElement('a');
+        a.href = LINKS[i][0];
+        a.textContent = LINKS[i][1];
+        nav.appendChild(a);
+      }
+      nav.style.display = 'none';
+      header.appendChild(nav);
+      return nav;
+    }
+    function setIcon(isOpen) {
+      if (svg && menuPaths !== null) svg.innerHTML = isOpen ? X_PATHS : menuPaths;
+    }
+    function setOpen(next) {
+      open = next;
+      if (!panel) panel = buildPanel();
+      panel.style.display = open ? '' : 'none';
+      button.setAttribute('aria-expanded', open ? 'true' : 'false');
+      button.setAttribute('aria-label', open ? 'Close all sections' : 'Open all sections');
+      setIcon(open);
+    }
+    function reactPanel() {
+      return header.querySelector('nav.expanded-nav:not([data-bamba-menu-fallback])');
+    }
+    button.addEventListener('click', function () {
+      setTimeout(function () {
+        if (reactPanel()) {
+          reactResponded = true;
+          if (open) { panel.style.display = 'none'; setIcon(false); open = false; }
+          return;
+        }
+        if (reactResponded) return;
+        setOpen(!open);
+      }, 80);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && open && !reactResponded) setOpen(false);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
 </body></html>
