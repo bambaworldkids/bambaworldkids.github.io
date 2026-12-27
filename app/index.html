@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Bamba World — Play, Learn &amp; Sing</title>
+    <meta name="description" content="Bamba World mini-app: 97 free learning games for kids 2–5, songs on YouTube, books and bedtime stories. No ads, no purchases." />
+    <meta name="theme-color" content="#152a4a" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Bamba World" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --sky-top: #2c5288;
+        --sky-bottom: #152a4a;
+        --ink: #f2f7ff;
+        --ink-soft: #bfd4f5;
+        --card: #ffffff;
+        --ink-card: #1e3a5f;
+        --ink-card-soft: #3d5a80;
+        --shadow: rgba(7, 18, 40, 0.42);
+      }
+      * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        font-family: "Baloo 2", "Comic Sans MS", Tahoma, system-ui, sans-serif;
+        color: var(--ink);
+        background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 78%);
+        min-height: 100dvh;
+        padding: max(env(safe-area-inset-top, 0px), 20px) 18px max(env(safe-area-inset-bottom, 0px), 28px);
+        overflow-x: hidden;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      .sun {
+        position: fixed; top: 18px; right: 22px; width: 64px; height: 64px;
+        border-radius: 50%; background: #fde047;
+        box-shadow: 0 0 0 9px rgba(253, 224, 71, 0.35), 0 0 38px 12px rgba(253, 224, 71, 0.45);
+        z-index: 0; pointer-events: none;
+      }
+      .cloud { position: fixed; background: rgba(255,255,255,0.78); border-radius: 999px; z-index: 0; pointer-events: none; }
+      .cloud::before, .cloud::after { content: ""; position: absolute; background: inherit; border-radius: 50%; }
+      .cloud.c1 { width: 100px; height: 30px; top: 46px; left: 4%; }
+      .cloud.c1::before { width: 46px; height: 46px; top: -23px; left: 14px; }
+      .cloud.c1::after { width: 34px; height: 34px; top: -16px; right: 12px; }
+      main { position: relative; z-index: 1; max-width: 520px; margin: 0 auto; text-align: center; }
+      .hero-img {
+        width: 148px; height: 148px; border-radius: 50%; object-fit: cover;
+        border: 5px solid rgba(255,255,255,0.85);
+        box-shadow: 0 12px 30px var(--shadow);
+        margin-top: 26px;
+      }
+      h1 { font-size: 2.5rem; font-weight: 800; margin: 14px 0 2px; letter-spacing: 0.5px; }
+      .tagline { color: var(--ink-soft); font-size: 1.15rem; font-weight: 600; margin: 0 0 26px; }
+      .menu { display: grid; gap: 16px; }
+      a.card {
+        display: flex; align-items: center; gap: 16px;
+        background: var(--card); color: var(--ink-card);
+        border-radius: 26px; padding: 14px 18px 14px 14px;
+        text-decoration: none; text-align: left;
+        box-shadow: 0 10px 24px var(--shadow);
+        transition: transform 0.12s ease;
+      }
+      a.card:active { transform: scale(0.97); }
+      a.card img {
+        width: 74px; height: 74px; border-radius: 20px; object-fit: cover; flex: 0 0 auto;
+      }
+      a.card .t { font-size: 1.45rem; font-weight: 800; line-height: 1.15; display: block; }
+      a.card .s { font-size: 1rem; font-weight: 600; color: var(--ink-card-soft); display: block; margin-top: 2px; }
+      a.card .arrow { margin-left: auto; font-size: 1.8rem; font-weight: 800; color: var(--ink-card-soft); }
+      a.card.play { background: linear-gradient(135deg, #ffd93d 0%, #ff9f43 100%); color: #4a2c00; }
+      a.card.play .s { color: #7a4d12; }
+      a.card.play .arrow { color: #7a4d12; }
+      a.card.play img { width: 84px; height: 84px; }
+      a.card.play .t { font-size: 1.7rem; }
+      .foot { margin-top: 30px; color: var(--ink-soft); font-size: 0.95rem; font-weight: 600; line-height: 1.5; }
+      .foot a { color: #ffd93d; }
+    </style>
+  </head>
+  <body>
+    <div class="sun"></div>
+    <div class="cloud c1"></div>
+    <main>
+      <img class="hero-img" src="images/bamba.jpg" alt="Bamba" />
+      <h1>Bamba World</h1>
+      <p class="tagline">Play &bull; Learn &bull; Sing — for kids 2–5</p>
+
+      <!-- ============================================================
+           APP SECTIONS — the hub menu.
+           To add a NEW section later: copy one <a class="card"> block
+           below and change only href, img, title (class "t") and
+           subtitle (class "s").
+           - Internal section (bundled in the app): href="folder/index.html"
+           - Outside section (opens in the browser): href="https://..."
+           Then add any new local files to the service worker by
+           regenerating sw.js (see README.md).
+           ============================================================ -->
+      <nav class="menu">
+        <!-- Section: Games (internal, offline) -->
+        <a class="card play" href="games/index.html">
+          <img src="images/bibo.jpg" alt="" />
+          <span>
+            <span class="t">Play Games</span>
+            <span class="s">97 free learning games — works offline!</span>
+          </span>
+          <span class="arrow">&rsaquo;</span>
+        </a>
+
+        <!-- Section: Picture Albums (internal, offline) -->
+        <a class="card" href="albums/index.html">
+          <img src="media/6e90f6904b3fb3b6b228d97945263892-sPKgm.jpg" alt="" />
+          <span>
+            <span class="t">Picture Albums</span>
+            <span class="s">Look at pictures of Bamba and the gang</span>
+          </span>
+          <span class="arrow">&rsaquo;</span>
+        </a>
+
+        <!-- Section: Colour & Paint (internal, offline) -->
+        <a class="card" href="colour/index.html">
+          <img src="images/fifi.jpg" alt="" />
+          <span>
+            <span class="t">Colour &amp; Paint</span>
+            <span class="s">Colour pictures from our books</span>
+          </span>
+          <span class="arrow">&rsaquo;</span>
+        </a>
+
+        <!-- Section: YouTube (external link — views count on the channel) -->
+        <a class="card" href="https://www.youtube.com/@BambaWorldKids">
+          <img src="images/news-channel.jpg" alt="" />
+          <span>
+            <span class="t">Watch on YouTube</span>
+            <span class="s">Songs &amp; bedtime stories on our channel</span>
+          </span>
+          <span class="arrow">&rsaquo;</span>
+        </a>
+
+        <!-- Section: Books (external link via our own website) -->
+        <a class="card" href="https://bambaworldkids.com/books/">
+          <img src="images/news-story-books.jpg" alt="" />
+          <span>
+            <span class="t">Our Books</span>
+            <span class="s">Story books &amp; colouring books on Amazon</span>
+          </span>
+          <span class="arrow">&rsaquo;</span>
+        </a>
+
+        <!-- Section: Bedtime Stories (external link to the website) -->
+        <a class="card" href="https://bambaworldkids.com/bedtime-stories/">
+          <img src="images/news-bedtime-stories.jpg" alt="" />
+          <span>
+            <span class="t">Bedtime Stories</span>
+            <span class="s">Cozy stories with Listen — new every week</span>
+          </span>
+          <span class="arrow">&rsaquo;</span>
+        </a>
+      </nav>
+
+      <p class="foot">
+        Free forever &bull; No ads &bull; No purchases<br />
+        Made with love by <a href="https://bambaworldkids.com/">Bamba World</a>
+      </p>
+    </main>
+
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("sw.js").catch(function () {});
+        });
+      }
+    </script>
+  </body>
+</html>
