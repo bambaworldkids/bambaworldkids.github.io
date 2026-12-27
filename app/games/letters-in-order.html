@@ -18,10 +18,21 @@ img.big-img{width:132px;height:132px;object-fit:cover;border-radius:26px;vertica
 .card{font-weight:700}
 a[href="index.html"]:not(.btn),a[href="/games/"]:not(.btn){display:inline-flex;align-items:center;justify-content:center;min-height:56px;background:#fff;color:#1e3a5f;font-weight:800;font-size:20px;text-decoration:none;padding:12px 28px;border-radius:999px;box-shadow:0 4px 0 rgba(8,20,42,.45);margin:8px 6px}
 a[href="index.html"]:not(.btn):active,a[href="/games/"]:not(.btn):active{transform:scale(.95)}
-</style></head><body>
+
+      /* voice+picture: big target cue plate, visual-only feedback, bigger shadow/item */
+      #promptEmoji{font-size:185px;font-weight:800;line-height:1.1;min-height:205px;display:flex;align-items:center;justify-content:center;gap:10px}
+      #promptEmoji .cue-img{width:200px;height:200px;object-fit:cover;border-radius:36px;box-shadow:0 8px 0 rgba(8,20,42,.45)}
+      #promptEmoji .cue-img.pair{width:148px;height:148px}
+      #msg .fb{font-size:58px}
+      #shadow{font-size:195px}
+      #shadow .big-img{width:205px;height:205px}
+      #item{font-size:195px}
+      #item .big-img{width:205px;height:205px}
+    </style></head><body>
 
 <h1>🔤 <span id="title">Letters in Order</span></h1><div id="stars"></div><div id="msg"></div>
 <button class="btn" onclick="if(window.promptText)speak(promptText)">🔊 Listen</button>
+<div class="big" id="promptEmoji"></div>
 <div class="grid" id="grid"></div>
 <p><a href="index.html">🏠 Bamba World Games</a></p>
 
@@ -123,9 +134,14 @@ a[href="index.html"]:not(.btn):active,a[href="/games/"]:not(.btn):active{transfo
       const FRIEND_IMG = {"🐘": "../images/bamba.jpg", "🚌": "../images/bibo.jpg", "🦓": "../images/zini.jpg", "🐵": "../images/momo.jpg", "🦩": "../images/fifi.jpg", "🐥": "../images/didi.jpg", "🐢": "../images/toto.jpg"};
       function praise() { return PRAISE[Math.floor(Math.random() * PRAISE.length)]; }
       function tone(f, d) { d = d || .18; try { let c = tone.c || (tone.c = new (window.AudioContext || window.webkitAudioContext)()); let o = c.createOscillator(), g = c.createGain(); o.frequency.value = f; o.type = 'sine'; g.gain.setValueAtTime(.18, c.currentTime); g.gain.exponentialRampToValueAtTime(.001, c.currentTime + d); o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + d); } catch (e) {} }
-      function good() { [523, 659, 784].forEach((f, i) => setTimeout(() => tone(f, .22), i * 110)); let p = praise(); msg(p); speak(p); }
-      function bad() { tone(220, .2); msg(TRY_AGAIN); speak(TRY_AGAIN); }
+      function good() { [523, 659, 784].forEach((f, i) => setTimeout(() => tone(f, .22), i * 110)); let p = praise(); fb('🌟'); speak(p); }
+      function bad() { tone(220, .2); fb('💪'); speak(TRY_AGAIN); }
       function msg(t) { document.getElementById('msg').textContent = t; }
+      function cueFace(e) { var el = document.getElementById('promptEmoji'); if (!el) return; if (typeof FRIEND_IMG !== 'undefined' && FRIEND_IMG[e]) { el.innerHTML = '<img class="cue-img" src="' + FRIEND_IMG[e] + '" alt="">'; } else { el.textContent = e; } }
+      function cueImg(src) { var el = document.getElementById('promptEmoji'); if (el) el.innerHTML = '<img class="cue-img" src="' + src + '" alt="">'; }
+      function cuePair(e) { var el = document.getElementById('promptEmoji'); if (!el) return; if (typeof FRIEND_IMG !== 'undefined' && FRIEND_IMG[e]) { el.innerHTML = '<img class="cue-img pair" src="' + FRIEND_IMG[e] + '" alt=""><img class="cue-img pair" src="' + FRIEND_IMG[e] + '" alt="">'; } else { el.textContent = e + ' ' + e; } }
+      function fb(s) { var m = document.getElementById('msg'); if (m) m.innerHTML = '<span class="fb">' + s + '</span>'; }
+
       function shuffle(a) { return a.sort(() => Math.random() - .5); }
       function setCardFace(el, emoji, big) {
         if (FRIEND_IMG[emoji]) { el.innerHTML = '<img class="' + (big ? 'big-img' : 'card-img') + '" src="' + FRIEND_IMG[emoji] + '" alt="">'; }
@@ -171,11 +187,12 @@ a[href="index.html"]:not(.btn):active,a[href="/games/"]:not(.btn):active{transfo
 
       var promptText = "Tap in order!";
       const INTRO_LINE = "Letters in Order! Let's go!";
-      msg(promptText);
+      
       const ITEMS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"];
       let idx = 0;
       function build() {
         idx = 0;
+        cueFace(ITEMS[0]);
         let grid = document.getElementById('grid'); grid.innerHTML = '';
         shuffle([...ITEMS]).forEach(it => {
           let b = document.createElement('button'); b.className = 'card'; b.textContent = it;
@@ -185,6 +202,7 @@ a[href="index.html"]:not(.btn):active,a[href="/games/"]:not(.btn):active{transfo
               b.style.background = '#b2f2bb';
               tone(600 + idx * 40);
               idx++;
+              if (idx < ITEMS.length) cueFace(ITEMS[idx]);
               if (idx === ITEMS.length) { good(); awardStar(); if (wins < 5) setTimeout(build, 1300); }
             } else bad();
           };
