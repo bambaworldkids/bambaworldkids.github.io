@@ -381,6 +381,29 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
 })();
 
 </script>
+<script id="bamba-tracing-print">
+(function () {
+  if (window.__bambaTracingPrint) return;
+  window.__bambaTracingPrint = true;
+  var MESSAGE = "Only the tracing worksheets will print. If the print window does not open, use your browser's Print command.";
+  document.addEventListener('click', function (e) {
+    try {
+      var t = e.target;
+      var btn = t && t.closest ? t.closest('button') : null;
+      if (!btn) return;
+      var label = (btn.textContent || '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+      if (label !== 'Print the worksheets') return;
+      var section = btn.closest ? btn.closest('#tracing') : null;
+      if (!section) return;
+      e.stopPropagation();
+      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+      var status = section.querySelector('[role="status"]');
+      if (status) status.textContent = MESSAGE;
+      window.print();
+    } catch (err) { /* best effort only: never disturb the page */ }
+  }, true);
+})();
+</script>
 
 <!-- bamba-footer-plans v1 -->
 <script>(function(){var HREF="/our-plans";function norm(h){return (h||"").replace(/\/+$/,"");}function add(){var nav=document.querySelector('section.signature nav[aria-label="Site information"]');if(!nav)return;var links=nav.querySelectorAll("a");var i;for(i=0;i<links.length;i++){if(norm(links[i].getAttribute("href"))===HREF)return;}var a=document.createElement("a");a.href=HREF;a.textContent="Our Plans";a.setAttribute("data-bamba-footer-plans","");var pp=null;for(i=0;i<links.length;i++){if(norm(links[i].getAttribute("href"))==="/privacy-policy"){pp=links[i];break;}}if(pp&&pp.nextSibling){nav.insertBefore(a,pp.nextSibling);}else{nav.appendChild(a);}}function run(){add();var n=0;var iv=setInterval(function(){add();if(++n>40)clearInterval(iv);},300);if(window.MutationObserver){var mo=new MutationObserver(add);mo.observe(document.documentElement,{childList:true,subtree:true});setTimeout(function(){mo.disconnect();},20000);}}if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",run);}else{run();}})();</script>
