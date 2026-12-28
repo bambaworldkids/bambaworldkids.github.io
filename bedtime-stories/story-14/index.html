@@ -263,6 +263,103 @@ ready(function(){
   setTimeout(function () { try { if (mo) mo.disconnect(); } catch (e) {} }, 30000);
 })();
 </script>
+<script id="bamba-yt-links">
+(function(){
+'use strict';
+if(window.__bambaYtLinks)return;
+window.__bambaYtLinks=true;
+var PLAYLIST='https://www.youtube.com/playlist?list=PLc5CGF0NqNhI';
+var VIDEOS={
+'story-1':'https://youtu.be/QJjk5mm6kw0',
+'story-2':'https://youtu.be/JOeHAWQQgGM',
+'story-3':'https://youtu.be/i5LUDLiHKSw',
+'story-4':'https://youtu.be/2QvkB3JitvQ',
+'story-5':'https://youtu.be/9hE5Tl04yUU',
+'story-6':'https://youtu.be/J5iUJXeT6pA',
+'story-7':'https://youtu.be/Rb1VkTbTu_w',
+'story-8':'https://youtu.be/C1WQtn3dSLY',
+'story-9':'https://youtu.be/254UEtqkgYY',
+'story-10':'https://youtu.be/qzStqUAzvHc',
+'story-11':'https://youtu.be/Grbkmf3-_Os',
+'story-12':'https://youtu.be/WSW2tLREwys',
+'story-13':'https://youtu.be/RJTQEXJnJJo',
+'story-14':'https://youtu.be/79zYu4KwLMU',
+'story-15':'https://youtu.be/3h8pEsmhKKY',
+'story-16':'https://youtu.be/raryGxl1Xmo',
+'story-17':'https://youtu.be/irz6tpRDoWc',
+'story-18':'https://youtu.be/TClO6AjeT1s',
+'story-19':'https://youtu.be/sqGd2rRNVWc',
+'story-20':'https://youtu.be/RvzM2qaN9S0'
+};
+var ARROW='<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>';
+var HEADPHONES='<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-headphones" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"></path></svg>';
+function route(){
+  var p=(location.pathname||'/').replace(/\/+$/,'');
+  if(p==='/bedtime-stories')return{type:'overview'};
+  var m=p.match(/^\/bedtime-stories\/(story-\d+)$/);
+  if(m&&Object.prototype.hasOwnProperty.call(VIDEOS,m[1]))return{type:'story',url:VIDEOS[m[1]]};
+  return null;
+}
+function convertListen(url){
+  var listen=document.querySelector('.story-listen');
+  if(!listen)return;
+  var frame=listen.querySelector('.story-listen-frame');
+  if(frame){
+    var v=frame.querySelector('video');
+    if(v){try{v.pause();}catch(e){}}
+    if(frame.parentNode)frame.parentNode.removeChild(frame);
+  }
+  var err=listen.querySelector('.story-listen-error');
+  if(err&&err.parentNode)err.parentNode.removeChild(err);
+  var btn=listen.querySelector('button.story-listen-button');
+  if(btn){
+    var a=document.createElement('a');
+    a.className=btn.className;
+    a.setAttribute('href',url);
+    a.setAttribute('target','_blank');
+    a.setAttribute('rel','noopener noreferrer');
+    var lab=btn.getAttribute('aria-label')||listen.getAttribute('aria-label');
+    if(lab)a.setAttribute('aria-label',lab);
+    a.innerHTML=HEADPHONES+'Listen';
+    btn.parentNode.replaceChild(a,btn);
+  }else{
+    var cur=listen.querySelector('a.story-listen-button');
+    if(cur&&cur.getAttribute('href')!==url)cur.setAttribute('href',url);
+  }
+}
+function ensure(){
+  try{
+    var r=route();
+    var pl=document.getElementById('bamba-yt-playlist');
+    var wt=document.getElementById('bamba-yt-watch');
+    if((!r||r.type!=='overview')&&pl&&pl.parentNode)pl.parentNode.removeChild(pl);
+    if(wt&&wt.parentNode)wt.parentNode.removeChild(wt);
+    if(!r)return;
+    if(r.type==='overview'){
+      if(document.getElementById('bamba-yt-playlist'))return;
+      var intro=document.querySelector('.bedtime-overview .page-intro')||document.querySelector('.section-page .page-intro');
+      if(!intro||!intro.parentNode)return;
+      var nav=document.createElement('nav');
+      nav.className='story-navigation';
+      nav.id='bamba-yt-playlist';
+      nav.setAttribute('aria-label','Watch the bedtime stories on YouTube');
+      nav.innerHTML='<a class="button secondary" href="'+PLAYLIST+'" target="_blank" rel="noopener noreferrer">Watch the Stories on YouTube '+ARROW+'</a>';
+      intro.parentNode.insertBefore(nav,intro.nextSibling);
+    }else{
+      convertListen(r.url);
+    }
+  }catch(e){/* best effort only: never disturb the page */}
+}
+var scheduled=false;
+function tick(){scheduled=false;ensure();}
+function schedule(){if(scheduled)return;scheduled=true;setTimeout(tick,60);}
+if(window.MutationObserver){
+  try{new MutationObserver(schedule).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',ensure);}
+ensure();
+})();
+</script>
 
 <!-- bamba-footer-plans v1 -->
 <script>(function(){var HREF="/our-plans";function norm(h){return (h||"").replace(/\/+$/,"");}function add(){var nav=document.querySelector('section.signature nav[aria-label="Site information"]');if(!nav)return;var links=nav.querySelectorAll("a");var i;for(i=0;i<links.length;i++){if(norm(links[i].getAttribute("href"))===HREF)return;}var a=document.createElement("a");a.href=HREF;a.textContent="Our Plans";a.setAttribute("data-bamba-footer-plans","");var pp=null;for(i=0;i<links.length;i++){if(norm(links[i].getAttribute("href"))==="/privacy-policy"){pp=links[i];break;}}if(pp&&pp.nextSibling){nav.insertBefore(a,pp.nextSibling);}else{nav.appendChild(a);}}function run(){add();var n=0;var iv=setInterval(function(){add();if(++n>40)clearInterval(iv);},300);if(window.MutationObserver){var mo=new MutationObserver(add);mo.observe(document.documentElement,{childList:true,subtree:true});setTimeout(function(){mo.disconnect();},20000);}}if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",run);}else{run();}})();</script>
