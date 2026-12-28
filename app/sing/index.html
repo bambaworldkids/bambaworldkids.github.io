@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Sing with Bamba | Bamba World</title>
+    <meta name="theme-color" content="#152a4a" />
+    <link rel="icon" href="../icons/icon-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root { --sky-top:#2c5288; --sky-bottom:#152a4a; --ink:#f2f7ff; --ink-soft:#bfd4f5; --shadow:rgba(7,18,40,.42); }
+      * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+      html, body { margin:0; padding:0; }
+      body { font-family:"Baloo 2","Comic Sans MS",Tahoma,system-ui,sans-serif; color:var(--ink);
+        background:linear-gradient(180deg,var(--sky-top) 0%,var(--sky-bottom) 78%); min-height:100dvh;
+        padding:max(env(safe-area-inset-top,0px),16px) 16px max(env(safe-area-inset-bottom,0px),24px);
+        user-select:none; -webkit-user-select:none; }
+      main { max-width:560px; margin:0 auto; text-align:center; }
+      a.back { display:inline-flex; align-items:center; justify-content:center; color:var(--ink); text-decoration:none; font-weight:700; font-size:1.05rem;
+        background:rgba(255,255,255,.14); padding:13px 22px; min-height:52px; border-radius:999px; margin-bottom:14px; }
+      .backwrap { text-align:left; }
+      h1 { font-size:1.8rem; font-weight:800; margin:4px 0 14px; }
+      .stage { background:rgba(255,255,255,.08); border-radius:26px; padding:12px; box-shadow:0 10px 24px var(--shadow); }
+      .stage img.main { width:100%; border-radius:18px; display:block; aspect-ratio:1/1; object-fit:cover; background:#0d1c33; }
+      .soon { display:inline-block; background:linear-gradient(135deg,#ffd93d 0%,#ff9f43 100%); color:#4a2c00;
+        font-size:.8rem; font-weight:800; letter-spacing:.6px; padding:8px 14px; border-radius:999px; margin:20px 0 10px;
+        box-shadow:0 6px 16px var(--shadow); }
+      .big-msg { font-size:1.5rem; font-weight:800; line-height:1.3; margin:4px 8px 8px; }
+      .soft { color:var(--ink-soft); font-weight:600; font-size:1.05rem; line-height:1.5; margin:0 10px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="backwrap"><a class="back" href="../index.html">&larr; Bamba World</a></div>
+      <h1>Sing with Bamba 🎵</h1>
+      <div class="stage">
+        <img class="main" src="../images/sing.jpg" alt="Bamba and the gang singing on Rainbow Street" />
+      </div>
+      <span class="soon">COMING SOON</span>
+      <p class="big-msg">Sing with Bamba is coming soon! 🎵</p>
+      <p class="soft">Bamba and the gang are practising their songs right now.<br />Soon you can sing along with us — every song free!</p>
+    </main>
+  </body>
+</html>

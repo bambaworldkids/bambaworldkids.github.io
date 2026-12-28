@@ -87,6 +87,9 @@
       a.card.play .arrow { color: #7a4d12; }
       a.card.play img { width: 84px; height: 84px; }
       a.card.play .t { font-size: 1.7rem; }
+      /* COMING SOON badge on the teaser cards (Sing / School / Dance) */
+      a.card .soon { display: inline-block; margin-top: 9px; background: linear-gradient(135deg, #ffd93d 0%, #ff9f43 100%); color: #4a2c00;
+        font-size: 0.72rem; font-weight: 800; letter-spacing: 0.6px; padding: 7px 11px; border-radius: 999px; box-shadow: 0 4px 10px var(--shadow); }
       /* Tonight's Story — calm evening card, only shown 18:00–24:00 by the script below */
       a.card.tonight {
         display: none;
@@ -229,6 +232,16 @@
             <span class="s">Look at pictures of Bamba and the gang — free!</span>
           </span>
           <span class="arrow">&rsaquo;</span>
+        </a>
+
+        <!-- Section: Sing with Bamba (TEASER — coming soon page; the singing section itself returns when the voices are properly built, Mohsen's decision 2026-12-28) -->
+        <a class="card" href="sing/index.html">
+          <img src="images/sing.jpg" alt="" />
+          <span>
+            <span class="t">Sing with Bamba 🎵</span>
+            <span class="s">Sing along with the gang — coming soon!</span>
+            <span class="soon">COMING SOON</span>
+          </span>
         </a>
       </nav>
 
