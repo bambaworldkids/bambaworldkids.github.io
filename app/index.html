@@ -143,6 +143,16 @@
           <span class="arrow">&rsaquo;</span>
         </a>
 
+        <!-- Section: Today's Picture (internal, offline — a new picture every day, thumbnail set by the script at the bottom) -->
+        <a class="card" href="today/index.html">
+          <img id="todayImg" src="media/6e90f6904b3fb3b6b228d97945263892-sPKgm.jpg" alt="" />
+          <span>
+            <span class="t">Today's Picture 🎁</span>
+            <span class="s">A new picture every day — free!</span>
+          </span>
+          <span class="arrow">&rsaquo;</span>
+        </a>
+
         <!-- Section: Colour & Paint (internal, offline) -->
         <a class="card" href="colour/index.html">
           <img src="images/fifi.jpg" alt="" />
@@ -271,6 +281,50 @@
         document.getElementById("tonightImg").src = story.img;
         document.getElementById("tonightName").textContent = story.title;
         card.classList.add("show");
+      })();
+
+      // ============================================================
+      // TODAY'S PICTURE — the card directly under Play Games.
+      // One happy daytime picture per date, rotating through the
+      // list below in order (28 Dec 2026 = picture 1, then 2, 3, …
+      // and around again — no repeat until all have been shown).
+      // The list is the happy daytime pictures from the "Playtime
+      // with the Gang" album — eye-checked 2026-12-28: no bed or
+      // good-night pictures (those live only in the bedtime stories).
+      // The same list lives in today/index.html — keep them in sync.
+      // ============================================================
+      var TODAY_PICTURES = [
+        "6e90f6904b3fb3b6b228d97945263892-sPKgm.jpg",
+        "fun-002-all-fairground.jpg",
+        "fun-042-all-rainbow-town.jpg",
+        "68cf612646d41cb43baacec32a7f76c5-8O0XA.jpg",
+        "01d9e76de231a673d05cb494facea46e-1L57L.jpg",
+        "11dec8e435e61dacd2a056fc953d3d2f-0HHH7.jpg",
+        "696a18c3e144ddd7a7f1f5799c629063-Ng8If.jpg",
+        "92c2beb270434fd6b0b472aff76b7128-7ZKne.jpg",
+        "470c0b90b06e7c822ba3e6aa8f9a3d55-QnaaH.jpg",
+        "a24a2d09b19a811ddb44760a369134e6-X8zmx.jpg",
+        "bc4e1c151273c4ac7826f53ee19d557d-Z4Raz.jpg",
+        "060f939e34921eee3076fc348255d71a.jpg",
+        "44050b3ee86587f2948b8ef7bbddaf36.jpg",
+        "bb46fb365307f303fe7c44c7f054b61b-dF3b9.jpg",
+        "978eae68ba62db8be326654f65eb1109.jpg",
+        "bec8a14f5efb5835bff8c5966567fef8.jpg",
+        "47a3411019c3e8fea06e224be899fc21.jpg",
+        "42b56e354b304764947f4db05de5b86d.jpg",
+        "bd3bb42b84f3dcd50de35ad91d6f0f28.jpg",
+        "318d76c3d23a8cb614687650a873dcb5.jpg",
+        "ef28bb313397f4d3e1b665ef519b7d65.jpg"
+      ];
+      function bambaTodayPicture() {
+        var now = new Date();
+        var day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5);
+        var anchor = Math.floor(Date.UTC(2026, 11, 28) / 864e5); // 28 Dec 2026 = picture 1
+        var idx = ((day - anchor) % TODAY_PICTURES.length + TODAY_PICTURES.length) % TODAY_PICTURES.length;
+        return TODAY_PICTURES[idx];
+      }
+      (function () {
+        document.getElementById("todayImg").src = "media/" + bambaTodayPicture();
       })();
     </script>
   </body>
