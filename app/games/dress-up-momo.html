@@ -212,4 +212,19 @@ function bambaGameStar(slug){if(!slug)return;var p=function(n){return (n<10?"0":
 
 (function(){var el=document.getElementById("celebrate");if(!el)return;var was=false;var check=function(){var vis=el.classList.contains("show")||window.getComputedStyle(el).display!=="none";if(vis&&!was){was=true;bambaGameStar("dress-up-momo");}else if(!vis){was=false;}};new MutationObserver(check).observe(el,{attributes:true,attributeFilter:["class","style"]});check();})();
 </script>
+<script>
+/* Global sound setting — the parent's on/off choice in the app hub
+   (localStorage "bamba-sound") is respected here: voices start muted
+   when the setting is off, and the beep tones check it on every call. */
+(function () {
+  function off() { try { return localStorage.getItem("bamba-sound") === "off"; } catch (e) { return false; } }
+  try { if (off()) soundOn = false; } catch (e) {}
+  try {
+    if (typeof tone === "function") {
+      var _bambaTone = tone;
+      tone = function () { if (off()) return; return _bambaTone.apply(this, arguments); };
+    }
+  } catch (e) {}
+})();
+</script>
 </body></html>

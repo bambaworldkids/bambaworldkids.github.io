@@ -58,7 +58,14 @@
         margin-top: 26px;
       }
       h1 { font-size: 2.5rem; font-weight: 800; margin: 14px 0 2px; letter-spacing: 0.5px; }
-      .tagline { color: var(--ink-soft); font-size: 1.15rem; font-weight: 600; margin: 0 0 26px; }
+      .tagline { color: var(--ink-soft); font-size: 1.15rem; font-weight: 600; margin: 0 0 14px; }
+      .sound-pill {
+        font-family: inherit; font-size: 1.05rem; font-weight: 800; color: var(--ink);
+        background: rgba(255,255,255,0.14); border: 2px solid rgba(255,255,255,0.35);
+        border-radius: 999px; padding: 12px 24px; min-height: 52px; cursor: pointer;
+        margin: 0 0 26px; box-shadow: 0 6px 16px var(--shadow);
+      }
+      .sound-pill:active { transform: scale(0.96); }
       .menu { display: grid; gap: 16px; }
       a.card {
         display: flex; align-items: center; gap: 16px;
@@ -110,6 +117,7 @@
       <img class="hero-img" src="images/bamba.jpg" alt="Bamba" />
       <h1>Bamba World</h1>
       <p class="tagline">Play &bull; Learn &bull; Sing — for kids 2–5</p>
+      <button class="sound-pill" id="soundToggle" type="button">🔊 Sound: On</button>
 
       <!-- ============================================================
            APP SECTIONS — the hub menu.
@@ -325,6 +333,24 @@
       }
       (function () {
         document.getElementById("todayImg").src = "media/" + bambaTodayPicture();
+      })();
+
+      // ============================================================
+      // SOUND ON/OFF — the parent's global sound switch.
+      // Stored in localStorage ("bamba-sound": "on" / "off") and
+      // respected by the games: their voices start muted when the
+      // setting is off, and their beep tones check it on every call.
+      // (My Day and the picture albums have no sound of their own.)
+      // ============================================================
+      (function () {
+        var btn = document.getElementById("soundToggle");
+        function isOff() { try { return localStorage.getItem("bamba-sound") === "off"; } catch (e) { return false; } }
+        function render() { btn.textContent = isOff() ? "🔇 Sound: Off" : "🔊 Sound: On"; }
+        btn.addEventListener("click", function () {
+          try { localStorage.setItem("bamba-sound", isOff() ? "on" : "off"); } catch (e) {}
+          render();
+        });
+        render();
       })();
     </script>
   </body>
