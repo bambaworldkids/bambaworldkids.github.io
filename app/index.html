@@ -390,32 +390,31 @@
       // Shown only 18:00–24:00 (the phone's own local time); hidden
       // the rest of the day. One story per evening, rotating through
       // all 20 bedtime stories in order (28 Dec 2026 = story 1, then
-      // 2, 3, … 20, 1, …). Stories 1–10 link to their own YouTube
-      // video; stories 11–20 still link to the playlist — just fill
-      // in their "url" below when their own videos are uploaded.
+      // 2, 3, … 20, 1, …). Every story links to its own YouTube
+      // video — the calm tempo-72 versions uploaded 28 Dec 2026.
       // ============================================================
       var TONIGHT_PLAYLIST = "https://www.youtube.com/playlist?list=PLc5CGF0NqNhI";
       var TONIGHT_STORIES = [
-        { title: "Good Night, Bamba World!", img: "stories/img/saga-01.jpg", url: "https://youtu.be/eCQcX-PSiNk" },
-        { title: "Toto Says Good Night", img: "stories/img/saga-02.jpg", url: "https://youtu.be/wZpIQQ6Wql4" },
-        { title: "Didi and the Sleepy Moon", img: "stories/img/saga-03.jpg", url: "https://youtu.be/oLZdOiQcE5A" },
-        { title: "Momo's Banana Hat Goes to Sleep", img: "stories/img/saga-04.jpg", url: "https://youtu.be/DmTnC3B0d7A" },
-        { title: "Bibo's Quiet Beep", img: "stories/img/saga-05.jpg", url: "https://youtu.be/3CAvhHOCZKM" },
-        { title: "Fifi Stands on One Leg", img: "stories/img/saga-06.jpg", url: "https://youtu.be/R6BJsnaM-RU" },
-        { title: "Zini Counts the Stars", img: "stories/img/saga-07.jpg", url: "https://youtu.be/X1b_MpoxkQY" },
-        { title: "Bamba and the Rainbow Blanket", img: "stories/img/saga-08.jpg", url: "https://youtu.be/rg8mY9BIhDs" },
-        { title: "The Night the Fireflies Came", img: "stories/img/saga-09.jpg", url: "https://youtu.be/sAnIODRH7b4" },
-        { title: "Good Night, Rainbow Street", img: "stories/img/saga-10.jpg", url: "https://youtu.be/Twx0jLlvcN8" },
-        { title: "Bamba's New Year Toot", img: "stories/img/saga-11.jpg", url: "" },
-        { title: "Milla Says Moo to the Moon", img: "stories/img/saga-12.jpg", url: "" },
-        { title: "Toto's Slowest Snowball", img: "stories/img/saga-13.jpg", url: "" },
-        { title: "Didi's Warm Little Pond", img: "stories/img/saga-14.jpg", url: "" },
-        { title: "Momo Counts Bananas", img: "stories/img/saga-15.jpg", url: "" },
-        { title: "Fifi's Pink Pajamas", img: "stories/img/saga-16.jpg", url: "" },
-        { title: "Bibo Drives the Dreams", img: "stories/img/saga-17.jpg", url: "" },
-        { title: "Zini and the Quiet Stripes", img: "stories/img/saga-18.jpg", url: "" },
-        { title: "Ulla Watches the Night", img: "stories/img/saga-19.jpg", url: "" },
-        { title: "Ten Little Windows", img: "stories/img/saga-20.jpg", url: "" }
+        { title: "Good Night, Bamba World!", img: "stories/img/saga-01.jpg", url: "https://youtu.be/QJjk5mm6kw0" },
+        { title: "Toto Says Good Night", img: "stories/img/saga-02.jpg", url: "https://youtu.be/JOeHAWQQgGM" },
+        { title: "Didi and the Sleepy Moon", img: "stories/img/saga-03.jpg", url: "https://youtu.be/i5LUDLiHKSw" },
+        { title: "Momo's Banana Hat Goes to Sleep", img: "stories/img/saga-04.jpg", url: "https://youtu.be/2QvkB3JitvQ" },
+        { title: "Bibo's Quiet Beep", img: "stories/img/saga-05.jpg", url: "https://youtu.be/9hE5Tl04yUU" },
+        { title: "Fifi Stands on One Leg", img: "stories/img/saga-06.jpg", url: "https://youtu.be/J5iUJXeT6pA" },
+        { title: "Zini Counts the Stars", img: "stories/img/saga-07.jpg", url: "https://youtu.be/Rb1VkTbTu_w" },
+        { title: "Bamba and the Rainbow Blanket", img: "stories/img/saga-08.jpg", url: "https://youtu.be/C1WQtn3dSLY" },
+        { title: "The Night the Fireflies Came", img: "stories/img/saga-09.jpg", url: "https://youtu.be/254UEtqkgYY" },
+        { title: "Good Night, Rainbow Street", img: "stories/img/saga-10.jpg", url: "https://youtu.be/qzStqUAzvHc" },
+        { title: "Bamba's New Year Toot", img: "stories/img/saga-11.jpg", url: "https://youtu.be/Grbkmf3-_Os" },
+        { title: "Milla Says Moo to the Moon", img: "stories/img/saga-12.jpg", url: "https://youtu.be/WSW2tLREwys" },
+        { title: "Toto's Slowest Snowball", img: "stories/img/saga-13.jpg", url: "https://youtu.be/RJTQEXJnJJo" },
+        { title: "Didi's Warm Little Pond", img: "stories/img/saga-14.jpg", url: "https://youtu.be/79zYu4KwLMU" },
+        { title: "Momo Counts Bananas", img: "stories/img/saga-15.jpg", url: "https://youtu.be/3h8pEsmhKKY" },
+        { title: "Fifi's Pink Pajamas", img: "stories/img/saga-16.jpg", url: "https://youtu.be/raryGxl1Xmo" },
+        { title: "Bibo Drives the Dreams", img: "stories/img/saga-17.jpg", url: "https://youtu.be/irz6tpRDoWc" },
+        { title: "Zini and the Quiet Stripes", img: "stories/img/saga-18.jpg", url: "https://youtu.be/TClO6AjeT1s" },
+        { title: "Ulla Watches the Night", img: "stories/img/saga-19.jpg", url: "https://youtu.be/sqGd2rRNVWc" },
+        { title: "Ten Little Windows", img: "stories/img/saga-20.jpg", url: "https://youtu.be/RvzM2qaN9S0" }
       ];
       (function () {
         var now = new Date();
