@@ -108,6 +108,38 @@
       if (!Array.isArray(store.e)) store.e = [];
       function save() {
         try { localStorage.setItem(todayKey(), JSON.stringify(store)); } catch (e) {}
+        bankStars();
+      }
+
+      // Star bank — shared with My Stars (stars/index.html).
+      // Every newly ticked step earns one permanent star for that day;
+      // unticking never removes a star, and stars are never reset.
+      var BANK_KEY = "bamba-stars-bank";
+      function countChecked(st) {
+        var n = 0;
+        ["m", "e"].forEach(function (r) {
+          if (Array.isArray(st[r])) st[r].forEach(function (v) { if (v) n++; });
+        });
+        return n;
+      }
+      function bankStars() {
+        var bank = { total: 0, counted: {} };
+        try { bank = JSON.parse(localStorage.getItem(BANK_KEY) || "null") || bank; } catch (e) {}
+        if (typeof bank.total !== "number") bank.total = 0;
+        if (!bank.counted || typeof bank.counted !== "object") bank.counted = {};
+        var keys = [];
+        for (var i = 0; i < localStorage.length; i++) {
+          var k = localStorage.key(i);
+          if (k && k.indexOf("bamba-day-") === 0) keys.push(k);
+        }
+        var changed = false;
+        keys.forEach(function (k) {
+          var n = 0;
+          try { n = countChecked(JSON.parse(localStorage.getItem(k) || "{}")); } catch (e) {}
+          var prev = bank.counted[k] || 0;
+          if (n > prev) { bank.total += n - prev; bank.counted[k] = n; changed = true; }
+        });
+        if (changed) { try { localStorage.setItem(BANK_KEY, JSON.stringify(bank)); } catch (e) {} }
       }
 
       function render(r) {
@@ -140,6 +172,7 @@
         document.getElementById("cel-" + r).className =
           "celebrate" + (n === ROUTINES[r].length ? " show" : "");
       }
+      bankStars();
       render("m");
       render("e");
     </script>
