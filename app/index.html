@@ -80,6 +80,25 @@
       a.card.play .arrow { color: #7a4d12; }
       a.card.play img { width: 84px; height: 84px; }
       a.card.play .t { font-size: 1.7rem; }
+      /* Tonight's Story — calm evening card, only shown 18:00–24:00 by the script below */
+      a.card.tonight {
+        display: none;
+        background:
+          radial-gradient(2px 2px at 24px 16px, rgba(255,255,255,0.95) 50%, transparent 52%),
+          radial-gradient(1.6px 1.6px at 120px 34px, rgba(255,255,255,0.8) 50%, transparent 52%),
+          radial-gradient(2px 2px at 210px 12px, rgba(255,255,255,0.9) 50%, transparent 52%),
+          radial-gradient(1.5px 1.5px at 300px 40px, rgba(255,255,255,0.75) 50%, transparent 52%),
+          radial-gradient(1.8px 1.8px at 340px 14px, rgba(255,255,255,0.85) 50%, transparent 52%),
+          linear-gradient(135deg, #22386b 0%, #0d1b36 100%);
+        color: #eaf1ff;
+        border: 2px solid rgba(255, 217, 61, 0.5);
+        margin-bottom: 16px;
+      }
+      a.card.tonight.show { display: flex; }
+      a.card.tonight .t { font-size: 1.15rem; font-weight: 800; color: #ffd93d; letter-spacing: 0.4px; }
+      a.card.tonight .story-name { font-size: 1.5rem; font-weight: 800; line-height: 1.15; display: block; color: #ffffff; margin-top: 2px; }
+      a.card.tonight .s { color: #bfd4f5; }
+      a.card.tonight .arrow { color: #ffd93d; }
       .foot { margin-top: 30px; color: var(--ink-soft); font-size: 0.95rem; font-weight: 600; line-height: 1.5; }
       .foot a { color: #ffd93d; }
     </style>
@@ -102,6 +121,17 @@
            Then add any new local files to the service worker by
            regenerating sw.js (see README.md).
            ============================================================ -->
+      <!-- Tonight's Story: evening card (18:00–24:00 local time), filled in by the script at the bottom. Hidden the rest of the day. -->
+      <a class="card tonight" id="tonightCard" href="https://www.youtube.com/playlist?list=PLc5CGF0NqNhI">
+        <img id="tonightImg" src="stories/img/saga-01.jpg" alt="" />
+        <span>
+          <span class="t">Tonight's Story 🌙</span>
+          <span class="story-name" id="tonightName"></span>
+          <span class="s">Watch tonight's story — free!</span>
+        </span>
+        <span class="arrow">&rsaquo;</span>
+      </a>
+
       <nav class="menu">
         <!-- Section: Games (internal, offline) -->
         <a class="card play" href="games/index.html">
@@ -196,6 +226,52 @@
           navigator.serviceWorker.register("sw.js").catch(function () {});
         });
       }
+
+      // ============================================================
+      // TONIGHT'S STORY — the calm evening card at the top of the hub.
+      // Shown only 18:00–24:00 (the phone's own local time); hidden
+      // the rest of the day. One story per evening, rotating through
+      // all 20 bedtime stories in order (28 Dec 2026 = story 1, then
+      // 2, 3, … 20, 1, …). Stories 1–10 link to their own YouTube
+      // video; stories 11–20 still link to the playlist — just fill
+      // in their "url" below when their own videos are uploaded.
+      // ============================================================
+      var TONIGHT_PLAYLIST = "https://www.youtube.com/playlist?list=PLc5CGF0NqNhI";
+      var TONIGHT_STORIES = [
+        { title: "Good Night, Bamba World!", img: "stories/img/saga-01.jpg", url: "https://youtu.be/eCQcX-PSiNk" },
+        { title: "Toto Says Good Night", img: "stories/img/saga-02.jpg", url: "https://youtu.be/wZpIQQ6Wql4" },
+        { title: "Didi and the Sleepy Moon", img: "stories/img/saga-03.jpg", url: "https://youtu.be/oLZdOiQcE5A" },
+        { title: "Momo's Banana Hat Goes to Sleep", img: "stories/img/saga-04.jpg", url: "https://youtu.be/DmTnC3B0d7A" },
+        { title: "Bibo's Quiet Beep", img: "stories/img/saga-05.jpg", url: "https://youtu.be/3CAvhHOCZKM" },
+        { title: "Fifi Stands on One Leg", img: "stories/img/saga-06.jpg", url: "https://youtu.be/R6BJsnaM-RU" },
+        { title: "Zini Counts the Stars", img: "stories/img/saga-07.jpg", url: "https://youtu.be/X1b_MpoxkQY" },
+        { title: "Bamba and the Rainbow Blanket", img: "stories/img/saga-08.jpg", url: "https://youtu.be/rg8mY9BIhDs" },
+        { title: "The Night the Fireflies Came", img: "stories/img/saga-09.jpg", url: "https://youtu.be/sAnIODRH7b4" },
+        { title: "Good Night, Rainbow Street", img: "stories/img/saga-10.jpg", url: "https://youtu.be/Twx0jLlvcN8" },
+        { title: "Bamba's New Year Toot", img: "stories/img/saga-11.jpg", url: "" },
+        { title: "Milla Says Moo to the Moon", img: "stories/img/saga-12.jpg", url: "" },
+        { title: "Toto's Slowest Snowball", img: "stories/img/saga-13.jpg", url: "" },
+        { title: "Didi's Warm Little Pond", img: "stories/img/saga-14.jpg", url: "" },
+        { title: "Momo Counts Bananas", img: "stories/img/saga-15.jpg", url: "" },
+        { title: "Fifi's Pink Pajamas", img: "stories/img/saga-16.jpg", url: "" },
+        { title: "Bibo Drives the Dreams", img: "stories/img/saga-17.jpg", url: "" },
+        { title: "Zini and the Quiet Stripes", img: "stories/img/saga-18.jpg", url: "" },
+        { title: "Ulla Watches the Night", img: "stories/img/saga-19.jpg", url: "" },
+        { title: "Ten Little Windows", img: "stories/img/saga-20.jpg", url: "" }
+      ];
+      (function () {
+        var now = new Date();
+        if (now.getHours() < 18) return; // daytime: the card stays hidden
+        var day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5);
+        var anchor = Math.floor(Date.UTC(2026, 11, 28) / 864e5); // 28 Dec 2026 = story 1
+        var idx = ((day - anchor) % TONIGHT_STORIES.length + TONIGHT_STORIES.length) % TONIGHT_STORIES.length;
+        var story = TONIGHT_STORIES[idx];
+        var card = document.getElementById("tonightCard");
+        card.href = story.url || TONIGHT_PLAYLIST;
+        document.getElementById("tonightImg").src = story.img;
+        document.getElementById("tonightName").textContent = story.title;
+        card.classList.add("show");
+      })();
     </script>
   </body>
 </html>
