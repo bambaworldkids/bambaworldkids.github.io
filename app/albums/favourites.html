@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>My Favourites | Bamba World</title>
+    <meta name="theme-color" content="#152a4a" />
+    <link rel="icon" href="../icons/icon-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root { --sky-top:#2c5288; --sky-bottom:#152a4a; --ink:#f2f7ff; --ink-soft:#bfd4f5; --card:#ffffff; --ink-card:#1e3a5f; --ink-card-soft:#3d5a80; --shadow:rgba(7,18,40,.42); }
+      * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+      html, body { margin:0; padding:0; }
+      body { font-family:"Baloo 2","Comic Sans MS",Tahoma,system-ui,sans-serif; color:var(--ink);
+        background:linear-gradient(180deg,var(--sky-top) 0%,var(--sky-bottom) 78%); min-height:100dvh;
+        padding:max(env(safe-area-inset-top,0px),16px) 16px max(env(safe-area-inset-bottom,0px),24px);
+        user-select:none; -webkit-user-select:none; }
+      main { max-width:560px; margin:0 auto; }
+      a.back { display:inline-flex; align-items:center; justify-content:center; color:var(--ink); text-decoration:none; font-weight:700; font-size:1.05rem;
+        background:rgba(255,255,255,.14); padding:13px 22px; min-height:52px; border-radius:999px; margin-bottom:14px; }
+      h1 { font-size:1.7rem; font-weight:800; margin:4px 0 14px; text-align:center; }
+      .stage { background:rgba(255,255,255,.08); border-radius:26px; padding:12px; box-shadow:0 10px 24px var(--shadow); }
+      .stage img.main { width:100%; border-radius:18px; display:block; aspect-ratio:4/3; object-fit:cover; background:#0d1c33; }
+      .counter { text-align:center; font-weight:700; color:var(--ink-soft); margin:10px 0 4px; font-size:1.05rem; }
+      .controls { display:flex; gap:12px; justify-content:center; margin-top:10px; }
+      .controls button { font-family:inherit; font-weight:800; font-size:1.1rem; border:none; cursor:pointer;
+        border-radius:999px; padding:12px 22px; background:#ffd93d; color:#4a2c00; box-shadow:0 6px 16px var(--shadow); }
+      .controls button:active { transform:scale(.95); }
+      .controls button.ghost { background:rgba(255,255,255,.16); color:var(--ink); }
+      .empty { text-align:center; font-weight:700; font-size:1.15rem; line-height:1.55; padding:30px 18px;
+        background:rgba(255,255,255,.08); border-radius:26px; box-shadow:0 10px 24px var(--shadow); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="back" href="index.html">&larr; Picture Albums</a>
+      <h1>My Favourites ❤️</h1>
+      <div class="stage" id="stage">
+        <img class="main" id="pic" src="" alt="A favourite Bamba World picture" />
+        <div class="counter"><span id="now">1</span> / <span id="total">1</span></div>
+        <div class="controls">
+          <button class="ghost" id="prev" aria-label="Previous picture">&#9664;</button>
+          <button class="ghost" id="next" aria-label="Next picture">&#9654;</button>
+        </div>
+      </div>
+      <div class="empty" id="empty" hidden>
+        No favourite pictures yet!<br />
+        Open an album and tap the 🤍 heart on a picture you love — it will wait for you here. ❤️
+      </div>
+    </main>
+    <script>
+      // My Favourites — the pictures the child hearted in the albums
+      // (localStorage "bamba-favourites", pics = media file names).
+      var names = [];
+      try { var f = JSON.parse(localStorage.getItem("bamba-favourites") || "null"); if (f && Array.isArray(f.pics)) names = f.pics; } catch (e) {}
+      var pics = names.map(function (n) { return "../media/" + n; });
+      var i = 0;
+      var img = document.getElementById("pic");
+      var now = document.getElementById("now");
+      function show(n) {
+        i = (n + pics.length) % pics.length;
+        img.src = pics[i];
+        now.textContent = i + 1;
+        var next = new Image(); next.src = pics[(i + 1) % pics.length];
+      }
+      if (!pics.length) {
+        document.getElementById("stage").hidden = true;
+        document.getElementById("empty").hidden = false;
+      } else {
+        document.getElementById("total").textContent = pics.length;
+        document.getElementById("next").addEventListener("click", function () { show(i + 1); });
+        document.getElementById("prev").addEventListener("click", function () { show(i - 1); });
+        img.addEventListener("click", function () { show(i + 1); });
+        show(0);
+      }
+    </script>
+  </body>
+</html>

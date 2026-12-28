@@ -50,6 +50,7 @@
           <button class="ghost" id="prev" aria-label="Previous picture">&#9664;</button>
           <button id="play">Pause</button>
           <button class="ghost" id="next" aria-label="Next picture">&#9654;</button>
+          <button class="ghost" id="favBtn" aria-label="Favourite picture">🤍</button>
         </div>
       </div>
     </main>
@@ -62,6 +63,7 @@
         i = (n + pics.length) % pics.length;
         img.src = pics[i];
         now.textContent = i + 1;
+        document.getElementById("favBtn").textContent = bambaIsFavPic(pics[i]) ? "❤️" : "🤍";
         var next = new Image(); next.src = pics[(i + 1) % pics.length];
       }
       function start() { timer = setInterval(function () { show(i + 1); }, 3500); document.getElementById("play").textContent = "Pause"; }
@@ -71,6 +73,23 @@
       document.getElementById("play").addEventListener("click", function () { timer ? stop() : start(); });
       img.addEventListener("click", function () { show(i + 1); });
       start();
+    </script>
+      <script>
+      // Favourite pictures — shared with the albums index and the
+      // favourites viewer (localStorage "bamba-favourites").
+      function bambaLoadFavs() { var f = { games: [], pics: [] }; try { f = JSON.parse(localStorage.getItem("bamba-favourites") || "null") || f; } catch (e) {} if (!Array.isArray(f.games)) f.games = []; if (!Array.isArray(f.pics)) f.pics = []; return f; }
+      function bambaSaveFavs(f) { try { localStorage.setItem("bamba-favourites", JSON.stringify(f)); } catch (e) {} }
+      function bambaPicName(src) { return src.split("/").pop(); }
+      function bambaIsFavPic(src) { return bambaLoadFavs().pics.indexOf(bambaPicName(src)) >= 0; }
+      document.getElementById("favBtn").textContent = bambaIsFavPic(pics[i]) ? "❤️" : "🤍";
+      document.getElementById("favBtn").addEventListener("click", function () {
+        var f = bambaLoadFavs();
+        var name = bambaPicName(pics[i]);
+        var k = f.pics.indexOf(name);
+        if (k >= 0) f.pics.splice(k, 1); else f.pics.push(name);
+        bambaSaveFavs(f);
+        this.textContent = k >= 0 ? "🤍" : "❤️";
+      });
     </script>
   </body>
 </html>

@@ -121,6 +121,14 @@
       .tile .big { font-size: clamp(3rem, 11vw, 4.2rem); line-height: 1.05; filter: drop-shadow(0 4px 4px rgba(0,0,0,.2)); }
       .tile .name { font-size: clamp(1.25rem, 4.6vw, 1.6rem); font-weight: 800; text-shadow: 0 2px 0 rgba(0,0,0,.18); }
       .tile .sub { font-size: .95rem; font-weight: 600; opacity: .92; }
+      .tile { position: relative; }
+      .fav-heart { position: absolute; top: 6px; right: 8px; font-size: 1.7rem; line-height: 1; cursor: pointer; z-index: 2; padding: 8px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.35)); }
+      .fav-strip { margin-top: 20px; }
+      .fav-strip h2 { font-size: 1.35rem; margin: 0 0 10px; font-weight: 800; }
+      .fav-chips { display: flex; gap: 10px; flex-wrap: wrap; }
+      .fav-chip { display: inline-flex; align-items: center; gap: 9px; border: none; cursor: pointer; font-family: inherit; font-weight: 800; font-size: 1rem; color: #fff; border-radius: 999px; padding: 7px 16px 7px 7px; box-shadow: 0 5px 12px rgba(0,0,0,.25); }
+      .fav-chip img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; }
+      .fav-chip:active { transform: scale(.95); }
       .t-red { background: linear-gradient(160deg, #f87171, #dc2626); }
       .t-orange { background: linear-gradient(160deg, #fb923c, #ea580c); }
       .t-green { background: linear-gradient(160deg, #4ade80, #16a34a); }
@@ -407,6 +415,10 @@
           <p id="helloSub">Choose one of Bamba's four games!</p>
         </div>
         <div class="big-games" id="bigGames"></div>
+        <div class="fav-strip" id="favStrip" hidden>
+          <h2>❤️ My Favourites</h2>
+          <div class="fav-chips" id="favChips"></div>
+        </div>
         <div class="parent-tip" id="parentTip"></div>
         </section>
 
@@ -794,6 +806,17 @@
             if (g.href) { window.location.href = g.href; return; }
             startGame(g.id);
           });
+          var heart = document.createElement("span");
+          heart.className = "fav-heart";
+          heart.setAttribute("role", "button");
+          heart.setAttribute("aria-label", "Favourite");
+          heart.textContent = bambaIsFavGame(g.id) ? "❤️" : "🤍";
+          heart.addEventListener("click", function (e) {
+            e.stopPropagation();
+            heart.textContent = bambaToggleFavGame(g.id) ? "❤️" : "🤍";
+            renderFavStrip();
+          });
+          tile.appendChild(heart);
           grid.appendChild(tile);
         });
       }
@@ -1369,6 +1392,34 @@ function bambaCountKey(k,v){if(k.indexOf("bamba-game-")===0)return parseInt(v,10
 function bambaReconcile(){var bank=bambaLoadBank();var changed=false;for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!k||(k.indexOf("bamba-day-")!==0&&k.indexOf("bamba-game-")!==0))continue;var n=bambaCountKey(k,localStorage.getItem(k));var prev=bank.counted[k]||0;if(n>prev){bank.total+=n-prev;bank.counted[k]=n;changed=true;}}if(changed){try{localStorage.setItem("bamba-stars-bank",JSON.stringify(bank));}catch(e){}}return bank.total;}
 function bambaStarPop(){var s=document.createElement("div");s.textContent="\u2B50";s.setAttribute("aria-hidden","true");s.style.cssText="position:fixed;left:50%;top:36%;transform:translate(-50%,-50%) scale(.4);font-size:6rem;z-index:999;pointer-events:none;transition:transform .5s ease,opacity .6s ease;text-shadow:0 6px 24px rgba(0,0,0,.35)";document.body.appendChild(s);requestAnimationFrame(function(){requestAnimationFrame(function(){s.style.transform="translate(-50%,-62%) scale(1.15)";});});setTimeout(function(){s.style.opacity="0";},1150);setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s);},1850);}
 function bambaGameStar(slug){if(!slug)return;var p=function(n){return (n<10?"0":"")+n;};var d=new Date();var key="bamba-game-"+slug+"-"+d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());var before=bambaReconcile();try{localStorage.setItem(key,"1");}catch(e){}var after=bambaReconcile();if(after>before)bambaStarPop();}
+</script>
+<script>
+/* ============================================================
+   FAVOURITES — hearts on the game tiles. Saved locally in
+   localStorage ("bamba-favourites": { games: [ids], pics: [files] }).
+   The favourites strip on the home screen lists the child's games.
+   ============================================================ */
+function bambaLoadFavs() { var f = { games: [], pics: [] }; try { f = JSON.parse(localStorage.getItem("bamba-favourites") || "null") || f; } catch (e) {} if (!Array.isArray(f.games)) f.games = []; if (!Array.isArray(f.pics)) f.pics = []; return f; }
+function bambaSaveFavs(f) { try { localStorage.setItem("bamba-favourites", JSON.stringify(f)); } catch (e) {} }
+function bambaIsFavGame(id) { return bambaLoadFavs().games.indexOf(id) >= 0; }
+function bambaToggleFavGame(id) { var f = bambaLoadFavs(); var i = f.games.indexOf(id); if (i >= 0) { f.games.splice(i, 1); bambaSaveFavs(f); return false; } f.games.push(id); bambaSaveFavs(f); return true; }
+function renderFavStrip() {
+  var strip = document.getElementById("favStrip");
+  if (!strip) return;
+  var f = bambaLoadFavs();
+  var chips = document.getElementById("favChips");
+  chips.innerHTML = "";
+  var list = GAMES.filter(function (g) { return f.games.indexOf(g.id) >= 0; });
+  strip.hidden = list.length === 0;
+  list.forEach(function (g) {
+    var b = document.createElement("button");
+    b.className = "fav-chip " + g.cls;
+    b.innerHTML = (g.img ? '<img src="' + g.img + '" alt="" />' : '<span aria-hidden="true">' + g.icon + '</span>') + '<span>' + loc(g).name + '</span>';
+    b.addEventListener("click", function () { popSound(); if (g.href) { window.location.href = g.href; return; } startGame(g.id); });
+    chips.appendChild(b);
+  });
+}
+renderFavStrip();
 </script>
 </body>
 </html>

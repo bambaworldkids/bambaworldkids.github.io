@@ -43,6 +43,11 @@
     <main>
       <a class="back" href="../index.html">&larr; Bamba World</a>
       <h1>Picture Albums</h1>
+      <a class="card" href="favourites.html" id="favCard" hidden>
+        <img id="favCardImg" src="../media/6e90f6904b3fb3b6b228d97945263892-sPKgm.jpg" alt="" />
+        <span><span class="t">My Favourites ❤️</span><span class="s">Your favourite pictures — tap to look!</span></span>
+        <span class="arrow">&rsaquo;</span>
+      </a>
       <a class="card" href="album-1/index.html">
         <img src="../media/6e90f6904b3fb3b6b228d97945263892-sPKgm.jpg" alt="" />
         <span><span class="t">Playtime with the Gang</span><span class="s">36 pictures — tap to look!</span></span>
@@ -54,5 +59,16 @@
         <span class="arrow">&rsaquo;</span>
       </a>
     </main>
+    <script>
+      // Show the My Favourites card only when the child has hearted a picture.
+      (function () {
+        var pics = [];
+        try { var f = JSON.parse(localStorage.getItem("bamba-favourites") || "null"); if (f && Array.isArray(f.pics)) pics = f.pics; } catch (e) {}
+        if (pics.length) {
+          document.getElementById("favCardImg").src = "../media/" + pics[0];
+          document.getElementById("favCard").hidden = false;
+        }
+      })();
+    </script>
   </body>
 </html>
