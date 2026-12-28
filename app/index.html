@@ -109,6 +109,91 @@
       a.card.tonight .story-name { font-size: 1.5rem; font-weight: 800; line-height: 1.15; display: block; color: #ffffff; margin-top: 2px; }
       a.card.tonight .s { color: #bfd4f5; }
       a.card.tonight .arrow { color: #ffd93d; }
+      /* Today's Picture — the PRESENT card (Mohsen's change 2026-12-28):
+         a present on the left like the other card pictures; tapping it
+         opens the present right here on the hub (see the overlay below). */
+      a.card.gift { cursor: pointer; }
+      .gift-thumb {
+        width: 74px; height: 74px; border-radius: 20px; flex: 0 0 auto;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 44px; line-height: 1;
+        background: linear-gradient(135deg, #ffe3ee 0%, #ffb3cd 100%);
+        box-shadow: inset 0 0 0 2px rgba(232, 62, 107, 0.25);
+      }
+      /* The present show — full-screen overlay on the hub.
+         Timeline (~9 s): present wiggles → lid flies off + confetti
+         bursts → today's picture rises up big → stays clear ~5 s →
+         the whole overlay slowly fades away. A tap closes it at once. */
+      .gift-overlay {
+        position: fixed; inset: 0; z-index: 60;
+        background: rgba(9, 18, 38, 0.8);
+        display: flex; align-items: center; justify-content: center;
+        opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+      }
+      .gift-overlay.open { opacity: 1; pointer-events: auto; }
+      .gift-overlay.fading { opacity: 0; transition: opacity 2s ease; }
+      .gift-overlay.closing { opacity: 0; transition: opacity 0.3s ease; }
+      .gift-stage { position: relative; display: flex; align-items: center; justify-content: center; }
+      .gift-present { position: relative; width: 190px; height: 196px; transition: opacity 0.6s ease, transform 0.6s ease; }
+      .gift-overlay.open .gift-present { animation: gift-wiggle 0.85s ease; }
+      @keyframes gift-wiggle {
+        0%, 100% { transform: rotate(0deg); }
+        20% { transform: rotate(-4deg); }
+        45% { transform: rotate(4deg); }
+        70% { transform: rotate(-3deg); }
+        88% { transform: rotate(2deg); }
+      }
+      .gift-body {
+        position: absolute; left: 12px; right: 12px; bottom: 0; height: 128px;
+        background: linear-gradient(135deg, #ff5d8f 0%, #e83e6b 100%);
+        border-radius: 14px; box-shadow: 0 16px 34px var(--shadow);
+      }
+      .gift-body::after {
+        content: ""; position: absolute; top: 0; bottom: 0; left: 50%;
+        width: 26px; transform: translateX(-50%);
+        background: linear-gradient(180deg, #ffe066 0%, #ffd93d 100%);
+      }
+      .gift-lid {
+        position: absolute; top: 24px; left: 0; right: 0; height: 46px; z-index: 3;
+        background: linear-gradient(135deg, #ff7aa5 0%, #f04e7e 100%);
+        border-radius: 12px; box-shadow: 0 8px 18px var(--shadow);
+        transition: transform 0.55s ease-in, opacity 0.55s ease-in;
+      }
+      .gift-lid::after {
+        content: ""; position: absolute; top: 0; bottom: 0; left: 50%;
+        width: 26px; transform: translateX(-50%);
+        background: linear-gradient(180deg, #ffe066 0%, #ffd93d 100%);
+      }
+      .gift-bow { position: absolute; top: 0; left: 50%; z-index: 4; width: 0; height: 0; }
+      .gift-bow::before, .gift-bow::after {
+        content: ""; position: absolute; top: 0; width: 42px; height: 24px;
+        border: 7px solid #ffd93d; border-radius: 50%;
+      }
+      .gift-bow::before { right: 2px; transform: rotate(24deg); }
+      .gift-bow::after { left: 2px; transform: rotate(-24deg); }
+      .gift-overlay.opened .gift-lid { transform: translate(76px, -215px) rotate(42deg); opacity: 0; }
+      .gift-overlay.opened .gift-bow { opacity: 0; transition: opacity 0.3s ease; }
+      .gift-overlay.risen .gift-present { opacity: 0; transform: translateY(34px) scale(0.82); }
+      .gift-pic {
+        position: absolute; left: 50%; top: 50%; z-index: 5;
+        width: min(92vw, 540px); aspect-ratio: 4 / 3; object-fit: cover;
+        border-radius: 22px; border: 5px solid #ffffff;
+        box-shadow: 0 24px 54px rgba(0, 0, 0, 0.55);
+        opacity: 0; transform: translate(-50%, -16%) scale(0.22);
+        transition: transform 1.15s cubic-bezier(0.2, 0.8, 0.25, 1), opacity 0.7s ease;
+      }
+      .gift-overlay.risen .gift-pic { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      .confetti-box { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 8; }
+      .confetti {
+        position: absolute; border-radius: 2px; opacity: 0;
+        animation-name: confetti-fly; animation-timing-function: cubic-bezier(0.15, 0.6, 0.45, 1);
+        animation-fill-mode: forwards;
+      }
+      @keyframes confetti-fly {
+        0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+        16% { transform: translate(calc(var(--dx) * 0.35), -150px) rotate(calc(var(--rot) * 0.35)); opacity: 1; }
+        100% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); opacity: 0.1; }
+      }
       .foot { margin-top: 30px; color: var(--ink-soft); font-size: 0.95rem; font-weight: 600; line-height: 1.5; }
       .foot a { color: #ffd93d; }
     </style>
@@ -154,12 +239,15 @@
           <span class="arrow">&rsaquo;</span>
         </a>
 
-        <!-- Section: Today's Picture (internal, offline — a new picture every day, thumbnail set by the script at the bottom) -->
-        <a class="card" href="today/index.html">
-          <img id="todayImg" src="media/6e90f6904b3fb3b6b228d97945263892-sPKgm.jpg" alt="" />
+        <!-- Section: Today's Picture — a PRESENT on the hub (Mohsen's change 2026-12-28):
+             tapping it opens the present right here — lid flies off, confetti bursts,
+             today's picture rises up big, stays ~5 s and slowly fades away.
+             The old today/ page is removed; the show lives in this file. -->
+        <a class="card gift" id="giftCard" role="button" aria-label="Open today's picture present">
+          <span class="gift-thumb" aria-hidden="true">🎁</span>
           <span>
             <span class="t">Today's Picture 🎁</span>
-            <span class="s">A new picture every day — free!</span>
+            <span class="s">Open your present — free!</span>
           </span>
           <span class="arrow">&rsaquo;</span>
         </a>
@@ -273,6 +361,22 @@
       </p>
     </main>
 
+    <!-- Today's Picture — the present show. Hidden until the present
+         card is tapped; the script at the bottom runs the sequence
+         (lid + confetti → picture rises → ~5 s clear → slow fade).
+         A tap anywhere closes it at once. Silent on purpose. -->
+    <div class="gift-overlay" id="giftOverlay" aria-hidden="true">
+      <div class="gift-stage">
+        <div class="gift-present" aria-hidden="true">
+          <div class="gift-bow"></div>
+          <div class="gift-lid"></div>
+          <div class="gift-body"></div>
+        </div>
+        <img class="gift-pic" id="giftPic" alt="Today's Bamba World picture" />
+      </div>
+      <div class="confetti-box" id="confettiBox"></div>
+    </div>
+
     <script>
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", function () {
@@ -327,14 +431,18 @@
       })();
 
       // ============================================================
-      // TODAY'S PICTURE — the card directly under Play Games.
+      // TODAY'S PICTURE — the present card directly under Play Games.
       // One happy daytime picture per date, rotating through the
       // list below in order (28 Dec 2026 = picture 1, then 2, 3, …
       // and around again — no repeat until all have been shown).
       // The list is the happy daytime pictures from the "Playtime
       // with the Gang" album — eye-checked 2026-12-28: no bed or
       // good-night pictures (those live only in the bedtime stories).
-      // The same list lives in today/index.html — keep them in sync.
+      // Tapping the card opens the present right here on the hub
+      // (Mohsen's change 2026-12-28): the lid flies off, confetti
+      // bursts, the picture rises up big, stays clear ~5 s and then
+      // slowly fades away — about 9 s in all. A tap closes it at
+      // once. The show is silent. The old today/ page is removed.
       // ============================================================
       var TODAY_PICTURES = [
         "6e90f6904b3fb3b6b228d97945263892-sPKgm.jpg",
@@ -367,7 +475,62 @@
         return TODAY_PICTURES[idx];
       }
       (function () {
-        document.getElementById("todayImg").src = "media/" + bambaTodayPicture();
+        var overlay = document.getElementById("giftOverlay");
+        var confettiBox = document.getElementById("confettiBox");
+        var pic = document.getElementById("giftPic");
+        pic.src = "media/" + bambaTodayPicture(); // preload today's picture so the show starts at once
+        var timers = [];
+        var running = false;
+        function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+        function cleanup() {
+          timers.forEach(clearTimeout);
+          timers = [];
+          running = false;
+          overlay.classList.remove("open", "opened", "risen", "fading", "closing");
+          overlay.setAttribute("aria-hidden", "true");
+          confettiBox.innerHTML = "";
+          document.body.style.overflow = "";
+        }
+        function burst() {
+          var colors = ["#ffd93d", "#ff5d8f", "#4ecdc4", "#a78bfa", "#ff9f43", "#6bcb77", "#4d96ff"];
+          var cx = window.innerWidth / 2;
+          var cy = window.innerHeight / 2;
+          for (var i = 0; i < 46; i++) {
+            var p = document.createElement("span");
+            p.className = "confetti";
+            var size = 7 + Math.random() * 7;
+            p.style.width = size + "px";
+            p.style.height = (Math.random() < 0.4 ? size : size * 0.5) + "px";
+            p.style.background = colors[i % colors.length];
+            if (Math.random() < 0.35) p.style.borderRadius = "50%";
+            p.style.left = cx + "px";
+            p.style.top = cy + "px";
+            p.style.setProperty("--dx", Math.round(Math.random() * window.innerWidth * 0.84 - window.innerWidth * 0.42) + "px");
+            p.style.setProperty("--dy", Math.round(window.innerHeight * 0.62 + Math.random() * 220) + "px");
+            p.style.setProperty("--rot", Math.round(Math.random() * 720 - 360) + "deg");
+            p.style.animationDuration = (2.3 + Math.random() * 1.1) + "s";
+            confettiBox.appendChild(p);
+          }
+        }
+        document.getElementById("giftCard").addEventListener("click", function () {
+          if (running) return;
+          running = true;
+          pic.src = "media/" + bambaTodayPicture();
+          overlay.classList.add("open");
+          overlay.setAttribute("aria-hidden", "false");
+          document.body.style.overflow = "hidden";
+          later(function () { overlay.classList.add("opened"); burst(); }, 850); // lid flies off + confetti bursts
+          later(function () { overlay.classList.add("risen"); }, 1150);          // the picture rises up big
+          later(function () { overlay.classList.add("fading"); }, 7050);         // after ~5 s clear: slow fade
+          later(cleanup, 9100);                                                  // back on the hub (~9 s in all)
+        });
+        overlay.addEventListener("click", function () {
+          if (!running) return;
+          timers.forEach(clearTimeout);
+          timers = [];
+          overlay.classList.add("closing");
+          later(cleanup, 330);
+        });
       })();
 
       // ============================================================
