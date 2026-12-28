@@ -217,7 +217,7 @@
         <!-- Today's Picture lives here now: a present box beside the Sound
              button (Mohsen's change 2026-12-28). Tapping it runs the present
              show in the overlay at the bottom of this file. -->
-        <button class="gift-btn" id="giftButton" type="button" aria-label="Open today's picture present">🎁</button>
+        <button class="gift-btn" id="giftButton" type="button" style="display:none" aria-label="Open today's picture present">🎁</button>
       </div>
 
       <!-- ============================================================
@@ -446,6 +446,17 @@
       // bursts, the picture rises up big, stays clear ~5 s and then
       // slowly fades away — about 9 s in all. A tap closes it at
       // once. The show is silent. The old today/ page is removed.
+      // DAILY ROUTINE (Mohsen's rule 2026-12-28): the box appears
+      // three times a day — from 06:00, from 11:00 and from 17:00
+      // (the device's local time). In each pass the box stays until
+      // it has been opened once; after the show it disappears and
+      // does not come back until the next pass starts. Before 06:00
+      // in the morning there is no box. All three passes show the
+      // SAME picture — the day's picture from the rotation below
+      // (Mohsen's correction: "3 överraskning men samma bild").
+      // The opened state is stored per date+pass in localStorage
+      // ("bamba-gift-opened-YYYY-MM-DD-P"), so a reload never brings
+      // an opened box back, and yesterday never leaks into today.
       // ============================================================
       var TODAY_PICTURES = [
         "6e90f6904b3fb3b6b228d97945263892-sPKgm.jpg",
@@ -481,7 +492,48 @@
         var overlay = document.getElementById("giftOverlay");
         var confettiBox = document.getElementById("confettiBox");
         var pic = document.getElementById("giftPic");
+        var giftBtn = document.getElementById("giftButton");
         pic.src = "media/" + bambaTodayPicture(); // preload today's picture so the show starts at once
+
+        // --- Daily routine: three passes a day (06:00 / 11:00 / 17:00,
+        // local time). The box shows from a pass's start until it has
+        // been opened once in that pass; then it is gone until the
+        // next pass. Before 06:00 there is no box. ---
+        function pad2(n) { return (n < 10 ? "0" : "") + n; }
+        function giftPass(now) {
+          var h = now.getHours();
+          if (h < 6) return null;   // before 06:00: no box
+          if (h < 11) return 0;     // morning pass 06:00–10:59
+          if (h < 17) return 1;     // midday pass 11:00–16:59
+          return 2;                 // evening pass from 17:00
+        }
+        function giftKey(now, pass) {
+          return "bamba-gift-opened-" + now.getFullYear() + "-" + pad2(now.getMonth() + 1) + "-" + pad2(now.getDate()) + "-" + pass;
+        }
+        function giftOpened(now, pass) {
+          try { return localStorage.getItem(giftKey(now, pass)) === "1"; } catch (e) { return false; }
+        }
+        var boundaryTimer = null;
+        function scheduleBoundary() {
+          if (boundaryTimer) { clearTimeout(boundaryTimer); boundaryTimer = null; }
+          var now = new Date();
+          var next = null;
+          [6, 11, 17].forEach(function (hh) {
+            var t = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hh, 0, 0, 0);
+            if (t > now && (next === null || t < next)) next = t;
+          });
+          if (next === null) next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 6, 0, 0, 0);
+          boundaryTimer = setTimeout(refreshGift, next - now + 1500);
+        }
+        function refreshGift() {
+          var now = new Date();
+          var pass = giftPass(now);
+          var show = pass !== null && !giftOpened(now, pass);
+          giftBtn.style.display = show ? "flex" : "none";
+          scheduleBoundary();
+        }
+        refreshGift();
+        document.addEventListener("visibilitychange", function () { if (!document.hidden) refreshGift(); });
         var timers = [];
         var running = false;
         function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
@@ -515,9 +567,19 @@
             confettiBox.appendChild(p);
           }
         }
-        document.getElementById("giftButton").addEventListener("click", function () {
+        giftBtn.addEventListener("click", function () {
           if (running) return;
           running = true;
+          // Opening the box uses up this pass: remember it and hide
+          // the box — it comes back at the next pass (06:00 / 11:00 /
+          // 17:00). The picture is the day's picture, same in all
+          // three passes.
+          var nowOpen = new Date();
+          var passOpen = giftPass(nowOpen);
+          if (passOpen !== null) {
+            try { localStorage.setItem(giftKey(nowOpen, passOpen), "1"); } catch (e) {}
+          }
+          giftBtn.style.display = "none";
           pic.src = "media/" + bambaTodayPicture();
           overlay.classList.add("open");
           overlay.setAttribute("aria-hidden", "false");
