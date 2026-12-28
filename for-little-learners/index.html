@@ -439,7 +439,10 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
     try {
       var targets = document.querySelectorAll('#tracing, .category-print-only');
       for (var i = 0; i < targets.length; i++) {
-        if (targets[i].parentNode) targets[i].parentNode.removeChild(targets[i]);
+        var el = targets[i];
+        /* Keep the two free print pictures in #bamba-print-two (Mohsen 2026-12-28 19:09) — everything else printable stays removed. */
+        if (el.closest && el.closest('#bamba-print-two')) continue;
+        if (el.parentNode) el.parentNode.removeChild(el);
       }
     } catch (e) { /* best effort only: never disturb the page */ }
   }
@@ -449,6 +452,115 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
     var iv = setInterval(function () { clean(); if (++n > 40) clearInterval(iv); }, 300);
     if (window.MutationObserver) {
       var mo = new MutationObserver(function () { clean(); });
+      mo.observe(document.documentElement, { childList: true, subtree: true });
+      setTimeout(function () { try { mo.disconnect(); } catch (e) {} }, 25000);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
+</script>
+
+<!-- bamba-print-two v1: the two free print pictures (same as in the app) — Mohsen 2026-12-28 19:09 -->
+<style id="bamba-print-two-style">
+#bamba-print-two .bpt-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#bamba-print-two .bpt-card{background:#fff;border:2px solid #d9cbe8;border-radius:18px;padding:16px;text-align:center}
+#bamba-print-two .bpt-card img{width:100%;height:auto;border-radius:12px;display:block}
+#bamba-print-two .bpt-card h3{margin:14px 0 4px;font-size:20px;color:var(--ink)}
+#bamba-print-two .bpt-from{margin:0 0 14px}
+#bamba-print-two .bpt-card .button{width:100%;cursor:pointer}
+@media (max-width:560px){#bamba-print-two .bpt-grid{grid-template-columns:1fr}}
+#bamba-print-sheet{position:fixed;inset:0;z-index:99999;background:#fff;display:flex;flex-direction:column}
+#bamba-print-sheet .bpt-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:2px solid #d9cbe8}
+#bamba-print-sheet .bpt-bar-title{font-weight:700}
+#bamba-print-sheet .bpt-bar .button{width:auto;margin:0 0 0 8px;cursor:pointer}
+#bamba-print-sheet .bpt-imgwrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:10px}
+#bamba-print-sheet .bpt-imgwrap img{max-width:100%;max-height:100%;object-fit:contain}
+@media print{
+  body.bamba-print-open #root{display:none!important}
+  #bamba-print-sheet{position:absolute;inset:0}
+  #bamba-print-sheet .bpt-bar{display:none!important}
+  #bamba-print-sheet .bpt-imgwrap{padding:0}
+  @page{margin:10mm}
+}
+</style>
+<script id="bamba-print-two-script">
+(function () {
+  if (window.__bambaPrintTwo) return;
+  window.__bambaPrintTwo = true;
+  var PICS = [
+    { src: '/images/print-two/under-the-umbrella.png', title: 'Under the Umbrella', alt: 'Colouring picture: the Bamba World gang sheltering under one big umbrella in the rain' },
+    { src: '/images/print-two/toto-and-the-rainbow.png', title: 'Toto & the Rainbow', alt: 'Colouring picture: Toto the turtle and the Bamba World gang under a big rainbow' }
+  ];
+  var INTRO = 'Two free pictures to print and colour at home — the very same pictures you can colour in our app! Want lots more? The full collections live in our Bamba World colouring books 📚';
+  var PRINTER_ICON = '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-printer" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>';
+  function build() {
+    var sec = document.createElement('section');
+    sec.id = 'bamba-print-two';
+    sec.className = 'category-block glass';
+    sec.setAttribute('aria-labelledby', 'bamba-print-two-heading');
+    var cards = '';
+    for (var i = 0; i < PICS.length; i++) {
+      var p = PICS[i];
+      cards += '<div class="bpt-card">'
+        + '<img src="' + p.src + '" alt="' + p.alt + '" width="900" height="1166" loading="lazy" decoding="async">'
+        + '<h3>' + p.title + '</h3>'
+        + '<p class="bpt-from">From the book: The Rainbow Color Adventure</p>'
+        + '<button type="button" class="button primary" data-bpt-print="' + p.src + '" data-bpt-title="' + p.title + '">Print this picture</button>'
+        + '</div>';
+    }
+    sec.innerHTML = '<div class="category-block-heading">' + PRINTER_ICON + '<h2 id="bamba-print-two-heading" class="gold">Print &amp; Colour at Home</h2></div>'
+      + '<p class="category-intro">' + INTRO + '</p>'
+      + '<div class="bpt-grid">' + cards + '</div>';
+    return sec;
+  }
+  function place() {
+    try {
+      if (document.querySelector('section#bamba-print-two')) return true;
+      var body = document.querySelector('.category-body');
+      if (!body) return false;
+      var note = document.getElementById('parents-note');
+      if (note && note.parentNode === body) body.insertBefore(build(), note);
+      else body.appendChild(build());
+      return true;
+    } catch (e) { return false; }
+  }
+  function closeSheet() {
+    var ov = document.getElementById('bamba-print-sheet');
+    if (ov && ov.parentNode) ov.parentNode.removeChild(ov);
+    document.body.classList.remove('bamba-print-open');
+  }
+  function openSheet(src, title) {
+    closeSheet();
+    var ov = document.createElement('div');
+    ov.id = 'bamba-print-sheet';
+    ov.innerHTML = '<div class="bpt-bar"><span class="bpt-bar-title"></span><span>'
+      + '<button type="button" class="button primary" data-bpt-do-print>Print</button>'
+      + '<button type="button" class="button" data-bpt-do-close>Close</button></span></div>'
+      + '<div class="bpt-imgwrap"><img alt=""></div>';
+    ov.querySelector('.bpt-bar-title').textContent = title;
+    var img = ov.querySelector('.bpt-imgwrap img');
+    img.src = src;
+    img.alt = title + ' — colouring picture';
+    document.body.appendChild(ov);
+    document.body.classList.add('bamba-print-open');
+    var go = function () { setTimeout(function () { try { window.print(); } catch (e) {} }, 80); };
+    if (img.complete) go(); else img.addEventListener('load', go);
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t && t.nodeType !== 1) t = t.parentElement;
+    if (!t || typeof t.closest !== 'function') return;
+    var pb = t.closest('[data-bpt-print]');
+    if (pb) { openSheet(pb.getAttribute('data-bpt-print'), pb.getAttribute('data-bpt-title') || ''); return; }
+    if (t.closest('[data-bpt-do-print]')) { try { window.print(); } catch (err) {} return; }
+    if (t.closest('[data-bpt-do-close]')) { closeSheet(); return; }
+  });
+  function run() {
+    place();
+    var n = 0;
+    var iv = setInterval(function () { place(); if (++n > 40) clearInterval(iv); }, 300);
+    if (window.MutationObserver) {
+      var mo = new MutationObserver(function () { place(); });
       mo.observe(document.documentElement, { childList: true, subtree: true });
       setTimeout(function () { try { mo.disconnect(); } catch (e) {} }, 25000);
     }
