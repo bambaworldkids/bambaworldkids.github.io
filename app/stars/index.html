@@ -38,6 +38,17 @@
         padding:26px; color:var(--ink); font-weight:700; font-size:1.15rem; line-height:1.5; }
       .cheer { text-align:center; font-weight:700; font-size:1.12rem; line-height:1.5; margin:0 8px 8px; }
       .cheer .soft { color:var(--ink-soft); font-weight:600; font-size:1rem; }
+      .badge-hint { text-align:center; font-weight:800; font-size:1.3rem; color:var(--gold); margin:16px 0 0;
+        text-shadow:0 2px 12px rgba(255,183,3,.4); animation:twinkle 1.6s ease-in-out infinite; }
+      .badges { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin:14px 0 4px; }
+      .badge { width:72px; text-align:center; }
+      .badge .medal { width:64px; height:64px; margin:0 auto; border-radius:50%; display:flex; align-items:center; justify-content:center;
+        font-size:1.4rem; font-weight:800; color:#4a2c00;
+        background:radial-gradient(circle at 35% 30%, #fff3b0 0%, #ffd93d 55%, #f5a623 100%);
+        border:3px solid #ffe89a; box-shadow:0 6px 16px var(--shadow), 0 0 14px rgba(255,183,3,.45); }
+      .badge .lbl { display:block; margin-top:6px; font-weight:700; font-size:.85rem; color:var(--ink-soft); }
+      .badge.locked .medal { background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.18); color:rgba(242,247,255,.45); box-shadow:none; }
+      .badge.locked .lbl { color:rgba(191,212,245,.55); }
       a.go { display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,#ffd93d 0%,#ff9f43 100%);
         color:#4a2c00; font-weight:800; font-size:1.15rem; text-decoration:none; padding:15px 22px; min-height:60px;
         border-radius:999px; box-shadow:0 8px 20px var(--shadow); margin:14px 0 6px; }
@@ -48,11 +59,13 @@
     <main>
       <a class="back" href="../index.html">&larr; Bamba World</a>
       <h1>My Stars ⭐</h1>
-      <p class="intro">Every step you finish in My Day earns a star.
+      <p class="intro">Every step you finish in My Day — and every game you win — earns a star.
         Your stars stay here forever — how many can you collect?</p>
 
       <p class="count" id="count"></p>
       <div class="sky" id="sky"><div class="moon"></div></div>
+      <p class="badge-hint" id="badgeHint" hidden>🎉 You earned a badge!</p>
+      <div class="badges" id="badges"></div>
       <p class="cheer" id="cheer"></p>
       <a class="go" href="../day/index.html">Go to My Day — earn more stars!</a>
 
@@ -100,6 +113,27 @@
 
       document.getElementById("count").textContent =
         total === 1 ? "You have 1 star!" : "You have " + total + " stars!";
+
+      // Milestone badges — unlocked at 10 / 25 / 50 / 100 stars.
+      // Earned badges shine gold; the rest wait greyed-out as goals.
+      // When a badge is reached for the first time, a little celebration
+      // hint shows once (seen badges are remembered in localStorage).
+      var BADGES = [10, 25, 50, 100];
+      var seenBadges = [];
+      try { seenBadges = JSON.parse(localStorage.getItem("bamba-badges-seen") || "[]"); if (!Array.isArray(seenBadges)) seenBadges = []; } catch (e) {}
+      var earnedBadges = BADGES.filter(function (b) { return total >= b; });
+      var freshBadges = earnedBadges.filter(function (b) { return seenBadges.indexOf(b) < 0; });
+      var badgesEl = document.getElementById("badges");
+      BADGES.forEach(function (b) {
+        var d = document.createElement("div");
+        d.className = "badge" + (total >= b ? "" : " locked");
+        d.innerHTML = '<div class="medal">' + b + '</div><span class="lbl">' + (total >= b ? "Badge!" : b + " stars") + '</span>';
+        badgesEl.appendChild(d);
+      });
+      if (freshBadges.length) {
+        document.getElementById("badgeHint").hidden = false;
+        try { localStorage.setItem("bamba-badges-seen", JSON.stringify(earnedBadges)); } catch (e) {}
+      }
 
       var sky = document.getElementById("sky");
       if (total === 0) {
