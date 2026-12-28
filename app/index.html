@@ -59,13 +59,31 @@
       }
       h1 { font-size: 2.5rem; font-weight: 800; margin: 14px 0 2px; letter-spacing: 0.5px; }
       .tagline { color: var(--ink-soft); font-size: 1.15rem; font-weight: 600; margin: 0 0 14px; }
+      /* Top row: the Sound pill and the Today's Picture PRESENT box
+         side by side (Mohsen's change 2026-12-28: the present moved up
+         here from its old card in the list — "bara en fin box där").
+         Tapping the box opens the present right here on the hub
+         (see the overlay below). */
+      .top-row {
+        display: flex; align-items: center; justify-content: center;
+        gap: 14px; margin: 0 0 26px;
+      }
       .sound-pill {
         font-family: inherit; font-size: 1.05rem; font-weight: 800; color: var(--ink);
         background: rgba(255,255,255,0.14); border: 2px solid rgba(255,255,255,0.35);
         border-radius: 999px; padding: 12px 24px; min-height: 52px; cursor: pointer;
-        margin: 0 0 26px; box-shadow: 0 6px 16px var(--shadow);
+        margin: 0; box-shadow: 0 6px 16px var(--shadow);
       }
       .sound-pill:active { transform: scale(0.96); }
+      .gift-btn {
+        width: 58px; height: 58px; flex: 0 0 auto; padding: 0; cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 34px; line-height: 1;
+        background: linear-gradient(135deg, #ffe3ee 0%, #ffb3cd 100%);
+        border: 2px solid rgba(255,255,255,0.55); border-radius: 20px;
+        box-shadow: 0 6px 16px var(--shadow), inset 0 0 0 2px rgba(232, 62, 107, 0.25);
+      }
+      .gift-btn:active { transform: scale(0.94); }
       .menu { display: grid; gap: 16px; }
       a.card {
         display: flex; align-items: center; gap: 16px;
@@ -109,17 +127,6 @@
       a.card.tonight .story-name { font-size: 1.5rem; font-weight: 800; line-height: 1.15; display: block; color: #ffffff; margin-top: 2px; }
       a.card.tonight .s { color: #bfd4f5; }
       a.card.tonight .arrow { color: #ffd93d; }
-      /* Today's Picture — the PRESENT card (Mohsen's change 2026-12-28):
-         a present on the left like the other card pictures; tapping it
-         opens the present right here on the hub (see the overlay below). */
-      a.card.gift { cursor: pointer; }
-      .gift-thumb {
-        width: 74px; height: 74px; border-radius: 20px; flex: 0 0 auto;
-        display: flex; align-items: center; justify-content: center;
-        font-size: 44px; line-height: 1;
-        background: linear-gradient(135deg, #ffe3ee 0%, #ffb3cd 100%);
-        box-shadow: inset 0 0 0 2px rgba(232, 62, 107, 0.25);
-      }
       /* The present show — full-screen overlay on the hub.
          Timeline (~9 s): present wiggles → lid flies off + confetti
          bursts → today's picture rises up big → stays clear ~5 s →
@@ -205,7 +212,13 @@
       <img class="hero-img" src="images/bamba.jpg" alt="Bamba" />
       <h1>Bamba World</h1>
       <p class="tagline">Play &bull; Learn &bull; Sing — for kids 2–5</p>
-      <button class="sound-pill" id="soundToggle" type="button">🔊 Sound: On</button>
+      <div class="top-row">
+        <button class="sound-pill" id="soundToggle" type="button">🔊 Sound: On</button>
+        <!-- Today's Picture lives here now: a present box beside the Sound
+             button (Mohsen's change 2026-12-28). Tapping it runs the present
+             show in the overlay at the bottom of this file. -->
+        <button class="gift-btn" id="giftButton" type="button" aria-label="Open today's picture present">🎁</button>
+      </div>
 
       <!-- ============================================================
            APP SECTIONS — the hub menu.
@@ -235,19 +248,6 @@
           <span>
             <span class="t">Play Games</span>
             <span class="s">97 free learning games — works offline!</span>
-          </span>
-          <span class="arrow">&rsaquo;</span>
-        </a>
-
-        <!-- Section: Today's Picture — a PRESENT on the hub (Mohsen's change 2026-12-28):
-             tapping it opens the present right here — lid flies off, confetti bursts,
-             today's picture rises up big, stays ~5 s and slowly fades away.
-             The old today/ page is removed; the show lives in this file. -->
-        <a class="card gift" id="giftCard" role="button" aria-label="Open today's picture present">
-          <span class="gift-thumb" aria-hidden="true">🎁</span>
-          <span>
-            <span class="t">Today's Picture 🎁</span>
-            <span class="s">Open your present — free!</span>
           </span>
           <span class="arrow">&rsaquo;</span>
         </a>
@@ -362,7 +362,8 @@
     </main>
 
     <!-- Today's Picture — the present show. Hidden until the present
-         card is tapped; the script at the bottom runs the sequence
+         box beside the Sound button is tapped; the script at the bottom
+         runs the sequence
          (lid + confetti → picture rises → ~5 s clear → slow fade).
          A tap anywhere closes it at once. Silent on purpose. -->
     <div class="gift-overlay" id="giftOverlay" aria-hidden="true">
@@ -431,14 +432,16 @@
       })();
 
       // ============================================================
-      // TODAY'S PICTURE — the present card directly under Play Games.
+      // TODAY'S PICTURE — the present box beside the Sound button at
+      // the top of the hub (moved up from its card in the list on
+      // Mohsen's order 2026-12-28 — the card is gone, the box is here).
       // One happy daytime picture per date, rotating through the
       // list below in order (28 Dec 2026 = picture 1, then 2, 3, …
       // and around again — no repeat until all have been shown).
       // The list is the happy daytime pictures from the "Playtime
       // with the Gang" album — eye-checked 2026-12-28: no bed or
       // good-night pictures (those live only in the bedtime stories).
-      // Tapping the card opens the present right here on the hub
+      // Tapping the box opens the present right here on the hub
       // (Mohsen's change 2026-12-28): the lid flies off, confetti
       // bursts, the picture rises up big, stays clear ~5 s and then
       // slowly fades away — about 9 s in all. A tap closes it at
@@ -512,7 +515,7 @@
             confettiBox.appendChild(p);
           }
         }
-        document.getElementById("giftCard").addEventListener("click", function () {
+        document.getElementById("giftButton").addEventListener("click", function () {
           if (running) return;
           running = true;
           pic.src = "media/" + bambaTodayPicture();
