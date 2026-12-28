@@ -81,12 +81,13 @@
         var keys = [];
         for (var i = 0; i < localStorage.length; i++) {
           var k = localStorage.key(i);
-          if (k && k.indexOf("bamba-day-") === 0) keys.push(k);
+          if (k && (k.indexOf("bamba-day-") === 0 || k.indexOf("bamba-game-") === 0)) keys.push(k);
         }
         var changed = false;
         keys.forEach(function (k) {
           var n = 0;
-          try { n = countChecked(JSON.parse(localStorage.getItem(k) || "{}")); } catch (e) {}
+          if (k.indexOf("bamba-game-") === 0) { n = parseInt(localStorage.getItem(k), 10) >= 1 ? 1 : 0; }
+          else { try { n = countChecked(JSON.parse(localStorage.getItem(k) || "{}")); } catch (e) {} }
           var prev = bank.counted[k] || 0;
           if (n > prev) { bank.total += n - prev; bank.counted[k] = n; changed = true; }
         });
@@ -104,10 +105,10 @@
       if (total === 0) {
         var empty = document.createElement("div");
         empty.className = "empty";
-        empty.textContent = "Your sky is waiting for its first star! Do a step in My Day, and your star will shine here.";
+        empty.textContent = "Your sky is waiting for its first star! Do a step in My Day — or win a game — and your star will shine here.";
         sky.appendChild(empty);
         document.getElementById("cheer").innerHTML =
-          'No stars yet — and that is okay!<br /><span class="soft">Finish one little step in My Day and come back to see your first star.</span>';
+          'No stars yet — and that is okay!<br /><span class="soft">Finish one little step in My Day, or win a game, and come back to see your first star.</span>';
       } else {
         // Deterministic twinkle field: same sky on every visit.
         var seed = 20261228;
@@ -125,8 +126,8 @@
         }
         document.getElementById("cheer").innerHTML =
           total > MAXSHOWN
-            ? "Wow — your sky is full of stars!<br /><span class=\"soft\">Every star is a job well done in My Day. Keep shining, little star!</span>"
-            : "Every star is a job well done in My Day.<br /><span class=\"soft\">Keep shining, little star!</span>";
+            ? "Wow — your sky is full of stars!<br /><span class=\"soft\">Every star is a job well done — in My Day or in a game you won. Keep shining, little star!</span>"
+            : "Every star is a job well done — in My Day or in a game you won.<br /><span class=\"soft\">Keep shining, little star!</span>";
       }
     </script>
   </body>

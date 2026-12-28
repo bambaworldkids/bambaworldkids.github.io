@@ -210,4 +210,19 @@ a[href="index.html"]:not(.btn):active,a[href="/games/"]:not(.btn):active{transfo
 
     </script>
     <script data-goatcounter="https://bambaworldkids.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-  </body></html>
+  <script>
+/* ============================================================
+   BAMBA STAR BANK — winning this game earns 1 star in My Stars.
+   Max 1 star per game per day (key "bamba-game-<slug>-<date>"),
+   stars are never removed and the bank is never reset — the same
+   reconcile pattern as My Day (bamba-stars-bank in localStorage).
+   ============================================================ */
+function bambaLoadBank(){var b={total:0,counted:{}};try{b=JSON.parse(localStorage.getItem("bamba-stars-bank")||"null")||b;}catch(e){}if(typeof b.total!=="number")b.total=0;if(!b.counted||typeof b.counted!=="object")b.counted={};return b;}
+function bambaCountKey(k,v){if(k.indexOf("bamba-game-")===0)return parseInt(v,10)>=1?1:0;var n=0;try{var st=JSON.parse(v||"{}");["m","e"].forEach(function(r){if(Array.isArray(st[r]))st[r].forEach(function(x){if(x)n++;});});}catch(e){}return n;}
+function bambaReconcile(){var bank=bambaLoadBank();var changed=false;for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!k||(k.indexOf("bamba-day-")!==0&&k.indexOf("bamba-game-")!==0))continue;var n=bambaCountKey(k,localStorage.getItem(k));var prev=bank.counted[k]||0;if(n>prev){bank.total+=n-prev;bank.counted[k]=n;changed=true;}}if(changed){try{localStorage.setItem("bamba-stars-bank",JSON.stringify(bank));}catch(e){}}return bank.total;}
+function bambaStarPop(){var s=document.createElement("div");s.textContent="\u2B50";s.setAttribute("aria-hidden","true");s.style.cssText="position:fixed;left:50%;top:36%;transform:translate(-50%,-50%) scale(.4);font-size:6rem;z-index:999;pointer-events:none;transition:transform .5s ease,opacity .6s ease;text-shadow:0 6px 24px rgba(0,0,0,.35)";document.body.appendChild(s);requestAnimationFrame(function(){requestAnimationFrame(function(){s.style.transform="translate(-50%,-62%) scale(1.15)";});});setTimeout(function(){s.style.opacity="0";},1150);setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s);},1850);}
+function bambaGameStar(slug){if(!slug)return;var p=function(n){return (n<10?"0":"")+n;};var d=new Date();var key="bamba-game-"+slug+"-"+d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());var before=bambaReconcile();try{localStorage.setItem(key,"1");}catch(e){}var after=bambaReconcile();if(after>before)bambaStarPop();}
+
+(function(){var el=document.getElementById("celebrate");if(!el)return;var was=false;var check=function(){var vis=el.classList.contains("show")||window.getComputedStyle(el).display!=="none";if(vis&&!was){was=true;bambaGameStar("treasure-hunt");}else if(!vis){was=false;}};new MutationObserver(check).observe(el,{attributes:true,attributeFilter:["class","style"]});check();})();
+</script>
+</body></html>

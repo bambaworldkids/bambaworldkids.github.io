@@ -130,12 +130,13 @@
         var keys = [];
         for (var i = 0; i < localStorage.length; i++) {
           var k = localStorage.key(i);
-          if (k && k.indexOf("bamba-day-") === 0) keys.push(k);
+          if (k && (k.indexOf("bamba-day-") === 0 || k.indexOf("bamba-game-") === 0)) keys.push(k);
         }
         var changed = false;
         keys.forEach(function (k) {
           var n = 0;
-          try { n = countChecked(JSON.parse(localStorage.getItem(k) || "{}")); } catch (e) {}
+          if (k.indexOf("bamba-game-") === 0) { n = parseInt(localStorage.getItem(k), 10) >= 1 ? 1 : 0; }
+          else { try { n = countChecked(JSON.parse(localStorage.getItem(k) || "{}")); } catch (e) {} }
           var prev = bank.counted[k] || 0;
           if (n > prev) { bank.total += n - prev; bank.counted[k] = n; changed = true; }
         });
