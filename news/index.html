@@ -465,6 +465,56 @@ if(document.readyState==='loading'){
 }
 })();
 </script>
+<!-- bamba-news-storybook2 v1 -->
+<script>
+(function(){
+'use strict';
+var ID='bamba-news-storybook2';
+var HTML='<section class="content-panel glass" id="bamba-news-storybook2">'
++'<p class="eyebrow">December 2026</p>'
++'<h2>A New Bedtime Story Book Is Here! 🌙</h2>'
++'<p>Dear parents \u2014 a new Bamba World bedtime story book is here! \'The Floating Pillow\' holds five cosy bedtime stories you will only find in this book \u2014 never on the website, never anywhere else. Snuggle up, read together, and end the day the Bamba way. Now on Amazon: <a class="button primary books-buy-button" href="https://www.amazon.se/dp/B0HXZH6JS3" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-cart" aria-hidden="true"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg>Buy on Amazon</a>. More story books are on their way! 💛</p>'
++'<figure class="music-signature" aria-label="The cover of The Floating Pillow, a Bamba World bedtime story book"><div class="music-signature-frame"><img src="/images/books/story-book-2.jpg" alt="Bamba World: The Floating Pillow story book cover \u2014 Bamba and friends in a cosy bedtime scene under the moon." loading="lazy"></div></figure>'
++'</section>';
+function insert(){
+  try{
+    if(document.getElementById(ID))return true;
+    var host=document.querySelector('.section-page')||document.querySelector('main')||document.body;
+    if(!host)return false;
+    var wrap=document.createElement('div');
+    wrap.innerHTML=HTML;
+    var node=wrap.firstElementChild;
+    if(!node)return false;
+    var first=host.querySelector('.content-panel');
+    if(first){first.parentNode.insertBefore(node,first);}
+    else{host.appendChild(node);}
+    return !!document.getElementById(ID);
+  }catch(e){return false;}
+}
+var tries=0;
+function ensure(){
+  if(!document.getElementById(ID)){
+    if(tries<60){tries++;insert();}
+  }
+}
+var watching=false;
+function watch(){
+  if(watching)return;
+  watching=true;
+  try{
+    var mo=new MutationObserver(function(){ensure();});
+    mo.observe(document.documentElement,{childList:true,subtree:true});
+    setTimeout(function(){try{mo.disconnect();}catch(e){}},25000);
+  }catch(e){}
+}
+function start(){ensure();watch();}
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',start);
+}else{
+  start();
+}
+})();
+</script>
 <script data-goatcounter="https://bambaworldkids.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script id="bamba-menu-fix">
 (function () {
