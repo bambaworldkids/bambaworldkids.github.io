@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sports Day Missions — Bamba School</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Verdana,Arial,sans-serif;background:linear-gradient(180deg,#ffe8cc,#fff4e0 55%,#e6fcf5);min-height:100vh;color:#4a2c6d}
+.wrap{max-width:780px;margin:0 auto;padding:14px 14px 30px}.top{display:flex;align-items:center;gap:12px}.ulla{width:104px;height:104px;object-fit:cover;object-position:78% 30%;border-radius:50%;border:5px solid #fff;box-shadow:0 6px 18px rgba(90,50,140,.25);flex:0 0 auto;background:#fff}
+.bubble{background:#fff;border-radius:26px;padding:16px 18px;font-size:clamp(20px,5vw,30px);font-weight:bold;line-height:1.25;box-shadow:0 6px 18px rgba(90,50,140,.16);position:relative;min-height:76px;display:flex;align-items:center}
+.bubble:before{content:"";position:absolute;left:-12px;top:38px;border:7px solid transparent;border-right-color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin-top:20px}.grid.three{grid-template-columns:repeat(3,1fr)}
+.tile{border:5px solid #fff;background:#fff;border-radius:30px;padding:14px 8px 10px;cursor:pointer;box-shadow:0 8px 20px rgba(90,50,140,.18);text-align:center;transition:transform .25s,opacity .4s,filter .4s;font-family:inherit}
+.tile img{width:100%;height:118px;object-fit:contain;pointer-events:none}.tile span{display:block;font-size:21px;font-weight:bold;color:#5b3a8e;margin-top:6px}
+.tile:active{transform:scale(.96)}.tile.dim{opacity:.35;filter:saturate(.4)}.tile.glow{outline:6px solid #ffd93d;animation:bounce .7s infinite alternate}
+.tile.done{outline:6px solid #51cf66;background:#eaffef}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+@keyframes wiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-34px)}}
+.anim-wiggle img{animation:wiggle .5s 3}.anim-jump img{animation:jump .55s 3}
+.stage{display:block;width:min(540px,100%);margin:20px auto 0;border:5px solid #fff;background:#fff;border-radius:34px;padding:18px 12px 12px;cursor:pointer;box-shadow:0 8px 22px rgba(90,50,140,.18);text-align:center;font-family:inherit}
+.stage img{width:min(340px,72vw);height:min(320px,64vw);object-fit:contain;pointer-events:none}
+.stage span{display:block;font-size:26px;font-weight:bold;color:#5b3a8e;margin-top:6px}.stage.done{outline:6px solid #51cf66;background:#eaffef}
+.steps{display:flex;gap:12px;justify-content:center;margin-top:18px}.chip{width:76px;height:76px;border-radius:24px;background:rgba(255,255,255,.65);border:4px dashed #b197fc;display:flex;align-items:center;justify-content:center}
+.chip img{width:58px;height:58px;object-fit:contain}.chip.now{border-color:#ffd93d;background:#fff}.chip.filled{border-style:solid;border-color:#51cf66;background:#eaffef}
+.table{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px;min-height:70px;background:rgba(255,255,255,.7);border-radius:24px;padding:10px}
+.table img{width:60px;height:60px;object-fit:contain}
+@media(max-width:480px){.ulla{width:82px;height:82px}.grid{grid-template-columns:repeat(2,1fr)}.grid.three{grid-template-columns:repeat(3,1fr);gap:10px}.tile img{height:96px}.grid.three .tile img{height:84px}.tile span{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style></head>
+<body><main class="wrap">
+<div class="top"><img class="ulla" src="../bilder/scene-ulla-close.png" alt="Ulla the owl teacher"><div class="bubble" id="bubble"></div></div>
+<div class="steps" id="steps"></div><div class="grid three" id="grid"></div>
+</main><script>
+const $=s=>document.querySelector(s);
+function say(slug,text){const b=$('#bubble');if(b)b.textContent=text;try{const a=new Audio('../rost/'+slug+'.mp3');const p=a.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}}
+function mkTile(t,cls){const b=document.createElement('button');b.className='tile '+(cls||'');b.setAttribute('aria-label',t.label);b.dataset.label=t.label;b.innerHTML='<img src="'+t.img+'" alt="'+t.label+'"><span>'+t.label+'</span>';return b;}
+function wiggle(b){b.classList.remove('anim-wiggle');void b.offsetWidth;b.classList.add('anim-wiggle');}
+
+const INTRO=["v16420", "Two happy missions. Listen, and we do them together."],MISSIONS=[{"support": true, "steps": [{"prompt": ["v16421", "Run with a friend."], "target": "run", "tiles": [{"label": "walk", "img": "../motiv/walk.svg"}, {"label": "run", "img": "../motiv/run.svg"}, {"label": "jump", "img": "../motiv/jump.svg"}], "done": ["v16398", "Go, Leo! You can do it!"]}, {"prompt": ["v16422", "Get your medal."], "target": "medal", "tiles": [{"label": "medal", "img": "../motiv/medal.svg"}, {"label": "sun", "img": "../motiv/sun.svg"}, {"label": "stretch", "img": "../motiv/stretch.svg"}], "done": ["v16406", "A medal for Bamba \u2014 for being with us!"]}]}, {"support": false, "final": ["v16425", "Lovely sports day, friends! We did it together."], "steps": [{"prompt": ["v16423", "Cheer for Toto."], "target": "Toto", "tiles": [{"label": "Leo", "img": "../bilder/leo.jpg"}, {"label": "Didi", "img": "../bilder/didi.jpg"}, {"label": "Toto", "img": "../bilder/toto.jpg"}], "done": ["v16397", "Go, Toto! You can do it!"]}, {"prompt": ["v16424", "Give Toto his medal."], "target": "medal", "tiles": [{"label": "sun", "img": "../motiv/sun.svg"}, {"label": "medal", "img": "../motiv/medal.svg"}, {"label": "walk", "img": "../motiv/walk.svg"}], "done": ["v16412", "A medal for Toto \u2014 for being with us!"]}]}],TRYING=["v16375", "Good trying, friend!"],MODEL=["v16376", "Watch me. Like this."],TOGETHER=["v16377", "Let's do it together."];
+let wrong=0;
+function ladder(tile,target,prompt,trying,model,together,wordLine){wrong++;
+ if(wrong===1){tile.classList.add('dim');say(trying[0],trying[1]);setTimeout(()=>say(prompt[0],prompt[1]),1500);}
+ else if(wrong===2){say(model[0],model[1]);document.querySelectorAll('.tile').forEach(x=>{if(x.dataset.label===target)x.classList.add('glow');});if(wordLine)setTimeout(()=>say(wordLine[0],wordLine[1]),1500);}
+ else{say(together[0],together[1]);document.querySelectorAll('.tile').forEach(x=>{if(x.dataset.label===target)x.classList.add('glow');});}}
+let mi=0,si=0;const g=$('#grid'),chips=$('#steps');
+function render(){if(mi>=MISSIONS.length||si>=MISSIONS[mi].steps.length)return;wrong=0;g.innerHTML='';const m=MISSIONS[mi],step=m.steps[si];
+ chips.innerHTML=m.steps.map((s,i)=>'<div class="chip '+(i<si?'filled':i===si?'now':'')+'"><img src="'+s.tiles.find(t=>t.label===s.target).img+'" alt=""></div>').join('');
+ step.tiles.forEach(t=>{const b=mkTile(t);if(m.support&&t.label===step.target)b.classList.add('glow');
+  b.onclick=()=>{if(t.label===step.target){b.classList.add('done');wiggle(b);say(step.done[0],step.done[1]);si++;
+    setTimeout(()=>{if(si<m.steps.length){render();say(MISSIONS[mi].steps[si].prompt[0],MISSIONS[mi].steps[si].prompt[1]);}
+     else{mi++;si=0;if(mi<MISSIONS.length){render();say(MISSIONS[mi].steps[0].prompt[0],MISSIONS[mi].steps[0].prompt[1]);}
+      else{if(m.final)say(m.final[0],m.final[1]);mi=0;setTimeout(()=>{render();say(MISSIONS[0].steps[0].prompt[0],MISSIONS[0].steps[0].prompt[1]);},3200);}}} ,2200);}
+   else ladder(b,step.target,step.prompt,TRYING,MODEL,TOGETHER,null);};g.appendChild(b);});}
+
+render();say(INTRO[0],INTRO[1]);setTimeout(()=>say(MISSIONS[0].steps[0].prompt[0],MISSIONS[0].steps[0].prompt[1]),2200);
+</script></body></html>

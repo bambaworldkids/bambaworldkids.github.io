@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wiggle Break — Bamba School</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Verdana,Arial,sans-serif;min-height:100vh;color:#4a2c6d}
+.wrap{max-width:780px;margin:0 auto;padding:14px 14px 34px}.top{display:flex;align-items:center;gap:12px}
+.ulla{width:104px;height:104px;object-fit:cover;object-position:78% 30%;border-radius:50%;border:5px solid #fff;box-shadow:0 6px 18px rgba(90,50,140,.25);flex:0 0 auto;background:#fff}
+.bubble{background:#fff;border-radius:26px;padding:16px 18px;font-size:clamp(20px,5vw,30px);font-weight:bold;line-height:1.25;box-shadow:0 6px 18px rgba(90,50,140,.16);position:relative;min-height:76px;display:flex;align-items:center;flex:1}
+.bubble:before{content:"";position:absolute;left:-12px;top:38px;border:7px solid transparent;border-right-color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin-top:20px}.grid.three{grid-template-columns:repeat(3,1fr)}
+.tile{border:5px solid #fff;background:#fff;border-radius:30px;padding:14px 8px 10px;cursor:pointer;box-shadow:0 8px 20px rgba(90,50,140,.18);text-align:center;transition:transform .25s,opacity .4s,filter .4s;font-family:inherit;min-height:150px}
+.tile img{width:100%;height:118px;object-fit:contain;pointer-events:none}.tile img.photo{border-radius:50%;width:118px}
+.tile span{display:block;font-size:21px;font-weight:bold;color:#5b3a8e;margin-top:6px}
+.tile:active{transform:scale(.96)}.tile.dim{opacity:.35;filter:saturate(.4)}.tile.glow{outline:6px solid #ffd93d;animation:bounce .7s infinite alternate}
+.tile.softglow{outline:5px solid rgba(255,217,61,.55)}.tile.done{outline:6px solid #51cf66;background:#eaffef}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-10px)}}@keyframes wiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-30px)}}
+.anim-wiggle img{animation:wiggle .5s 3}.anim-jump img{animation:jump .55s 3}
+.stage{display:block;width:min(560px,100%);margin:20px auto 0;border:5px solid #fff;background:#fff;border-radius:34px;padding:18px 12px 12px;cursor:pointer;box-shadow:0 8px 22px rgba(90,50,140,.18);text-align:center;font-family:inherit}
+.stage img{width:min(360px,76vw);height:min(300px,62vw);object-fit:contain;pointer-events:none}.stage span{display:block;font-size:26px;font-weight:bold;color:#5b3a8e;margin-top:6px}
+.steps{display:flex;gap:12px;justify-content:center;margin-top:18px}.chip{width:76px;height:76px;border-radius:24px;background:rgba(255,255,255,.65);border:4px dashed #b197fc;display:flex;align-items:center;justify-content:center}
+.chip img{width:58px;height:58px;object-fit:contain}.chip.now{border-style:solid;border-color:#ffd93d;background:#fff}.chip.filled{border-style:solid;border-color:#51cf66;background:#eaffef}
+.scene{position:relative;margin-top:20px;background:rgba(255,255,255,.55);border:5px solid #fff;border-radius:34px;padding:18px;overflow:hidden}
+.buswrap{transition:transform 1.1s ease;width:min(430px,86%)}.buswrap img{width:100%;display:block}
+.road{height:34px;border-radius:12px;background:#868e96;margin-top:6px;position:relative}.road:before{content:"";position:absolute;left:4%;right:4%;top:14px;border-top:6px dashed #fff}
+.waiting{display:flex;gap:14px;justify-content:center;margin-top:16px}.friend{width:104px;text-align:center;transition:opacity .5s,transform .5s}
+.friend img{width:96px;height:96px;object-fit:cover;border-radius:50%;border:5px solid #fff}.friend span{display:block;font-weight:bold;color:#5b3a8e}
+.friend.onbus{opacity:.25;transform:scale(.8)}
+.paper{position:relative;margin:20px auto 0;width:min(620px,100%);height:min(440px,72vw);background:#fff;border:6px solid #fff;border-radius:26px;box-shadow:0 10px 26px rgba(90,50,140,.2);overflow:hidden;touch-action:none;cursor:pointer}
+.paper .model{position:absolute;inset:8% 18%;opacity:.16;pointer-events:none}.paper .model img{width:100%;height:100%;object-fit:contain}
+.dot{position:absolute;width:34px;height:34px;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.wall{display:flex;gap:16px;justify-content:center;align-items:flex-end;margin-top:20px;flex-wrap:wrap}
+.framed{background:#fff;padding:10px;border-radius:14px;box-shadow:0 8px 20px rgba(90,50,140,.2);text-align:center}.framed img{width:150px;height:150px;object-fit:contain;display:block}
+.framed.small img{width:96px;height:96px;border-radius:50%;object-fit:cover}.framed span{font-weight:bold;color:#5b3a8e}
+@media(max-width:480px){.ulla{width:82px;height:82px}.grid{grid-template-columns:repeat(2,1fr)}.grid.three{grid-template-columns:repeat(3,1fr);gap:10px}.tile{min-height:128px}.tile img{height:92px}.tile img.photo{width:92px}.grid.three .tile img{height:80px}.tile span{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{background:linear-gradient(180deg,#e3d7fb,#fdf0d5 55%,#d8f3ee)}
+.stack{display:flex;flex-direction:column-reverse;align-items:center;gap:4px;min-height:190px;justify-content:flex-start;margin-top:14px}
+.blk{width:150px;height:42px;border-radius:12px;border:4px solid #fff;box-shadow:0 4px 10px rgba(90,50,140,.2);transition:transform .6s,opacity .6s}
+.blk.small{width:96px}.blk.big{width:190px;height:50px}
+.stack.fell .blk{transform:rotate(24deg) translateX(46px);opacity:.75}
+.stack.fell .blk:nth-child(2){transform:rotate(-28deg) translateX(-52px)}
+.stack.fell .blk:nth-child(3){transform:rotate(40deg) translateX(10px)}
+.towerwrap{display:flex;align-items:flex-end;justify-content:center;gap:26px;margin-top:18px}
+.towercol{display:flex;flex-direction:column-reverse;gap:4px;align-items:center}
+.friendbig{width:130px;text-align:center}.friendbig img{width:122px;height:122px;object-fit:cover;border-radius:50%;border:5px solid #fff}
+.friendbig span{display:block;font-weight:bold;color:#5b3a8e;font-size:20px}
+.doorblk{transition:transform .8s;transform-origin:left center}.open .doorblk{transform:perspective(300px) rotateY(-62deg)}
+body{background:linear-gradient(180deg,#d8f3ee,#fdf0d5 55%,#ffe3e3)}</style></head>
+<body><main class="wrap">
+<div class="top"><img class="ulla" src="bilder/scene-ulla-close.png" alt="Ulla the owl teacher"><div class="bubble" id="bubble"></div></div>
+<div class="grid" id="grid"></div>
+</main><script>
+const $=s=>document.querySelector(s);
+let seqId=0;const laterIds=[];
+function later(fn,ms){const id=setTimeout(fn,ms);laterIds.push(id);return id;}
+function stopSeq(){seqId++;laterIds.forEach(clearTimeout);laterIds.length=0;}
+function say(slug,text){const b=$('#bubble');if(b&&text)b.textContent=text;try{const a=new Audio('rost/'+slug+'.mp3');const p=a.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}}
+function seq(items){stopSeq();const my=seqId;let t=0;items.forEach(it=>{later(()=>{if(my===seqId)say(it[0],it[1]);},t);t+=(it[2]||1900);});return t;}
+function tile(label,img,photo){const b=document.createElement('button');b.className='tile';b.setAttribute('aria-label',label);b.innerHTML='<img '+(photo?'class="photo" ':'')+'src="'+img+'" alt="'+label+'"><span>'+label+'</span>';return b;}
+function wiggle(el){el.classList.remove('anim-wiggle');void el.offsetWidth;el.classList.add('anim-wiggle');}
+function chips(imgs){const c=$('#steps');if(!c)return;c.innerHTML='';imgs.forEach((im,i)=>{const d=document.createElement('div');d.className='chip'+(i===0?' now':'');d.innerHTML='<img src="'+im+'" alt="">';c.appendChild(d);});}
+function chipState(i,state){const c=$('#steps');if(!c||!c.children[i])return;c.children[i].className='chip '+state;}
+function makeChoice(gridEl,items,correct,prompt,target,ladder,onDone,support){
+ gridEl.innerHTML='';let wrong=0,done=false;const btns=[];
+ items.forEach((it,i)=>{const b=tile(it.label,it.img,it.photo);if(support&&i===correct)b.classList.add('softglow');
+  b.onclick=()=>{if(done)return;stopSeq();
+   if(i===correct){done=true;b.classList.remove('glow','softglow','dim');b.classList.add('done','anim-jump');
+     btns.forEach((x,j)=>{if(j!==correct)x.classList.add('dim');});
+     seq([target,ladder.praise]);later(onDone,3400);}
+   else{wrong++;b.classList.add('dim');wiggle(b);
+     if(wrong===1){seq([ladder.trying,prompt]);}
+     else if(wrong===2){btns[correct].classList.add('glow');seq([ladder.model,target]);}
+     else{btns.forEach((x,j)=>{if(j!==correct)x.classList.add('dim');});btns[correct].classList.add('glow');seq([ladder.together,target]);}
+    }};
+  btns.push(b);gridEl.appendChild(b);});
+ return btns;
+}
+
+const ITEMS=[{"label": "stand", "img": "motiv/sta.svg", "w": ["v17275", "stand."]}, {"label": "stretch", "img": "motiv/stracka.svg", "w": ["v17276", "stretch."]}, {"label": "shake", "img": "motiv/skaka.svg", "w": ["v17277", "shake."]}, {"label": "bend", "img": "motiv/boja.svg", "w": ["v17278", "bend."]}, {"label": "breathe", "img": "motiv/andas.svg", "w": ["v17279", "breathe."]}, {"label": "sit", "img": "motiv/sitta.svg", "w": ["v17285", "sit."]}];
+let heard=new Set();const g=$('#grid');
+ITEMS.forEach(t=>{const b=tile(t.label,t.img);b.onclick=()=>{wiggle(b);seq([t.w]);heard.add(t.label);if(heard.size===ITEMS.length)later(()=>seq([["v17291", "Lovely wiggles! Now follow me."],["v17274", "break."]]),2200);};g.appendChild(b);});
+seq([["v17273", "Time for a wiggle break! Right here in our classroom."],["v17274", "break."]]);const f=g.children[0];f.classList.add('glow');later(()=>f.classList.remove('glow'),4200);
+
+</script></body></html>

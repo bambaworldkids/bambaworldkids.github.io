@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Soup Day — Meet — Bamba School</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Verdana,Arial,sans-serif;min-height:100vh;color:#4a2c6d;background:linear-gradient(180deg,#fff3bf 0,#ffe8cc 45%,#e7f5e9 100%)}
+.wrap{max-width:800px;margin:0 auto;padding:14px 14px 36px}.top{display:flex;align-items:center;gap:12px}
+.ulla{width:104px;height:104px;object-fit:cover;object-position:76% 35%;border-radius:50%;border:5px solid #fff;box-shadow:0 6px 18px rgba(120,70,20,.3);flex:0 0 auto;background:#fff}
+.bubble{background:#fff;border-radius:26px;padding:16px 18px;font-size:clamp(19px,5vw,29px);font-weight:bold;line-height:1.25;box-shadow:0 6px 18px rgba(120,70,20,.22);min-height:76px;display:flex;align-items:center;flex:1}
+.bubble.pulse{animation:pulse .8s ease}@keyframes pulse{0%{transform:scale(1)}40%{transform:scale(1.045)}100%{transform:scale(1)}}
+.ring{width:58px;height:58px;border-radius:50%;flex:0 0 auto;background:conic-gradient(#ff6b6b,#ffa94d,#ffd93d,#51cf66,#4dabf7,#9775fa,#ff6b6b);display:flex;align-items:center;justify-content:center}
+.ring i{width:42px;height:42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:bold;color:#5b3a8e}
+.stage{display:flex;justify-content:center;margin-top:16px;gap:12px;flex-wrap:wrap}.stagecard{background:rgba(255,255,255,.92);border:5px solid #fff;border-radius:30px;padding:8px 20px;text-align:center}
+.stagecard img{height:118px;max-width:220px;object-fit:contain}.stagecard img.photo{border-radius:24px;width:150px;object-fit:cover}
+.stagecard span{display:block;font-size:19px;font-weight:bold;color:#5b3a8e}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:20px}
+.tile{border:5px solid #fff;background:#fff;border-radius:30px;padding:14px 8px 10px;cursor:pointer;box-shadow:0 8px 20px rgba(120,70,20,.25);text-align:center;transition:transform .25s,opacity .4s;font-family:inherit;min-height:156px}
+.tile img{width:100%;height:118px;object-fit:contain;pointer-events:none}.tile img.photo{border-radius:24px;width:118px;object-fit:cover}
+.tile span{display:block;font-size:20px;font-weight:bold;color:#5b3a8e;margin-top:6px;pointer-events:none}
+.tile:active{transform:scale(.96)}.tile.dim{opacity:.35}.tile.glow{outline:7px solid #ffd93d;animation:bounce .7s infinite alternate}
+.tile.done{outline:7px solid #51cf66;background:#eaffef}.tile.twinkle img{animation:twinkle .9s ease}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+@keyframes twinkle{0%{transform:scale(1)}40%{transform:scale(1.18) rotate(4deg)}100%{transform:scale(1)}}
+.chips{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}.chip{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.55);border:4px dashed #fff}
+.chip.done{background:#51cf66;border-style:solid}
+.basketrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px;background:rgba(255,255,255,.85);border:5px solid #fff;border-radius:30px;padding:14px;min-height:96px}
+.basketrow img{width:64px;height:64px;object-fit:contain}</style></head>
+<body><div class="wrap"><div class="top"><img class="ulla" src="bilder/scene-ulla-close.png" alt="Ulla"><div class="bubble" id="bubble">Today is soup day. We cook for our guests.</div><div class="ring"><i>N1</i></div></div>
+<div class="stage"><div class="stagecard"><img class="" src="motiv/soup.svg" alt=""><span>warm soup</span></div><div class="stagecard"><img class="photo" src="bilder/bamba.jpg" alt=""><span>Bamba</span></div><div class="stagecard"><img class="photo" src="bilder/momo.jpg" alt=""><span>Momo</span></div></div><div class="grid"><button class="tile" data-v="v24577" data-t="soup." data-cv="v24578" data-ct="Soup for our guests."><img class="" src="motiv/soup.svg" alt=""><span>soup</span></button><button class="tile" data-v="v24579" data-t="carrot." data-cv="v24580" data-ct="A carrot from the garden."><img class="" src="motiv/carrot.svg" alt=""><span>carrot</span></button><button class="tile" data-v="v24581" data-t="potato." data-cv="v24582" data-ct="A potato from the garden."><img class="" src="motiv/potato.svg" alt=""><span>potato</span></button><button class="tile" data-v="v24583" data-t="wash." data-cv="v24584" data-ct="We wash with water."><img class="" src="motiv/wash.svg" alt=""><span>wash</span></button><button class="tile" data-v="v24585" data-t="pot." data-cv="v24586" data-ct="The pot is for Ulla."><img class="" src="motiv/pot.svg" alt=""><span>pot</span></button><button class="tile" data-v="v24587" data-t="spoon." data-cv="v24588" data-ct="A spoon for the soup."><img class="" src="motiv/spoon.svg" alt=""><span>spoon</span></button><button class="tile" data-v="v24589" data-t="bowl." data-cv="v24590" data-ct="A bowl for a guest."><img class="" src="motiv/bowl.svg" alt=""><span>bowl</span></button><button class="tile" data-v="v24591" data-t="warm." data-cv="v24592" data-ct="Warm soup, warm day."><img class="" src="motiv/warm.svg" alt=""><span>warm</span></button></div></div><script>(function(){
+var bubble=document.getElementById('bubble');
+function say(slug,text){if(!slug)return;bubble.textContent=text;bubble.classList.remove('pulse');void bubble.offsetWidth;bubble.classList.add('pulse');try{var a=new Audio('rost/'+slug+'.mp3');var p=a.play();if(p&&p.catch){p.catch(function(){});}}catch(e){}}
+function tw(t){t.classList.remove('twinkle');void t.offsetWidth;t.classList.add('twinkle');setTimeout(function(){t.classList.remove('twinkle');},950);}
+var LADDER=[["v24573", "Good trying, friend. Listen again."], ["v24574", "Watch me. Like this."], ["v24575", "Let's do it together."]];
+function ladderSay(wrong){var L=LADDER[Math.min(wrong,3)-1];say(L[0],L[1]);}
+var tiles=Array.prototype.slice.call(document.querySelectorAll('.tile'));
+tiles.forEach(function(t){t.addEventListener('click',function(){tw(t);say(t.getAttribute('data-v'),t.getAttribute('data-t'));var cv=t.getAttribute('data-cv');if(cv){setTimeout(function(){say(cv,t.getAttribute('data-ct'));},1100);}var b=document.getElementById('basket');if(b){var im=document.createElement('img');im.src=t.querySelector('img').getAttribute('src');im.alt='';b.appendChild(im);}});});
+say("v24576","Today is soup day. We cook for our guests.");
+})();</script></body></html>

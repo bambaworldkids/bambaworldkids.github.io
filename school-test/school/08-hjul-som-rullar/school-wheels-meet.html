@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rolling Wheels — Meet — Bamba School</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Verdana,Arial,sans-serif;min-height:100vh;color:#4a2c6d;background:linear-gradient(180deg,#fff3bf 0,#ffe8cc 45%,#e7f5e9 100%)}
+.wrap{max-width:800px;margin:0 auto;padding:14px 14px 36px}.top{display:flex;align-items:center;gap:12px}
+.ulla{width:104px;height:104px;object-fit:cover;object-position:76% 35%;border-radius:50%;border:5px solid #fff;box-shadow:0 6px 18px rgba(120,70,20,.3);flex:0 0 auto;background:#fff}
+.bubble{background:#fff;border-radius:26px;padding:16px 18px;font-size:clamp(19px,5vw,29px);font-weight:bold;line-height:1.25;box-shadow:0 6px 18px rgba(120,70,20,.22);min-height:76px;display:flex;align-items:center;flex:1}
+.bubble.pulse{animation:pulse .8s ease}@keyframes pulse{0%{transform:scale(1)}40%{transform:scale(1.045)}100%{transform:scale(1)}}
+.ring{width:58px;height:58px;border-radius:50%;flex:0 0 auto;background:conic-gradient(#ff6b6b,#ffa94d,#ffd93d,#51cf66,#4dabf7,#9775fa,#ff6b6b);display:flex;align-items:center;justify-content:center}
+.ring i{width:42px;height:42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:bold;color:#5b3a8e}
+.stage{display:flex;justify-content:center;margin-top:16px;gap:12px;flex-wrap:wrap}.stagecard{background:rgba(255,255,255,.92);border:5px solid #fff;border-radius:30px;padding:8px 20px;text-align:center;position:relative}
+.stagecard img{height:118px;max-width:220px;object-fit:contain}.stagecard img.photo{border-radius:24px;width:150px;object-fit:cover}
+.stagecard span{display:block;font-size:19px;font-weight:bold;color:#5b3a8e}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:20px}
+.tile{border:5px solid #fff;background:#fff;border-radius:30px;padding:14px 8px 10px;cursor:pointer;box-shadow:0 8px 20px rgba(120,70,20,.25);text-align:center;transition:transform .25s,opacity .4s;font-family:inherit;min-height:156px;position:relative}
+.tile img{width:100%;height:118px;object-fit:contain;pointer-events:none}.tile img.photo{border-radius:24px;width:118px;object-fit:cover}
+.tile span{display:block;font-size:20px;font-weight:bold;color:#5b3a8e;margin-top:6px;pointer-events:none}
+.tile:active{transform:scale(.96)}.tile.dim{opacity:.35}.tile.glow{outline:7px solid #ffd93d;animation:bounce .7s infinite alternate}
+.tile.done{outline:7px solid #51cf66;background:#eaffef}.tile.twinkle img{animation:twinkle .9s ease}
+.tile.shaking img{animation:shakeit .18s ease-in-out 6}
+@keyframes shakeit{0%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}100%{transform:rotate(-6deg)}}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+@keyframes twinkle{0%{transform:scale(1)}40%{transform:scale(1.18) rotate(4deg)}100%{transform:scale(1)}}
+.chips{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}.chip{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.55);border:4px dashed #fff}
+.chip.done{background:#51cf66;border-style:solid}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.panel{border-radius:32px;padding:14px;border:6px solid #fff;box-shadow:0 8px 20px rgba(120,70,20,.22)}
+.panel.ulla-side{background:#e5dbff}.panel.my-side{background:#d3f9d8}
+.panel h2{margin:2px 0 12px;text-align:center;font-size:23px;color:#5b3a8e}
+.panel .grid{grid-template-columns:1fr;margin-top:0}
+@media(max-width:560px){.sides{grid-template-columns:1fr 1fr;gap:10px}.panel{padding:8px}.tile{min-height:132px}.tile img{height:88px}.tile span{font-size:16px}}
+.track{position:relative;background:rgba(255,255,255,.92);border:5px solid #fff;border-radius:30px;margin-top:16px;height:170px;overflow:hidden}
+.track .floorline{position:absolute;left:0;right:0;bottom:26px;height:10px;background:#d3b58a}
+.track .cartimg{position:absolute;bottom:30px;left:4%;width:150px;transition:left 1.6s ease}
+.track .cartimg.right{left:calc(96% - 150px)}
+.track .friend{position:absolute;bottom:36px;width:92px;height:92px;object-fit:cover;border-radius:50%;border:5px solid #fff}
+.track .friend.left{left:8px}.track .friend.rightf{right:8px}
+.track .trackcap{position:absolute;top:8px;left:0;right:0;text-align:center;font-size:19px;font-weight:bold;color:#5b3a8e}
+.hidden{display:none!important}</style></head>
+<body><div class="wrap"><div class="top"><img class="ulla" src="bilder/scene-ulla-close.png" alt="Ulla"><div class="bubble" id="bubble">Wheels that roll. Tap a picture.</div><div class="ring"><i>N1</i></div></div>
+<div class="stage"><div class="stagecard"><img class="photo" src="bilder/momo.jpg" alt=""><span>Momo</span></div><div class="stagecard"><img src="motiv/cart.svg" alt=""><span>our cart</span></div></div>
+<div class="chips"><div class="chip"></div><div class="chip"></div><div class="chip"></div><div class="chip"></div><div class="chip"></div><div class="chip"></div><div class="chip"></div><div class="chip"></div></div><div class="grid"><button class="tile" data-v="v26877" data-t="wheel." data-cv="v26878" data-ct="A wheel is round. It can roll."><img src="motiv/wheel.svg" alt=""><span>wheel</span></button><button class="tile" data-v="v26879" data-t="cart." data-cv="v26880" data-ct="Our cart is a cardboard box on wheels."><img src="motiv/cart.svg" alt=""><span>cart</span></button><button class="tile" data-v="v26881" data-t="box." data-cv="v26882" data-ct="The box carries the load."><img src="motiv/box-cardboard.svg" alt=""><span>box</span></button><button class="tile" data-v="v26883" data-t="push." data-cv="v26884" data-ct="We push the cart slowly and gently."><img src="motiv/push-cart.svg" alt=""><span>push</span></button><button class="tile" data-v="v26885" data-t="roll." data-cv="v26886" data-ct="The cart rolls on the floor."><img src="motiv/roll-cart.svg" alt=""><span>roll</span></button><button class="tile" data-v="v26887" data-t="carry." data-cv="v26888" data-ct="The cart can carry a cushion."><img src="motiv/carry-cart.svg" alt=""><span>carry</span></button><button class="tile" data-v="v26889" data-t="soft." data-cv="v26890" data-ct="The load is soft."><img src="motiv/cushion.svg" alt=""><span>soft</span></button><button class="tile" data-v="v26891" data-t="floor." data-cv="v26892" data-ct="The floor is flat and smooth."><img src="motiv/floor-flat.svg" alt=""><span>floor</span></button></div></div><script>(function(){
+var bubble=document.getElementById('bubble');
+var sayToken=0,ready=false,busy=false;
+function say(slug,text){if(!slug)return;sayToken++;bubble.textContent=text;bubble.classList.remove('pulse');void bubble.offsetWidth;bubble.classList.add('pulse');try{var a=new Audio('rost/'+slug+'.mp3');var p=a.play();if(p&&p.catch){p.catch(function(){});}}catch(e){}}
+function playSound(slug){if(!slug)return;try{var a=new Audio('rost/'+slug+'.mp3');var p=a.play();if(p&&p.catch){p.catch(function(){});}}catch(e){}}
+function sayLater(slug,text,ms){var tk=sayToken;setTimeout(function(){if(tk===sayToken)say(slug,text);},ms);}
+function soundLater(slug,ms){setTimeout(function(){playSound(slug);},ms);}
+function tw(t){t.classList.remove('twinkle');void t.offsetWidth;t.classList.add('twinkle');setTimeout(function(){t.classList.remove('twinkle');},950);}
+function lock(ms){busy=true;setTimeout(function(){busy=false;},ms);}
+setTimeout(function(){ready=true;document.body.setAttribute('data-ready','1');},1000);
+var LADDER=[["v26873", "Good trying, friend. Listen again."], ["v26874", "Watch me. Like this."], ["v26875", "Let's do it together."]];
+function ladderSay(w){var L=LADDER[Math.min(w,3)-1];say(L[0],L[1]);}
+var CLOSE=["v26893", "A box, four wheels, a rolling cart!"];
+var tiles=Array.prototype.slice.call(document.querySelectorAll('.tile'));
+var chipEls=Array.prototype.slice.call(document.querySelectorAll('.chip'));
+var doneCount=0,closed=false;
+tiles.forEach(function(t){t.addEventListener('click',function(){tw(t);if(!ready||busy)return;
+ var ljud=t.getAttribute('data-ljud'),v=t.getAttribute('data-v'),txt=t.getAttribute('data-t');
+ var cv=t.getAttribute('data-cv'),ct=t.getAttribute('data-ct');
+ if(ljud&&t.getAttribute('data-order')==='sound-first'){lock(2100);t.classList.add('shaking');
+   setTimeout(function(){t.classList.remove('shaking');},1150);playSound(ljud);sayLater(v,txt,1200);}
+ else{lock(cv?2100:(ljud?1700:1000));say(v,txt);if(cv)sayLater(cv,ct,1150);if(ljud)soundLater(ljud,cv?2300:900);}
+ if(!t.classList.contains('done')){t.classList.add('done');
+   if(chipEls[doneCount])chipEls[doneCount].classList.add('done');doneCount++;
+   if(doneCount>=tiles.length&&!closed){closed=true;
+     setTimeout(function(){say(CLOSE[0],CLOSE[1]);},2400);}}
+});});
+
+say("v26876","Wheels that roll. Tap a picture.");
+})();</script></body></html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Star Evening — Meet — Bamba School</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Verdana,Arial,sans-serif;min-height:100vh;color:#4a2c6d;background:linear-gradient(180deg,#2b4c9b 0,#5b84c9 30%,#a8c8ec 55%,#ffe8c2 100%)}
+.wrap{max-width:800px;margin:0 auto;padding:14px 14px 36px}.top{display:flex;align-items:center;gap:12px}
+.ulla{width:104px;height:104px;object-fit:cover;object-position:76% 35%;border-radius:50%;border:5px solid #fff;box-shadow:0 6px 18px rgba(30,30,90,.35);flex:0 0 auto;background:#fff}
+.bubble{background:#fff;border-radius:26px;padding:16px 18px;font-size:clamp(19px,5vw,29px);font-weight:bold;line-height:1.25;box-shadow:0 6px 18px rgba(30,30,90,.25);min-height:76px;display:flex;align-items:center;flex:1}
+.ring{width:58px;height:58px;border-radius:50%;flex:0 0 auto;background:conic-gradient(#ff6b6b,#ffa94d,#ffd93d,#51cf66,#4dabf7,#9775fa,#ff6b6b);display:flex;align-items:center;justify-content:center}
+.ring i{width:42px;height:42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:bold;color:#5b3a8e}
+.stage{display:flex;justify-content:center;margin-top:16px;gap:12px;flex-wrap:wrap}.stagecard{background:rgba(255,255,255,.92);border:5px solid #fff;border-radius:30px;padding:8px 20px;text-align:center}
+.stagecard img{height:118px;max-width:220px;object-fit:contain}.stagecard img.photo{border-radius:24px;width:150px;object-fit:cover}
+.stagecard span{display:block;font-size:19px;font-weight:bold;color:#5b3a8e}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:20px}
+.tile{border:5px solid #fff;background:#fff;border-radius:30px;padding:14px 8px 10px;cursor:pointer;box-shadow:0 8px 20px rgba(30,30,90,.28);text-align:center;transition:transform .25s,opacity .4s;font-family:inherit;min-height:156px}
+.tile img{width:100%;height:118px;object-fit:contain;pointer-events:none}.tile img.photo{border-radius:24px;width:118px;object-fit:cover}
+.tile span{display:block;font-size:20px;font-weight:bold;color:#5b3a8e;margin-top:6px}
+.tile:active{transform:scale(.96)}.tile.dim{opacity:.35}.tile.glow{outline:7px solid #ffd93d;animation:bounce .7s infinite alternate}
+.tile.done{outline:7px solid #51cf66;background:#eaffef}.tile.twinkle img{animation:twinkle .9s ease}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+@keyframes twinkle{0%{transform:scale(1)}40%{transform:scale(1.18) rotate(4deg)}100%{transform:scale(1)}}
+.chips{display:flex;gap:10px;justify-content:center;margin-top:16px}.chip{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.55);border:4px dashed #fff}
+.chip.done{background:#51cf66;border-style:solid}</style></head>
+<body data-mode="free" data-iv="v20376" data-it="Welcome to our star evening on the yard!"><div class="wrap"><div class="top"><img class="ulla" src="bilder/scene-ulla-close.png" alt="Ulla"><div class="bubble" id="bubble">Welcome to our star evening on the yard!</div><div class="ring"><i>N1</i></div></div>
+<div class="stage"><div class="stagecard"><img class="photo" src="bilder/toto.jpg" alt=""><span>Toto and Ulla</span></div><div class="stagecard"><img class="" src="motiv/sky.svg" alt=""><span>the evening sky</span></div></div><div class="grid"><button class="tile" data-v="v20377" data-t="evening."><img class="" src="motiv/evening.svg" alt=""><span>evening</span></button><button class="tile" data-v="v20378" data-t="star."><img class="" src="motiv/star.svg" alt=""><span>star</span></button><button class="tile" data-v="v20379" data-t="moon."><img class="" src="motiv/moon.svg" alt=""><span>moon</span></button><button class="tile" data-v="v20380" data-t="sky."><img class="" src="motiv/sky.svg" alt=""><span>sky</span></button><button class="tile" data-v="v20381" data-t="blanket."><img class="" src="motiv/blanket.svg" alt=""><span>blanket</span></button><button class="tile" data-v="v20382" data-t="lie down."><img class="" src="motiv/lie-down.svg" alt=""><span>lie down</span></button><button class="tile" data-v="v20383" data-t="look up."><img class="" src="motiv/look-up.svg" alt=""><span>look up</span></button><button class="tile" data-v="v20384" data-t="quiet."><img class="" src="motiv/quiet.svg" alt=""><span>quiet</span></button></div></div><script>(function(){
+var bubble=document.getElementById('bubble');
+var tiles=Array.prototype.slice.call(document.querySelectorAll('.tile'));
+var chips=Array.prototype.slice.call(document.querySelectorAll('.chip'));
+var mode=document.body.getAttribute('data-mode');
+var order=(document.body.getAttribute('data-order')||'').split(',').filter(function(x){return x!=='';}).map(Number);
+var step=0,wrong=0;
+function say(slug,text){if(!slug)return;bubble.textContent=text;try{var a=new Audio('rost/'+slug+'.mp3');var p=a.play();if(p&&p.catch){p.catch(function(){});}}catch(e){}}
+function chain(t){var cv=t.getAttribute('data-cv');if(cv){setTimeout(function(){say(cv,t.getAttribute('data-ct'));},1100);}}
+function markDone(idx){tiles[idx].classList.add('done');tiles[idx].classList.remove('glow');if(chips[step]){chips[step].classList.add('done');}}
+function finish(){var fv=document.body.getAttribute('data-fv');if(fv){setTimeout(function(){say(fv,document.body.getAttribute('data-ft'));},1200);}}
+function advance(idx){markDone(idx);step++;wrong=0;if(step>=order.length){finish();}}
+tiles.forEach(function(t,idx){t.addEventListener('click',function(){
+  t.classList.remove('dim');t.classList.add('twinkle');setTimeout(function(){t.classList.remove('twinkle');},950);
+  if(mode==='free'){say(t.getAttribute('data-v'),t.getAttribute('data-t'));chain(t);return;}
+  if(step>=order.length){say(t.getAttribute('data-v'),t.getAttribute('data-t'));chain(t);return;}
+  if(idx===order[step]){say(t.getAttribute('data-v'),t.getAttribute('data-t'));chain(t);advance(idx);return;}
+  wrong++;
+  if(wrong===1){t.classList.add('dim');say(document.body.getAttribute('data-l1v'),document.body.getAttribute('data-l1t'));}
+  else if(wrong===2){tiles[order[step]].classList.add('glow');say(document.body.getAttribute('data-l2v'),document.body.getAttribute('data-l2t'));}
+  else{say(document.body.getAttribute('data-l3v'),document.body.getAttribute('data-l3t'));var target=order[step];setTimeout(function(){tiles[target].classList.remove('dim');advance(target);},900);}
+});});
+say(document.body.getAttribute('data-iv'),document.body.getAttribute('data-it'));
+})();</script></body></html>

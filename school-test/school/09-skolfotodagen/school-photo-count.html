@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Count the Friends</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Verdana,Geneva,sans-serif;background:linear-gradient(180deg,#fff7e8,#e8f6ff);color:#5c3d1e;min-height:100vh}
+main{max-width:640px;margin:0 auto;padding:14px 14px 28px}
+h1{font-size:26px;text-align:center;margin:8px 0 10px;color:#704214}
+.bubble{background:#fff;border:3px solid #ffe3b3;border-radius:22px;padding:12px 16px;font-size:19px;line-height:1.35;text-align:center;min-height:56px;box-shadow:0 3px 10px rgba(120,80,20,.12);margin-bottom:12px}
+.photo{background:#fff;border:6px solid #fff;border-radius:18px;box-shadow:0 6px 22px rgba(120,80,20,.22),inset 0 0 0 3px #ffe3b3;padding:12px 12px 20px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tile{border:4px solid #ffe8cc;background:#fffaf2;border-radius:20px;padding:6px;cursor:pointer;font:inherit;color:#5c3d1e;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:transform .18s,opacity .3s,border-color .18s}
+.tile img{width:100%;max-width:110px;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block}
+.tile .cap{font-size:16px;font-weight:bold}
+.tile:active{transform:scale(.96)}
+.tile:focus-visible{outline:4px solid #74c0fc;outline-offset:2px}
+.tile.glow{border-color:#ffd43b;box-shadow:0 0 0 5px #fff3bf,0 0 22px #ffe066;transform:scale(1.05)}
+.tile.ring{border-color:#8ce99a;box-shadow:0 0 0 4px #d3f9d8}
+.tile.dim{opacity:.38}
+.tile .badge{position:absolute;top:-8px;right:-8px;background:#51cf66;color:#fff;border:3px solid #fff;border-radius:50%;width:34px;height:34px;font-size:17px;font-weight:bold;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.rel{position:relative}
+.row{display:flex;gap:12px;justify-content:center;align-items:stretch;margin-top:14px;flex-wrap:wrap}
+.row .tile{flex:1 1 110px;max-width:170px;min-height:118px}
+.ullaRow{display:flex;gap:12px;margin-top:14px}
+.ullaRow .tile{flex:1;min-height:132px}
+.ullaRow .tile img{max-width:150px}
+.words{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.words .tile{flex:1 1 84px;max-width:118px;min-height:104px}
+.words .tile img{max-width:72px;aspect-ratio:1;object-fit:contain}
+.num{font-size:54px;font-weight:bold;color:#1971c2;line-height:1}
+.hidden{display:none!important}
+.nextRow{display:flex;justify-content:center;margin-top:16px}
+.nextRow .tile{width:104px;height:104px;border-radius:50%;background:#ebfbee}
+.nextRow .tile img{max-width:78px;object-fit:contain}
+a.tile{text-decoration:none}
+.bookPage{background:#fffdf6;border:4px solid #ffd8a8;border-radius:14px;padding:14px;box-shadow:0 6px 20px rgba(120,80,20,.18)}
+.bookPage .grid{grid-template-columns:repeat(5,1fr);gap:7px}
+.bookPage .tile{min-height:64px;padding:3px;border-width:3px;border-radius:14px}
+.bookPage .tile .cap{font-size:12px}
+@media(max-width:420px){.grid{gap:7px}.tile{min-height:76px}.tile .cap{font-size:13px}h1{font-size:22px}.bubble{font-size:17px}}
+</style></head>
+<body><main><h1>Count the Friends</h1>
+<div class="bubble" id="bubble" aria-live="polite"></div>
+
+<div class="photo" id="photo"><div class="grid" id="grid"></div></div>
+<div class="ullaRow"><button type="button" class="tile" id="ulla" aria-label="Ulla"><img src="bilder/scene-ulla-close.png" alt="Ulla" style="object-position:92% 50%"><span class="cap">Ulla</span></button></div>
+<div class="row hidden" id="choices"></div>
+<div class="words"><button type="button" class="tile word" data-word="friend" aria-label="friend"><img src="motiv/foto-van.svg" alt=""><span class="cap">friend</span></button><button type="button" class="tile word" data-word="count" aria-label="count"><img src="motiv/foto-rakna.svg" alt=""><span class="cap">count</span></button><button type="button" class="tile word" data-word="all" aria-label="all"><img src="motiv/foto-alla.svg" alt=""><span class="cap">all</span></button></div>
+<div class="nextRow"><button type="button" class="tile hidden" id="next" aria-label="Next"><img src="motiv/foto-nasta.svg" alt=""></button>
+<a class="tile hidden" id="nextPage" href="school-photo-missing.html" aria-label="Next page"><img src="motiv/foto-nasta.svg" alt=""></a></div>
+</main><script>
+var voiceLog=[];window.voiceLog=voiceLog;
+function say(slug,text){document.getElementById('bubble').textContent=text;voiceLog.push(slug);
+ try{var a=new Audio('rost/'+slug+'.mp3');var p=a.play();if(p&&p.catch)p.catch(function(){});}catch(e){}}
+function glow(el){el.classList.add('glow');setTimeout(function(){el.classList.remove('glow');},1400);}
+var NAMES={"bamba": ["v13773", "Bamba"], "bibo": ["v13774", "Bibo"], "zini": ["v13775", "Zini"], "momo": ["v13776", "Momo"], "fifi": ["v13777", "Fifi"], "didi": ["v13778", "Didi"], "toto": ["v13779", "Toto"], "leo": ["v13780", "Leo"], "gigi": ["v13781", "Gigi"], "kiki": ["v13782", "Kiki"], "lili": ["v13783", "Lili"], "nino": ["v13784", "Nino"], "mimi": ["v13785", "Mimi"]};
+
+var NUM={"1": ["v13798", "one"], "2": ["v13799", "two"], "3": ["v13800", "three"], "4": ["v13801", "four"], "5": ["v13802", "five"], "6": ["v13803", "six"], "7": ["v13804", "seven"], "8": ["v13805", "eight"], "9": ["v13806", "nine"], "10": ["v13807", "ten"], "11": ["v13808", "eleven"], "12": ["v13809", "twelve"], "13": ["v13810", "thirteen"]};
+var ROUNDS=[{"figs": ["bamba", "zini", "didi", "leo"], "choices": [5, 4, 3]}, {"figs": ["momo", "fifi", "toto", "gigi", "kiki"], "choices": [5, 6, 4]}, {"figs": ["bibo", "lili", "nino", "mimi", "bamba", "fifi"], "choices": [7, 5, 6]}, {"figs": ["bamba", "bibo", "zini", "momo", "fifi", "didi", "toto"], "choices": [6, 8, 7]}, {"figs": ["leo", "gigi", "kiki", "lili", "nino", "mimi", "bamba", "toto"], "choices": [9, 8, 7]}, {"figs": ["bamba", "bibo", "zini", "momo", "fifi", "didi", "toto", "leo", "gigi", "kiki", "lili", "nino", "mimi"], "choices": [12, 14, 13]}];
+var PRAISE={"4": ["v13818", "Yes! Four friends together."], "5": ["v13819", "Yes! Five friends together."], "6": ["v13820", "Yes! Six friends together."], "7": ["v13821", "Yes! Seven friends together."], "8": ["v13822", "Yes! Eight friends together."]};
+PRAISE['13']=['v13823','Yes! Thirteen friends, all together!'];
+var round=0,phase='model',counted=0,steps=0,modelBusy=false;
+var grid=document.getElementById('grid'),choices=document.getElementById('choices'),nextBtn=document.getElementById('next');
+function figBtn(x){var b=document.createElement('button');b.type='button';b.className='tile fig rel';b.dataset.fig=x;
+ b.setAttribute('aria-label',''+x);b.innerHTML='<img src="bilder/'+x+'.jpg" alt=""><span class="cap">'+x.charAt(0).toUpperCase()+x.slice(1)+'</span>';return b;}
+function startRound(){
+ phase='model';counted=0;steps=0;modelBusy=false;grid.innerHTML='';choices.innerHTML='';choices.classList.add('hidden');
+ nextBtn.classList.add('hidden');
+ ROUNDS[round].figs.forEach(function(x){var b=figBtn(x);b.addEventListener('click',function(){tapFig(b);});grid.appendChild(b);});
+ document.getElementById('bubble').textContent='How many friends are in the photo?';
+ document.getElementById('ulla').classList.add('glow');
+}
+function tapFig(b){
+ if(phase==='model'){say('v13840','Tap Ulla. Watch me count first.');return;}
+ if(phase!=='count')return;
+ if(b.classList.contains('ring')){say('v13841','Tap each friend one time.');return;}
+ counted++;b.classList.add('ring');
+ var badge=document.createElement('span');badge.className='badge';badge.textContent=counted;b.appendChild(badge);
+ var d=NUM[String(counted)];say(d[0],d[1]);
+ if(counted===ROUNDS[round].figs.length){phase='choose';setTimeout(showChoices,800);}
+}
+function showChoices(){
+ choices.innerHTML='';choices.classList.remove('hidden');
+ say('v13815','How many friends are in the photo?');
+ ROUNDS[round].choices.forEach(function(n){
+  var b=document.createElement('button');b.type='button';b.className='tile choice';b.dataset.n=n;
+  b.setAttribute('aria-label',NUM[String(n)]?NUM[String(n)][1]:String(n));
+  b.innerHTML='<span class="num">'+n+'</span>';b.addEventListener('click',function(){choose(b,n);});choices.appendChild(b);});
+}
+function choose(b,n){
+ if(phase!=='choose')return;
+ var right=ROUNDS[round].figs.length;
+ if(n===right){phase='done';b.classList.add('glow');
+   choices.querySelectorAll('.choice').forEach(function(c){if(c!==b)c.classList.add('dim');});
+   var d=PRAISE[String(right)];say(d[0],d[1]);
+   if(round<ROUNDS.length-1)nextBtn.classList.remove('hidden');
+   else document.getElementById('nextPage').classList.remove('hidden');
+ }else{steps++;b.classList.add('dim');
+   if(steps===1){say('v13815','How many friends are in the photo?');}
+   else{choices.querySelectorAll('.choice').forEach(function(c){if(Number(c.dataset.n)===right)c.classList.add('glow');});
+     say('v13839','Look. I will show you. Let\'s do it together.');}
+ }
+}
+document.getElementById('ulla').addEventListener('click',function(){
+ if(phase!=='model'||modelBusy)return;modelBusy=true;this.classList.remove('glow');
+ say('v13816','Watch and listen. I will count first.');
+ var tiles=Array.prototype.slice.call(grid.querySelectorAll('.fig'));
+ setTimeout(function(){
+  tiles.forEach(function(t,i){setTimeout(function(){t.classList.add('glow');
+    var d=NUM[String(i+1)];say(d[0],d[1]);
+    setTimeout(function(){t.classList.remove('glow');},560);
+    if(i===tiles.length-1)setTimeout(function(){phase='count';modelBusy=false;
+      say('v13817','Now you count. Tap each friend.');},700);
+  },i*650);});
+ },1500);
+});
+nextBtn.addEventListener('click',function(){round++;startRound();});
+startRound();
+
+var WORDS={"photo": ["v13786", "photo"], "class": ["v13787", "class"], "friend": ["v13788", "friend"], "count": ["v13789", "count"], "missing": ["v13790", "missing"], "all": ["v13791", "all"], "smile": ["v13792", "smile"], "camera": ["v13793", "camera"], "book": ["v13794", "book"], "page": ["v13795", "page"], "name": ["v13796", "name"], "together": ["v13797", "together"]};
+document.querySelectorAll('.word').forEach(function(t){t.addEventListener('click',function(){var d=WORDS[t.dataset.word];say(d[0],d[1]);glow(t);});});
+
+</script></body></html>

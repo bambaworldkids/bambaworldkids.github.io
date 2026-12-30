@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our Class Photo</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Verdana,Geneva,sans-serif;background:linear-gradient(180deg,#fff7e8,#e8f6ff);color:#5c3d1e;min-height:100vh}
+main{max-width:640px;margin:0 auto;padding:14px 14px 28px}
+h1{font-size:26px;text-align:center;margin:8px 0 10px;color:#704214}
+.bubble{background:#fff;border:3px solid #ffe3b3;border-radius:22px;padding:12px 16px;font-size:19px;line-height:1.35;text-align:center;min-height:56px;box-shadow:0 3px 10px rgba(120,80,20,.12);margin-bottom:12px}
+.photo{background:#fff;border:6px solid #fff;border-radius:18px;box-shadow:0 6px 22px rgba(120,80,20,.22),inset 0 0 0 3px #ffe3b3;padding:12px 12px 20px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tile{border:4px solid #ffe8cc;background:#fffaf2;border-radius:20px;padding:6px;cursor:pointer;font:inherit;color:#5c3d1e;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:transform .18s,opacity .3s,border-color .18s}
+.tile img{width:100%;max-width:110px;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block}
+.tile .cap{font-size:16px;font-weight:bold}
+.tile:active{transform:scale(.96)}
+.tile:focus-visible{outline:4px solid #74c0fc;outline-offset:2px}
+.tile.glow{border-color:#ffd43b;box-shadow:0 0 0 5px #fff3bf,0 0 22px #ffe066;transform:scale(1.05)}
+.tile.ring{border-color:#8ce99a;box-shadow:0 0 0 4px #d3f9d8}
+.tile.dim{opacity:.38}
+.tile .badge{position:absolute;top:-8px;right:-8px;background:#51cf66;color:#fff;border:3px solid #fff;border-radius:50%;width:34px;height:34px;font-size:17px;font-weight:bold;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.rel{position:relative}
+.row{display:flex;gap:12px;justify-content:center;align-items:stretch;margin-top:14px;flex-wrap:wrap}
+.row .tile{flex:1 1 110px;max-width:170px;min-height:118px}
+.ullaRow{display:flex;gap:12px;margin-top:14px}
+.ullaRow .tile{flex:1;min-height:132px}
+.ullaRow .tile img{max-width:150px}
+.words{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.words .tile{flex:1 1 84px;max-width:118px;min-height:104px}
+.words .tile img{max-width:72px;aspect-ratio:1;object-fit:contain}
+.num{font-size:54px;font-weight:bold;color:#1971c2;line-height:1}
+.hidden{display:none!important}
+.nextRow{display:flex;justify-content:center;margin-top:16px}
+.nextRow .tile{width:104px;height:104px;border-radius:50%;background:#ebfbee}
+.nextRow .tile img{max-width:78px;object-fit:contain}
+a.tile{text-decoration:none}
+.bookPage{background:#fffdf6;border:4px solid #ffd8a8;border-radius:14px;padding:14px;box-shadow:0 6px 20px rgba(120,80,20,.18)}
+.bookPage .grid{grid-template-columns:repeat(5,1fr);gap:7px}
+.bookPage .tile{min-height:64px;padding:3px;border-width:3px;border-radius:14px}
+.bookPage .tile .cap{font-size:12px}
+@media(max-width:420px){.grid{gap:7px}.tile{min-height:76px}.tile .cap{font-size:13px}h1{font-size:22px}.bubble{font-size:17px}}
+</style></head>
+<body><main><h1>Our Class Photo</h1>
+<div class="bubble" id="bubble" aria-live="polite"></div>
+
+<div class="photo" id="photo"><div class="grid"><button type="button" class="tile fig rel" data-fig="bamba"  aria-label="Bamba"><img src="bilder/bamba.jpg" alt="Bamba"><span class="cap">Bamba</span></button><button type="button" class="tile fig rel" data-fig="bibo"  aria-label="Bibo"><img src="bilder/bibo.jpg" alt="Bibo"><span class="cap">Bibo</span></button><button type="button" class="tile fig rel" data-fig="zini"  aria-label="Zini"><img src="bilder/zini.jpg" alt="Zini"><span class="cap">Zini</span></button><button type="button" class="tile fig rel" data-fig="momo"  aria-label="Momo"><img src="bilder/momo.jpg" alt="Momo"><span class="cap">Momo</span></button><button type="button" class="tile fig rel" data-fig="fifi"  aria-label="Fifi"><img src="bilder/fifi.jpg" alt="Fifi"><span class="cap">Fifi</span></button><button type="button" class="tile fig rel" data-fig="didi"  aria-label="Didi"><img src="bilder/didi.jpg" alt="Didi"><span class="cap">Didi</span></button><button type="button" class="tile fig rel" data-fig="toto"  aria-label="Toto"><img src="bilder/toto.jpg" alt="Toto"><span class="cap">Toto</span></button><button type="button" class="tile fig rel" data-fig="leo"  aria-label="Leo"><img src="bilder/leo.jpg" alt="Leo"><span class="cap">Leo</span></button><button type="button" class="tile fig rel" data-fig="gigi"  aria-label="Gigi"><img src="bilder/gigi.jpg" alt="Gigi"><span class="cap">Gigi</span></button><button type="button" class="tile fig rel" data-fig="kiki"  aria-label="Kiki"><img src="bilder/kiki.jpg" alt="Kiki"><span class="cap">Kiki</span></button><button type="button" class="tile fig rel" data-fig="lili"  aria-label="Lili"><img src="bilder/lili.jpg" alt="Lili"><span class="cap">Lili</span></button><button type="button" class="tile fig rel" data-fig="nino"  aria-label="Nino"><img src="bilder/nino.jpg" alt="Nino"><span class="cap">Nino</span></button><button type="button" class="tile fig rel" data-fig="mimi"  aria-label="Mimi"><img src="bilder/mimi.jpg" alt="Mimi"><span class="cap">Mimi</span></button></div></div>
+<div class="ullaRow"><button type="button" class="tile" id="ulla" aria-label="Ulla"><img src="bilder/scene-ulla-close.png" alt="Ulla" style="object-position:92% 50%"><span class="cap">Ulla</span></button>
+<button type="button" class="tile" id="camera" aria-label="camera"><img src="motiv/foto-kamera.svg" alt="" style="object-fit:contain"><span class="cap">camera</span></button></div>
+<div class="words"><button type="button" class="tile word" data-word="photo" aria-label="photo"><img src="motiv/foto-foto.svg" alt=""><span class="cap">photo</span></button><button type="button" class="tile word" data-word="class" aria-label="class"><img src="motiv/foto-klass.svg" alt=""><span class="cap">class</span></button><button type="button" class="tile word" data-word="name" aria-label="name"><img src="motiv/foto-namn.svg" alt=""><span class="cap">name</span></button><button type="button" class="tile word" data-word="smile" aria-label="smile"><img src="motiv/foto-leende.svg" alt=""><span class="cap">smile</span></button><button type="button" class="tile word" data-word="camera" aria-label="camera"><img src="motiv/foto-kamera.svg" alt=""><span class="cap">camera</span></button><button type="button" class="tile word" data-word="together" aria-label="together"><img src="motiv/foto-tillsammans.svg" alt=""><span class="cap">together</span></button></div>
+<div class="nextRow"><a class="tile" href="school-photo-count.html" aria-label="Next page"><img src="motiv/foto-nasta.svg" alt=""></a></div>
+</main><script>
+var voiceLog=[];window.voiceLog=voiceLog;
+function say(slug,text){document.getElementById('bubble').textContent=text;voiceLog.push(slug);
+ try{var a=new Audio('rost/'+slug+'.mp3');var p=a.play();if(p&&p.catch)p.catch(function(){});}catch(e){}}
+function glow(el){el.classList.add('glow');setTimeout(function(){el.classList.remove('glow');},1400);}
+var NAMES={"bamba": ["v13773", "Bamba"], "bibo": ["v13774", "Bibo"], "zini": ["v13775", "Zini"], "momo": ["v13776", "Momo"], "fifi": ["v13777", "Fifi"], "didi": ["v13778", "Didi"], "toto": ["v13779", "Toto"], "leo": ["v13780", "Leo"], "gigi": ["v13781", "Gigi"], "kiki": ["v13782", "Kiki"], "lili": ["v13783", "Lili"], "nino": ["v13784", "Nino"], "mimi": ["v13785", "Mimi"]};
+
+var seen={},done=false;
+document.getElementById('bubble').textContent="Hello, friends! This is our class photo.";
+var ullaTaps=0;
+document.getElementById('ulla').addEventListener('click',function(){ullaTaps++;
+ if(ullaTaps===1)say('v13812','Hello, friends! This is our class photo.');
+ else if(ullaTaps===3)say('v13813','Tap a friend. Hear the name.');
+ else say('v13811','Say cheese, friends!');
+ glow(this);});
+document.getElementById('camera').addEventListener('click',function(){say('v13793','camera');glow(this);});
+document.querySelectorAll('.fig').forEach(function(t){t.addEventListener('click',function(){
+ var d=NAMES[t.dataset.fig];say(d[0],d[1]);glow(t);seen[t.dataset.fig]=1;
+ if(!done&&Object.keys(seen).length===13){done=true;
+   setTimeout(function(){say('v13814','Smile! We are all together in the photo.');
+   document.querySelectorAll('.fig').forEach(function(f){f.classList.add('ring');});},900);}
+});});
+
+var WORDS={"photo": ["v13786", "photo"], "class": ["v13787", "class"], "friend": ["v13788", "friend"], "count": ["v13789", "count"], "missing": ["v13790", "missing"], "all": ["v13791", "all"], "smile": ["v13792", "smile"], "camera": ["v13793", "camera"], "book": ["v13794", "book"], "page": ["v13795", "page"], "name": ["v13796", "name"], "together": ["v13797", "together"]};
+document.querySelectorAll('.word').forEach(function(t){t.addEventListener('click',function(){var d=WORDS[t.dataset.word];say(d[0],d[1]);glow(t);});});
+
+</script></body></html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who Is Missing?</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Verdana,Geneva,sans-serif;background:linear-gradient(180deg,#fff7e8,#e8f6ff);color:#5c3d1e;min-height:100vh}
+main{max-width:640px;margin:0 auto;padding:14px 14px 28px}
+h1{font-size:26px;text-align:center;margin:8px 0 10px;color:#704214}
+.bubble{background:#fff;border:3px solid #ffe3b3;border-radius:22px;padding:12px 16px;font-size:19px;line-height:1.35;text-align:center;min-height:56px;box-shadow:0 3px 10px rgba(120,80,20,.12);margin-bottom:12px}
+.photo{background:#fff;border:6px solid #fff;border-radius:18px;box-shadow:0 6px 22px rgba(120,80,20,.22),inset 0 0 0 3px #ffe3b3;padding:12px 12px 20px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tile{border:4px solid #ffe8cc;background:#fffaf2;border-radius:20px;padding:6px;cursor:pointer;font:inherit;color:#5c3d1e;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:transform .18s,opacity .3s,border-color .18s}
+.tile img{width:100%;max-width:110px;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block}
+.tile .cap{font-size:16px;font-weight:bold}
+.tile:active{transform:scale(.96)}
+.tile:focus-visible{outline:4px solid #74c0fc;outline-offset:2px}
+.tile.glow{border-color:#ffd43b;box-shadow:0 0 0 5px #fff3bf,0 0 22px #ffe066;transform:scale(1.05)}
+.tile.ring{border-color:#8ce99a;box-shadow:0 0 0 4px #d3f9d8}
+.tile.dim{opacity:.38}
+.tile .badge{position:absolute;top:-8px;right:-8px;background:#51cf66;color:#fff;border:3px solid #fff;border-radius:50%;width:34px;height:34px;font-size:17px;font-weight:bold;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.rel{position:relative}
+.row{display:flex;gap:12px;justify-content:center;align-items:stretch;margin-top:14px;flex-wrap:wrap}
+.row .tile{flex:1 1 110px;max-width:170px;min-height:118px}
+.ullaRow{display:flex;gap:12px;margin-top:14px}
+.ullaRow .tile{flex:1;min-height:132px}
+.ullaRow .tile img{max-width:150px}
+.words{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.words .tile{flex:1 1 84px;max-width:118px;min-height:104px}
+.words .tile img{max-width:72px;aspect-ratio:1;object-fit:contain}
+.num{font-size:54px;font-weight:bold;color:#1971c2;line-height:1}
+.hidden{display:none!important}
+.nextRow{display:flex;justify-content:center;margin-top:16px}
+.nextRow .tile{width:104px;height:104px;border-radius:50%;background:#ebfbee}
+.nextRow .tile img{max-width:78px;object-fit:contain}
+a.tile{text-decoration:none}
+.bookPage{background:#fffdf6;border:4px solid #ffd8a8;border-radius:14px;padding:14px;box-shadow:0 6px 20px rgba(120,80,20,.18)}
+.bookPage .grid{grid-template-columns:repeat(5,1fr);gap:7px}
+.bookPage .tile{min-height:64px;padding:3px;border-width:3px;border-radius:14px}
+.bookPage .tile .cap{font-size:12px}
+@media(max-width:420px){.grid{gap:7px}.tile{min-height:76px}.tile .cap{font-size:13px}h1{font-size:22px}.bubble{font-size:17px}}
+</style></head>
+<body><main><h1>Who Is Missing?</h1>
+<div class="bubble" id="bubble" aria-live="polite"></div>
+
+<div class="photo"><div class="grid" id="grid"></div></div>
+<div class="ullaRow"><button type="button" class="tile" id="ulla" aria-label="Ulla"><img src="bilder/scene-ulla-close.png" alt="Ulla" style="object-position:92% 50%"><span class="cap">Ulla</span></button></div>
+<div class="row" id="choices"></div>
+<div class="words"><button type="button" class="tile word" data-word="missing" aria-label="missing"><img src="motiv/foto-saknas.svg" alt=""><span class="cap">missing</span></button></div>
+<div class="nextRow"><button type="button" class="tile hidden" id="next" aria-label="Next"><img src="motiv/foto-nasta.svg" alt=""></button>
+<a class="tile hidden" id="nextPage" href="school-photo-missions.html" aria-label="Next page"><img src="motiv/foto-nasta.svg" alt=""></a></div>
+</main><script>
+var voiceLog=[];window.voiceLog=voiceLog;
+function say(slug,text){document.getElementById('bubble').textContent=text;voiceLog.push(slug);
+ try{var a=new Audio('rost/'+slug+'.mp3');var p=a.play();if(p&&p.catch)p.catch(function(){});}catch(e){}}
+function glow(el){el.classList.add('glow');setTimeout(function(){el.classList.remove('glow');},1400);}
+var NAMES={"bamba": ["v13773", "Bamba"], "bibo": ["v13774", "Bibo"], "zini": ["v13775", "Zini"], "momo": ["v13776", "Momo"], "fifi": ["v13777", "Fifi"], "didi": ["v13778", "Didi"], "toto": ["v13779", "Toto"], "leo": ["v13780", "Leo"], "gigi": ["v13781", "Gigi"], "kiki": ["v13782", "Kiki"], "lili": ["v13783", "Lili"], "nino": ["v13784", "Nino"], "mimi": ["v13785", "Mimi"]};
+
+var ALL=["bamba", "bibo", "zini", "momo", "fifi", "didi", "toto", "leo", "gigi", "kiki", "lili", "nino", "mimi"];
+var ROUNDS=[{"missing": "nino", "choices": ["mimi", "nino", "leo"]}, {"missing": "fifi", "choices": ["didi", "fifi", "gigi"]}, {"missing": "leo", "choices": ["kiki", "leo", "nino"]}, {"missing": "didi", "choices": ["fifi", "toto", "didi"]}, {"missing": "mimi", "choices": ["nino", "lili", "mimi"]}, {"missing": "bibo", "choices": ["bamba", "bibo", "toto"]}];
+var PRAISE={"nino": ["v13825", "Yes! Nino is here. All together!"], "fifi": ["v13826", "Yes! Fifi is here. All together!"], "leo": ["v13827", "Yes! Leo is here. All together!"], "didi": ["v13828", "Yes! Didi is here. All together!"], "mimi": ["v13829", "Yes! Mimi is here. All together!"], "bibo": ["v13830", "Yes! Bibo is here. All together!"]};
+var round=0,steps=0,done=false;
+var grid=document.getElementById('grid'),choices=document.getElementById('choices'),nextBtn=document.getElementById('next');
+function figBtn(x){var b=document.createElement('button');b.type='button';b.className='tile fig rel';b.dataset.fig=x;
+ b.innerHTML='<img src="bilder/'+x+'.jpg" alt=""><span class="cap">'+NAMES[x][1]+'</span>';
+ b.addEventListener('click',function(){var d=NAMES[x];say(d[0],d[1]);glow(b);});return b;}
+function startRound(){
+ steps=0;done=false;grid.innerHTML='';choices.innerHTML='';nextBtn.classList.add('hidden');
+ var miss=ROUNDS[round].missing;
+ ALL.forEach(function(x){
+  if(x===miss){var e=document.createElement('div');e.className='tile empty';e.id='empty';
+    e.innerHTML='<img src="motiv/foto-saknas.svg" alt="" style="object-fit:contain"><span class="cap">&nbsp;</span>';grid.appendChild(e);}
+  else grid.appendChild(figBtn(x));
+ });
+ ROUNDS[round].choices.forEach(function(x){
+  var b=document.createElement('button');b.type='button';b.className='tile choice rel';b.dataset.fig=x;
+  b.innerHTML='<img src="bilder/'+x+'.jpg" alt=""><span class="cap">'+NAMES[x][1]+'</span>';
+  b.addEventListener('click',function(){choose(b,x);});choices.appendChild(b);});
+ document.getElementById('bubble').textContent='Who is missing from the photo?';
+}
+function choose(b,x){
+ if(done)return;var miss=ROUNDS[round].missing;
+ if(x===miss){done=true;b.classList.add('glow');
+   choices.querySelectorAll('.choice').forEach(function(c){if(c!==b)c.classList.add('dim');});
+   var e=document.getElementById('empty');var f=figBtn(miss);f.classList.add('glow','camein');
+   e.parentNode.replaceChild(f,e);
+   var d=PRAISE[miss];say(d[0],d[1]);
+   if(round<ROUNDS.length-1)nextBtn.classList.remove('hidden');
+   else document.getElementById('nextPage').classList.remove('hidden');
+ }else{steps++;b.classList.add('dim');
+   if(steps===1)say('v13824','Who is missing from the photo?');
+   else{choices.querySelectorAll('.choice').forEach(function(c){if(c.dataset.fig===miss)c.classList.add('glow');});
+     say('v13839','Look. I will show you. Let\'s do it together.');}
+ }
+}
+document.getElementById('ulla').addEventListener('click',function(){say('v13824','Who is missing from the photo?');glow(this);});
+nextBtn.addEventListener('click',function(){round++;startRound();});
+startRound();
+
+var WORDS={"photo": ["v13786", "photo"], "class": ["v13787", "class"], "friend": ["v13788", "friend"], "count": ["v13789", "count"], "missing": ["v13790", "missing"], "all": ["v13791", "all"], "smile": ["v13792", "smile"], "camera": ["v13793", "camera"], "book": ["v13794", "book"], "page": ["v13795", "page"], "name": ["v13796", "name"], "together": ["v13797", "together"]};
+document.querySelectorAll('.word').forEach(function(t){t.addEventListener('click',function(){var d=WORDS[t.dataset.word];say(d[0],d[1]);glow(t);});});
+
+</script></body></html>

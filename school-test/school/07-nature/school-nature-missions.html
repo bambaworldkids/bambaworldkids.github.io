@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nature Missions — Bamba School</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Verdana,Arial,sans-serif;background:linear-gradient(180deg,#bfe8ff,#fff3d6 55%,#ffe3ec);min-height:100vh;color:#4a2c6d}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 30px}.top{display:flex;align-items:center;gap:12px}.ulla{width:104px;height:104px;object-fit:cover;object-position:78% 30%;border-radius:50%;border:5px solid #fff;box-shadow:0 6px 18px rgba(90,50,140,.25);flex:0 0 auto;background:#fff}
+.bubble{background:#fff;border-radius:26px;padding:16px 18px;font-size:clamp(20px,5vw,30px);font-weight:bold;line-height:1.25;box-shadow:0 6px 18px rgba(90,50,140,.16);position:relative;min-height:76px;display:flex;align-items:center}
+.bubble:before{content:"";position:absolute;left:-12px;top:38px;border:7px solid transparent;border-right-color:#fff}
+.hero{width:100%;max-height:240px;object-fit:cover;border-radius:28px;border:5px solid #fff;margin-top:14px;box-shadow:0 8px 22px rgba(90,50,140,.2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin-top:20px}
+.tile{border:5px solid #fff;background:#fff;border-radius:30px;padding:14px 8px 10px;cursor:pointer;box-shadow:0 8px 20px rgba(90,50,140,.18);text-align:center;transition:transform .25s,opacity .4s,filter .4s;font-family:inherit}
+.tile img{width:100%;height:118px;object-fit:contain;pointer-events:none}.tile .char{object-fit:cover;border-radius:22px}
+.tile span{display:block;font-size:21px;font-weight:bold;color:#5b3a8e;margin-top:6px}
+.tile:active{transform:scale(.96)}.tile.dim{opacity:.35;filter:saturate(.4)}.tile.glow{outline:6px solid #ffd93d;animation:bounce .7s infinite alternate}
+.tile.done{outline:6px solid #51cf66;background:#eaffef}.tile.hide{visibility:hidden}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+@keyframes wiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-34px)}}
+@keyframes run{0%{transform:translateX(-14px)}50%{transform:translateX(14px) translateY(-6px)}100%{transform:translateX(-14px)}}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes slide{0%{transform:translate(-16px,-14px)}100%{transform:translate(16px,14px)}}
+@keyframes swing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.anim-wiggle img{animation:wiggle .5s 3}.anim-jump img{animation:jump .55s 3}.anim-run img{animation:run .45s 4}.anim-spin img{animation:spin .8s 2}.anim-slide img{animation:slide .6s 3 alternate}.anim-swing img{animation:swing .6s 4;transform-origin:top center}
+.again{display:block;margin:22px auto 0;border:5px solid #fff;background:#845ef7;border-radius:50%;width:92px;height:92px;cursor:pointer;box-shadow:0 8px 20px rgba(90,50,140,.3)}
+.again img{width:58px;height:58px}.row{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.slot{width:86px;height:86px;border-radius:24px;background:rgba(255,255,255,.65);border:4px dashed #b197fc;display:flex;align-items:center;justify-content:center}
+.slot img{width:72px;height:72px;object-fit:contain}.slot.filled{border-style:solid;border-color:#51cf66;background:#fff}
+.lunchbox{text-align:center;margin-top:16px}.lunchbox img{width:min(300px,70vw);transition:transform .6s}.lunchbox.closed img{transform:scale(.92);filter:brightness(.92)}
+.heart{position:fixed;font-size:0;width:26px;height:26px;pointer-events:none;z-index:9}
+@media(max-width:480px){.ulla{width:82px;height:82px}.grid{grid-template-columns:repeat(2,1fr)}.tile img{height:96px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.chart{margin-top:18px;background:rgba(255,255,255,.75);border:5px solid #fff;border-radius:28px;padding:12px;text-align:center;box-shadow:0 8px 20px rgba(90,50,140,.16)}
+.chart .slot{margin:8px auto 2px;width:118px;height:118px}.chart .slot img{width:100px;height:100px}.chart span{font-size:22px;font-weight:bold;color:#5b3a8e}
+.line span{font-size:19px;line-height:1.3}.tile.lit{outline:6px solid #ffd93d;background:#fff9db}
+</style></head>
+<body><main class="wrap">
+<div class="top"><img class="ulla" src="bilder/scene-ulla-close.png" alt="Ulla the owl teacher"><div class="bubble" id="bubble"></div></div>
+<div class="grid" id="grid"><button class="tile" data-i="0" aria-label="Leaf"><img src="motiv/lov.svg" alt="Leaf"><span>Leaf</span></button><button class="tile" data-i="1" aria-label="Flower"><img src="motiv/blomma.svg" alt="Flower"><span>Flower</span></button><button class="tile" data-i="2" aria-label="Sun"><img src="motiv/sol.svg" alt="Sun"><span>Sun</span></button><button class="tile" data-i="3" aria-label="Egg"><img src="motiv/agg.svg" alt="Egg"><span>Egg</span></button></div><button class="again" id="again" aria-label="Play again"><img src="motiv/pil.svg" alt=""></button>
+</main><script>
+const $=s=>document.querySelector(s);
+function say(slug,text){const b=$('#bubble');if(b)b.textContent=text;try{const a=new Audio('rost/'+slug+'.mp3');a.play().catch(()=>{});}catch(e){}}
+function praise(p){say(p[0],p[1]);}
+function celebrate(el){if(!el)return;el.classList.add('done');}
+function tileHTML(t){return '<img class="'+(t.char?'char':'')+'" src="'+t.img+'" alt="'+t.label+'"><span>'+(t.line||t.label)+'</span>';}
+const SEQ=[{"tiles": [{"label": "Leaf", "img": "motiv/lov.svg", "v": "v9978", "say": "Leaf.", "anim": "swing"}, {"label": "Flower", "img": "motiv/blomma.svg", "v": "v9976", "say": "Flower.", "anim": "wiggle"}, {"label": "Sun", "img": "motiv/sol.svg", "v": "v9986", "say": "Sun.", "anim": "spin"}, {"label": "Egg", "img": "motiv/agg.svg", "v": "v9979", "say": "Egg.", "anim": "wiggle"}], "support": false, "steps": [{"prompt": ["v10008", "Find something green."], "answer": 0, "accept": [0]}, {"prompt": ["v10009", "Find something that grows."], "answer": 1, "accept": [1, 0]}]}, {"tiles": [{"label": "Rain", "img": "motiv/regn.svg", "v": "v9985", "say": "Rain.", "anim": "slide"}, {"label": "Tree", "img": "motiv/natur-trad.svg", "v": "v9977", "say": "Tree.", "anim": "swing"}, {"label": "Chick", "img": "motiv/kyckling.svg", "v": "v9980", "say": "Chick.", "anim": "jump"}, {"label": "Cocoon", "img": "motiv/kokong.svg", "v": "v9983", "say": "Cocoon.", "anim": "swing"}], "support": false, "steps": [{"prompt": ["v10008", "Find something green."], "answer": 1, "accept": [1]}, {"prompt": ["v10009", "Find something that grows."], "answer": 1, "accept": [1, 2]}]}, {"tiles": [{"label": "Sun", "img": "motiv/sol.svg", "v": "v9986", "say": "Sun.", "anim": "spin"}, {"label": "Butterfly", "img": "motiv/fjaril.svg", "v": "v9984", "say": "Butterfly.", "anim": "jump"}, {"label": "Sprout", "img": "motiv/grodd.svg", "v": "v9975", "say": "Sprout.", "anim": "jump"}, {"label": "Hen", "img": "motiv/hona.svg", "v": "v9981", "say": "Hen.", "anim": "wiggle"}], "support": false, "steps": [{"prompt": ["v10008", "Find something green."], "answer": 2, "accept": [2]}, {"prompt": ["v10009", "Find something that grows."], "answer": 2, "accept": [2, 1, 3]}]}];const INTRO=["v10014", "Let's look in the garden."];const PRAISE=["v10010", "Well done, friends!"];const MODEL=["v10011", "Look, friends. Like this."];const TOGETHER=["v10012", "Let's do it together."];
+let r=0,step=0,miss=0,busy=false;
+function cur(){return SEQ[r].steps[step];}
+function accepted(i){const s=cur();if(!s)return false;return (s.accept||[s.answer]).indexOf(i)>=0;}
+function render(){step=0;miss=0;busy=false;const g=$('#grid');g.innerHTML='';
+ SEQ[r].tiles.forEach((t,i)=>{const b=document.createElement('button');b.className='tile'+(t.line?' line':'');b.dataset.i=i;b.setAttribute('aria-label',t.label);
+  b.innerHTML=tileHTML(t);b.onclick=()=>tap(b,i);g.appendChild(b);});
+ promptStep();}
+function promptStep(){miss=0;const s=cur();
+ document.querySelectorAll('.tile').forEach((x,i)=>{x.classList.remove('dim','glow','lit');
+   if(SEQ[r].support&&i===s.answer)x.classList.add('glow');
+   if(SEQ[r].light&&i===s.answer)x.classList.add('lit');});
+ say(s.prompt[0],s.prompt[1]);}
+function nextMission(){r++;if(r>=SEQ.length){praise(PRAISE);r=0;setTimeout(render,2600);}else setTimeout(render,1700);}
+function tap(el,i){if(busy||!cur())return;const t=SEQ[r].tiles[i];
+ if(accepted(i)){busy=true;celebrate(el);el.classList.remove('glow');el.classList.add('anim-'+(t.anim||'wiggle'));
+   if(t.v&&!SEQ[r].light)say(t.v,t.say||t.label);
+   setTimeout(()=>{el.classList.remove('anim-'+(t.anim||'wiggle'));busy=false;step++;
+     if(step>=SEQ[r].steps.length){const f=SEQ[r].fact;
+       if(f){say(f[0],f[1]);setTimeout(()=>{praise(PRAISE);nextMission();},2100);}
+       else{praise(PRAISE);nextMission();}}
+     else promptStep();},SEQ[r].light?1900:1500);return;}
+ miss++;const s=cur();
+ if(miss===1){el.classList.add('dim');setTimeout(()=>say(s.prompt[0],s.prompt[1]),700);}
+ else if(miss===2){document.querySelectorAll('.tile').forEach(x=>x.classList.add('dim'));
+   const m=document.querySelectorAll('.tile')[s.answer];m.classList.remove('dim');m.classList.add('glow');
+   say(MODEL[0],MODEL[1]);setTimeout(()=>say(s.prompt[0],s.prompt[1]),1700);}
+ else{const m=document.querySelectorAll('.tile')[s.answer];m.classList.remove('dim');m.classList.add('glow','anim-wiggle');
+   say(TOGETHER[0],TOGETHER[1]);}
+}
+$('#again').onclick=()=>{r=0;render();};
+say(INTRO[0],INTRO[1]);setTimeout(render,1900);
+
+</script></body></html>

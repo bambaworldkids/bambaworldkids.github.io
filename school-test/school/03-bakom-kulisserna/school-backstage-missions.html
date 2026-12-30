@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Backstage — Missions — Bamba School</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Verdana,Arial,sans-serif;min-height:100vh;color:#4a2c6d;background:linear-gradient(180deg,#fff3bf 0,#ffe8cc 45%,#e7f5e9 100%)}
+.wrap{max-width:820px;margin:0 auto;padding:14px 14px 36px}.top{display:flex;align-items:center;gap:12px}
+.ulla{width:104px;height:104px;object-fit:cover;object-position:76% 35%;border-radius:50%;border:5px solid #fff;box-shadow:0 6px 18px rgba(120,70,20,.3);flex:0 0 auto;background:#fff}
+.bubble{background:#fff;border-radius:26px;padding:16px 18px;font-size:clamp(19px,5vw,29px);font-weight:bold;line-height:1.25;box-shadow:0 6px 18px rgba(120,70,20,.22);min-height:76px;display:flex;align-items:center;flex:1}
+.bubble.pulse{animation:pulse .8s ease}@keyframes pulse{0%{transform:scale(1)}40%{transform:scale(1.045)}100%{transform:scale(1)}}
+.ring{width:58px;height:58px;border-radius:50%;flex:0 0 auto;background:conic-gradient(#ff6b6b,#ffa94d,#ffd93d,#51cf66,#4dabf7,#9775fa,#ff6b6b);display:flex;align-items:center;justify-content:center}
+.ring i{width:42px;height:42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:bold;color:#5b3a8e}
+.stage{display:flex;justify-content:center;margin-top:16px}.stagecard{background:rgba(255,255,255,.92);border:5px solid #fff;border-radius:30px;padding:10px 22px;text-align:center}
+.stagecard img{height:150px;max-width:280px;object-fit:contain;transition:opacity .6s}.stagecard span{display:block;font-size:19px;font-weight:bold;color:#5b3a8e}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:20px}
+.tile{border:5px solid #fff;background:#fff;border-radius:30px;padding:14px 8px 10px;cursor:pointer;box-shadow:0 8px 20px rgba(120,70,20,.25);text-align:center;transition:transform .25s,opacity .4s;font-family:inherit;min-height:164px}
+.tile img{width:100%;height:118px;object-fit:contain;pointer-events:none}.tile img.photo{border-radius:24px;width:118px;object-fit:cover}
+.tile span{display:block;font-size:20px;font-weight:bold;color:#5b3a8e;margin-top:6px;pointer-events:none}
+.tile.dim{opacity:.35}.tile.glow{outline:7px solid #ffd93d;animation:bounce .7s infinite alternate}
+.tile.done{outline:7px solid #51cf66;background:#eaffef}.tile.twinkle img{animation:twinkle .9s ease}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+@keyframes twinkle{0%{transform:scale(1)}40%{transform:scale(1.18) rotate(4deg)}100%{transform:scale(1)}}
+.chips{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}.chip{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.55);border:4px dashed #fff}
+.chip.done{background:#51cf66;border-style:solid}.hidden{display:none!important}</style></head>
+<body><div class="wrap"><div class="top"><img class="ulla" src="bilder/scene-ulla-close.png" alt="Ulla"><div class="bubble" id="bubble">Two little jobs, one after the other.</div><div class="ring"><i>N3</i></div></div>
+
+<div class="chips"><div class="chip"></div><div class="chip"></div><div class="chip"></div><div class="chip"></div></div><div class="grid" id="grid"><button class="tile" type="button"><img class="" src="motiv/step-feet.svg" alt=""><span>step</span></button><button class="tile" type="button"><img class="" src="motiv/whisper.svg" alt=""><span>whisper</span></button><button class="tile" type="button"><img class="" src="motiv/curtain.svg" alt=""><span>curtain</span></button></div></div><script>(function(){
+var bubble=document.getElementById('bubble');
+var sayToken=0,ready=false,busy=true,finished=false,gen=0;
+function say(slug,text){if(!slug)return;sayToken++;bubble.textContent=text;bubble.classList.remove('pulse');void bubble.offsetWidth;bubble.classList.add('pulse');try{var a=new Audio('rost/'+slug+'.mp3');var p=a.play();if(p&&p.catch)p.catch(function(){});}catch(e){}}
+function sayLater(slug,text,ms){var tk=++sayToken;setTimeout(function(){if(tk===sayToken)say(slug,text);},ms);}
+function schedule(ms,fn){busy=true;var g=++gen;setTimeout(function(){if(g!==gen)return;fn();},ms);}
+function unlock(){busy=false;}
+function tw(t){t.classList.remove('twinkle');void t.offsetWidth;t.classList.add('twinkle');setTimeout(function(){t.classList.remove('twinkle');},950);}
+var LADDER=[["v25173", "Good trying, friend. Listen again."], ["v25174", "Watch me. Like this."], ["v25175", "Let's do it together."]];
+function ladderSay(w){var L=LADDER[Math.min(w,3)-1];say(L[0],L[1]);}
+var tiles=Array.prototype.slice.call(document.querySelectorAll('.tile'));
+var chipEls=Array.prototype.slice.call(document.querySelectorAll('.chip'));
+var stageImg=document.getElementById('stageimg'),stageCap=document.getElementById('stagecap');
+
+
+var ROUNDS=[{"prompt": ["v25211", "Whisper to a friend."], "praise": ["v25212", "Yes. A soft, kind whisper."], "praise2": null, "ok": 1, "options": [{"img": "motiv/step-feet.svg", "label": "step"}, {"img": "motiv/whisper.svg", "label": "whisper"}, {"img": "motiv/curtain.svg", "label": "curtain"}], "stage": null, "cap": null}, {"prompt": ["v25213", "Wish your friend luck."], "praise": ["v25214", "Good luck!"], "praise2": ["v25215", "Kind words help our friends."], "ok": 1, "options": [{"img": "motiv/wait-chair.svg", "label": "wait"}, {"img": "bilder/bamba.jpg", "label": "Good luck!"}, {"img": "motiv/ready-star.svg", "label": "ready"}], "stage": null, "cap": null}, {"prompt": ["v25216", "Peek through the curtain."], "praise": ["v25217", "Yes! A little peek."], "praise2": null, "ok": 0, "options": [{"img": "motiv/peek-curtain.svg", "label": "peek"}, {"img": "motiv/whisper.svg", "label": "whisper"}, {"img": "motiv/step-feet.svg", "label": "step"}], "stage": null, "cap": null}, {"prompt": ["v25218", "Step back quietly."], "praise": ["v25219", "Yes! Quiet steps behind the curtain."], "praise2": null, "ok": 2, "options": [{"img": "motiv/curtain.svg", "label": "curtain"}, {"img": "motiv/wait-chair.svg", "label": "wait"}, {"img": "motiv/step-back.svg", "label": "step back"}], "stage": null, "cap": null}];var CLOSE=["v25220", "Well done! Quiet, kind and ready."];var MODEL=[];
+var round=0,wrong=0;
+function render(){var r=ROUNDS[round];var g=document.getElementById('grid');g.innerHTML='';
+ r.options.forEach(function(o,idx){var b=document.createElement('button');b.className='tile';b.type='button';
+  var im=document.createElement('img');im.src=o.img;if(/\.(jpg|png)$/.test(o.img))im.className='photo';im.alt='';
+  var sp=document.createElement('span');sp.textContent=o.label;b.appendChild(im);b.appendChild(sp);
+  b.addEventListener('click',function(){onTap(b,idx);});g.appendChild(b);});
+ tiles=Array.prototype.slice.call(g.querySelectorAll('.tile'));
+ if(r.stage&&stageImg){stageImg.src=r.stage;if(stageCap)stageCap.textContent=r.cap||'';}
+}
+function showRound(){render();say(ROUNDS[round].prompt[0],ROUNDS[round].prompt[1]);}
+function correct(){var r=ROUNDS[round];say(r.praise[0],r.praise[1]);
+ if(r.praise2)sayLater(r.praise2[0],r.praise2[1],1400);
+ if(tiles[r.ok])tiles[r.ok].classList.add('done');
+ if(chipEls[round])chipEls[round].classList.add('done');
+ round++;wrong=0;
+ schedule(r.praise2?3100:1900,function(){
+   if(round<ROUNDS.length){showRound();schedule(900,function(){unlock();});}
+   else{finished=true;say(CLOSE[0],CLOSE[1]);schedule(1600,function(){unlock();});}
+ });
+}
+function onTap(t,idx){
+ if(!ready||busy||finished)return;
+ if(round>=ROUNDS.length)return;
+ busy=true;tw(t);
+ if(idx===ROUNDS[round].ok){correct();return;}
+ wrong++;
+ if(wrong===1){t.classList.add('dim');ladderSay(1);sayLater(ROUNDS[round].prompt[0],ROUNDS[round].prompt[1],1300);schedule(2400,function(){unlock();});}
+ else if(wrong===2){if(tiles[ROUNDS[round].ok])tiles[ROUNDS[round].ok].classList.add('glow');ladderSay(2);schedule(1500,function(){unlock();});}
+ else{ladderSay(3);schedule(1300,function(){correct();});}
+}
+tiles.forEach(function(t,idx){t.addEventListener('click',function(){onTap(t,idx);});});
+
+schedule(1000,function(){ready=true;document.body.setAttribute('data-ready','1');showRound();schedule(900,function(){unlock();});});
+
+say("v25210","Two little jobs, one after the other.");
+})();</script></body></html>

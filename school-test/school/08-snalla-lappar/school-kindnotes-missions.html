@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kind Notes — Missions — Bamba School</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Verdana,Arial,sans-serif;min-height:100vh;color:#4a2c6d;background:linear-gradient(180deg,#fff3bf 0,#ffe8cc 45%,#e7f5e9 100%)}
+.wrap{max-width:800px;margin:0 auto;padding:14px 14px 36px}.top{display:flex;align-items:center;gap:12px}
+.ulla{width:104px;height:104px;object-fit:cover;object-position:76% 35%;border-radius:50%;border:5px solid #fff;box-shadow:0 6px 18px rgba(120,70,20,.3);flex:0 0 auto;background:#fff}
+.bubble{background:#fff;border-radius:26px;padding:16px 18px;font-size:clamp(19px,5vw,29px);font-weight:bold;line-height:1.25;box-shadow:0 6px 18px rgba(120,70,20,.22);min-height:76px;display:flex;align-items:center;flex:1}
+.bubble.pulse{animation:pulse .8s ease}@keyframes pulse{0%{transform:scale(1)}40%{transform:scale(1.045)}100%{transform:scale(1)}}
+.ring{width:58px;height:58px;border-radius:50%;flex:0 0 auto;background:conic-gradient(#ff6b6b,#ffa94d,#ffd93d,#51cf66,#4dabf7,#9775fa,#ff6b6b);display:flex;align-items:center;justify-content:center}
+.ring i{width:42px;height:42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:bold;color:#5b3a8e}
+.stage{display:flex;justify-content:center;margin-top:16px;gap:12px;flex-wrap:wrap}.stagecard{background:rgba(255,255,255,.92);border:5px solid #fff;border-radius:30px;padding:8px 20px;text-align:center}
+.stagecard img{height:118px;max-width:220px;object-fit:contain}.stagecard img.photo{border-radius:24px;width:150px;object-fit:cover}
+.stagecard span{display:block;font-size:19px;font-weight:bold;color:#5b3a8e}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:20px}
+.tile{border:5px solid #fff;background:#fff;border-radius:30px;padding:14px 8px 10px;cursor:pointer;box-shadow:0 8px 20px rgba(120,70,20,.25);text-align:center;transition:transform .25s,opacity .4s;font-family:inherit;min-height:156px}
+.tile img{width:100%;height:118px;object-fit:contain;pointer-events:none}.tile img.photo{border-radius:24px;width:118px;object-fit:cover}
+.tile span{display:block;font-size:20px;font-weight:bold;color:#5b3a8e;margin-top:6px;pointer-events:none}
+.tile:active{transform:scale(.96)}.tile.dim{opacity:.35}.tile.glow{outline:7px solid #ffd93d;animation:bounce .7s infinite alternate}
+.tile.done{outline:7px solid #51cf66;background:#eaffef}.tile.twinkle img{animation:twinkle .9s ease}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+@keyframes twinkle{0%{transform:scale(1)}40%{transform:scale(1.18) rotate(4deg)}100%{transform:scale(1)}}
+.chips{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}.chip{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.55);border:4px dashed #fff}
+.chip.done{background:#51cf66;border-style:solid}
+.basketrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px;background:rgba(255,255,255,.85);border:5px solid #fff;border-radius:30px;padding:14px;min-height:96px}
+.basketrow img{width:64px;height:64px;object-fit:contain}</style></head>
+<body><div class="wrap"><div class="top"><img class="ulla" src="bilder/scene-ulla-close.png" alt="Ulla"><div class="bubble" id="bubble">Two little jobs, one after the other.</div><div class="ring"><i>N3</i></div></div>
+<div class="stage"><div class="stagecard"><img class="" src="motiv/note.svg" alt=""><span>a kind note</span></div><div class="stagecard"><img class="photo" src="bilder/bamba.jpg" alt=""><span>Bamba</span></div></div><div class="chips"><div class="chip"></div><div class="chip"></div><div class="chip"></div><div class="chip"></div></div><div class="grid"><button class="tile" data-v="v24507" data-t="Draw a sun."><img class="" src="motiv/sun.svg" alt=""><span>draw a sun</span></button><button class="tile" data-v="v24508" data-t="Draw a heart."><img class="" src="motiv/heart.svg" alt=""><span>draw a heart</span></button><button class="tile" data-v="v24509" data-t="Put the note in the box."><img class="" src="motiv/mailbox.svg" alt=""><span>put the note in the box</span></button><button class="tile" data-v="v24510" data-t="Wave to the window."><img class="" src="motiv/window.svg" alt=""><span>wave to the window</span></button></div></div><script>(function(){
+var bubble=document.getElementById('bubble');
+function say(slug,text){if(!slug)return;bubble.textContent=text;bubble.classList.remove('pulse');void bubble.offsetWidth;bubble.classList.add('pulse');try{var a=new Audio('rost/'+slug+'.mp3');var p=a.play();if(p&&p.catch){p.catch(function(){});}}catch(e){}}
+function tw(t){t.classList.remove('twinkle');void t.offsetWidth;t.classList.add('twinkle');setTimeout(function(){t.classList.remove('twinkle');},950);}
+var LADDER=[["v24473", "Good trying, friend. Listen again."], ["v24474", "Watch me. Like this."], ["v24475", "Let's do it together."]];
+function ladderSay(wrong){var L=LADDER[Math.min(wrong,3)-1];say(L[0],L[1]);}
+var tiles=Array.prototype.slice.call(document.querySelectorAll('.tile'));
+var chips=Array.prototype.slice.call(document.querySelectorAll('.chip'));
+var basket=document.getElementById('basket');
+var order=tiles.map(function(_,i){return i;}),step=0,wrong=0;
+function advance(idx){tiles[idx].classList.add('done');tiles[idx].classList.remove('glow','dim');if(chips[step])chips[step].classList.add('done');if(basket){var im=document.createElement('img');im.src=tiles[idx].querySelector('img').getAttribute('src');im.alt='';basket.appendChild(im);}step++;wrong=0;
+ if(step>=order.length){setTimeout(function(){say("v24511","Well done! Your notes make smiles.");},1200);}}
+tiles.forEach(function(t,idx){t.addEventListener('click',function(){tw(t);
+ if(step>=order.length){say(t.getAttribute('data-v'),t.getAttribute('data-t'));return;}
+ if(idx===order[step]){say(t.getAttribute('data-v'),t.getAttribute('data-t'));var cv=t.getAttribute('data-cv');if(cv)setTimeout(function(){say(cv,t.getAttribute('data-ct'));},1100);advance(idx);return;}
+ wrong++;
+ if(wrong===1){t.classList.add('dim');ladderSay(1);}
+ else if(wrong===2){tiles[order[step]].classList.add('glow');ladderSay(2);}
+ else{ladderSay(3);var target=order[step];setTimeout(function(){say(tiles[target].getAttribute('data-v'),tiles[target].getAttribute('data-t'));advance(target);},900);}
+});});
+say("v24506","Two little jobs, one after the other.");
+})();</script></body></html>

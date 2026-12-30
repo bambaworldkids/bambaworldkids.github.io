@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Medals for Everyone — Bamba School</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Verdana,Arial,sans-serif;background:linear-gradient(180deg,#ffe8cc,#fff4e0 55%,#e6fcf5);min-height:100vh;color:#4a2c6d}
+.wrap{max-width:780px;margin:0 auto;padding:14px 14px 30px}.top{display:flex;align-items:center;gap:12px}.ulla{width:104px;height:104px;object-fit:cover;object-position:78% 30%;border-radius:50%;border:5px solid #fff;box-shadow:0 6px 18px rgba(90,50,140,.25);flex:0 0 auto;background:#fff}
+.bubble{background:#fff;border-radius:26px;padding:16px 18px;font-size:clamp(20px,5vw,30px);font-weight:bold;line-height:1.25;box-shadow:0 6px 18px rgba(90,50,140,.16);position:relative;min-height:76px;display:flex;align-items:center}
+.bubble:before{content:"";position:absolute;left:-12px;top:38px;border:7px solid transparent;border-right-color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin-top:20px}.grid.three{grid-template-columns:repeat(3,1fr)}
+.tile{border:5px solid #fff;background:#fff;border-radius:30px;padding:14px 8px 10px;cursor:pointer;box-shadow:0 8px 20px rgba(90,50,140,.18);text-align:center;transition:transform .25s,opacity .4s,filter .4s;font-family:inherit}
+.tile img{width:100%;height:118px;object-fit:contain;pointer-events:none}.tile span{display:block;font-size:21px;font-weight:bold;color:#5b3a8e;margin-top:6px}
+.tile:active{transform:scale(.96)}.tile.dim{opacity:.35;filter:saturate(.4)}.tile.glow{outline:6px solid #ffd93d;animation:bounce .7s infinite alternate}
+.tile.done{outline:6px solid #51cf66;background:#eaffef}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+@keyframes wiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-34px)}}
+.anim-wiggle img{animation:wiggle .5s 3}.anim-jump img{animation:jump .55s 3}
+.stage{display:block;width:min(540px,100%);margin:20px auto 0;border:5px solid #fff;background:#fff;border-radius:34px;padding:18px 12px 12px;cursor:pointer;box-shadow:0 8px 22px rgba(90,50,140,.18);text-align:center;font-family:inherit}
+.stage img{width:min(340px,72vw);height:min(320px,64vw);object-fit:contain;pointer-events:none}
+.stage span{display:block;font-size:26px;font-weight:bold;color:#5b3a8e;margin-top:6px}.stage.done{outline:6px solid #51cf66;background:#eaffef}
+.steps{display:flex;gap:12px;justify-content:center;margin-top:18px}.chip{width:76px;height:76px;border-radius:24px;background:rgba(255,255,255,.65);border:4px dashed #b197fc;display:flex;align-items:center;justify-content:center}
+.chip img{width:58px;height:58px;object-fit:contain}.chip.now{border-color:#ffd93d;background:#fff}.chip.filled{border-style:solid;border-color:#51cf66;background:#eaffef}
+.table{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px;min-height:70px;background:rgba(255,255,255,.7);border-radius:24px;padding:10px}
+.table img{width:60px;height:60px;object-fit:contain}
+@media(max-width:480px){.ulla{width:82px;height:82px}.grid{grid-template-columns:repeat(2,1fr)}.grid.three{grid-template-columns:repeat(3,1fr);gap:10px}.tile img{height:96px}.grid.three .tile img{height:84px}.tile span{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style></head>
+<body><main class="wrap">
+<div class="top"><img class="ulla" src="../bilder/scene-ulla-close.png" alt="Ulla the owl teacher"><div class="bubble" id="bubble"></div></div>
+<div class="grid" id="grid"></div>
+</main><script>
+const $=s=>document.querySelector(s);
+function say(slug,text){const b=$('#bubble');if(b)b.textContent=text;try{const a=new Audio('../rost/'+slug+'.mp3');const p=a.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}}
+function mkTile(t,cls){const b=document.createElement('button');b.className='tile '+(cls||'');b.setAttribute('aria-label',t.label);b.dataset.label=t.label;b.innerHTML='<img src="'+t.img+'" alt="'+t.label+'"><span>'+t.label+'</span>';return b;}
+function wiggle(b){b.classList.remove('anim-wiggle');void b.offsetWidth;b.classList.add('anim-wiggle');}
+
+const INTRO=["v16405", "A medal for everyone, for being with us. Tap a friend."],TILES=[{"label": "Bamba", "img": "../bilder/bamba.jpg", "v": ["v16406", "A medal for Bamba \u2014 for being with us!"]}, {"label": "Bibo", "img": "../bilder/bibo.jpg", "v": ["v16407", "A medal for Bibo \u2014 for being with us!"]}, {"label": "Zini", "img": "../bilder/zini.jpg", "v": ["v16408", "A medal for Zini \u2014 for being with us!"]}, {"label": "Momo", "img": "../bilder/momo.jpg", "v": ["v16409", "A medal for Momo \u2014 for being with us!"]}, {"label": "Fifi", "img": "../bilder/fifi.jpg", "v": ["v16410", "A medal for Fifi \u2014 for being with us!"]}, {"label": "Didi", "img": "../bilder/didi.jpg", "v": ["v16411", "A medal for Didi \u2014 for being with us!"]}, {"label": "Toto", "img": "../bilder/toto.jpg", "v": ["v16412", "A medal for Toto \u2014 for being with us!"]}, {"label": "Leo", "img": "../bilder/leo.jpg", "v": ["v16413", "A medal for Leo \u2014 for being with us!"]}, {"label": "Gigi", "img": "../bilder/gigi.jpg", "v": ["v16414", "A medal for Gigi \u2014 for being with us!"]}, {"label": "Kiki", "img": "../bilder/kiki.jpg", "v": ["v16415", "A medal for Kiki \u2014 for being with us!"]}, {"label": "Lili", "img": "../bilder/lili.jpg", "v": ["v16416", "A medal for Lili \u2014 for being with us!"]}, {"label": "Nino", "img": "../bilder/nino.jpg", "v": ["v16417", "A medal for Nino \u2014 for being with us!"]}, {"label": "Mimi", "img": "../bilder/mimi.jpg", "v": ["v16418", "A medal for Mimi \u2014 for being with us!"]}],PRAISE=["v16419", "I am so proud of all of you!"];
+let got=new Set();const g=$('#grid');
+TILES.forEach(t=>{const b=mkTile(t);b.onclick=()=>{wiggle(b);say(t.v[0],t.v[1]);got.add(t.label);b.classList.add('done');
+ if(got.size===TILES.length)setTimeout(()=>say(PRAISE[0],PRAISE[1]),1600);};g.appendChild(b);});
+say(INTRO[0],INTRO[1]);const first=g.querySelector('.tile');first.classList.add('glow');setTimeout(()=>first.classList.remove('glow'),4400);
+</script></body></html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Give and Thank</title><style>*{box-sizing:border-box}body{margin:0;font-family:Verdana,Geneva,sans-serif;background:linear-gradient(#fff5f7,#e7f5ff 55%,#ebfbee);color:#4a3550;min-height:100vh}
+header{text-align:center;padding:14px 12px 4px}h1{font-size:clamp(24px,6vw,40px);margin:4px 0;color:#7048a8}
+.ulla{width:min(520px,92vw);border-radius:24px;border:5px solid #fff;box-shadow:0 6px 18px rgba(112,72,168,.22)}
+.caption{min-height:56px;margin:10px auto;max-width:680px;padding:12px 16px;background:#fff;border-radius:20px;font-size:clamp(19px,4.6vw,27px);font-weight:bold;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.08)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;max-width:900px;margin:12px auto;padding:0 14px}
+.tile{background:#fff;border:5px solid #e5dbff;border-radius:26px;padding:14px;cursor:pointer;text-align:center;min-height:190px;transition:transform .25s,opacity .25s,border-color .25s}
+.tile img{width:118px;height:118px;object-fit:contain}.tile .lbl{display:block;font-size:24px;font-weight:bold;margin-top:8px;color:#5f3dc4}
+.tile:active{transform:scale(.96)}.tile.lit{border-color:#fab005;background:#fff9db;transform:scale(1.04)}
+.tile.dim{opacity:.35}.tile.hint{border-color:#51cf66;animation:pulse 1s infinite alternate}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.06)}}
+nav{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding:18px 10px 30px}
+nav a{background:#fff;border:4px solid #ffd6e7;border-radius:22px;padding:10px 14px;text-decoration:none;color:#7048a8;font-weight:bold;font-size:18px;text-align:center;min-width:128px}
+nav a img{width:58px;height:58px;object-fit:contain;display:block;margin:0 auto 4px}
+.banner{display:none;max-width:680px;margin:14px auto;padding:16px;background:#fff9db;border:5px solid #fab005;border-radius:24px;text-align:center;font-size:26px;font-weight:bold}
+.banner.show{display:block}.banner img{width:110px}
+.bigbtn{display:block;margin:10px auto;background:#fff;border:5px solid #b2f2bb;border-radius:24px;padding:12px 22px;font-size:22px;font-weight:bold;color:#2b8a3e;cursor:pointer}
+.bigbtn img{width:54px;vertical-align:middle}</style></head><body>
+<header><img class="ulla" src="bilder/scene-ulla-close.png" alt="Ulla the teacher">
+<h1>Give and Thank</h1><div class="caption" id="caption" aria-live="polite"></div></header>
+<main style="max-width:760px;margin:auto;padding:0 14px;text-align:center">
+<img id="fig" src="bilder/bamba.jpg" alt="Bamba" style="width:min(320px,80vw);border-radius:26px;border:5px solid #fff">
+<div id="figName" style="font-size:30px;font-weight:bold;color:#5f3dc4;margin:8px">Bamba</div>
+<div class="grid" style="grid-template-columns:1fr 1fr">
+<button class="tile" id="giveTile" aria-label="Give the diploma"><img src="motiv/end-diploma.svg" alt=""><span class="lbl">Diploma</span></button>
+<button class="tile" id="thanksTile" aria-label="Say thank you"><img src="motiv/end-thankyou.svg" alt=""><span class="lbl">Thank you</span></button>
+</div></main>
+<div class="banner" id="banner"><img src="motiv/end-sun.svg" alt=""><br>Happy summer!<br><button class="bigbtn" id="again"><img src="motiv/end-diploma.svg" alt=""> Again</button></div><nav>
+<a href="school-end-meet.html"><img src="motiv/end-sun.svg" alt="">Meet</a>
+<a href="school-end-diploma.html"><img src="motiv/end-diploma.svg" alt="">Diplomas</a>
+<a href="school-end-song.html"><img src="motiv/end-song.svg" alt="">Song</a>
+<a href="school-end-missions.html"><img src="motiv/end-thankyou.svg" alt="">Mission</a>
+</nav><script>function say(slug,text){var c=document.getElementById('caption');if(c)c.textContent=text;try{var a=new Audio('rost/'+slug+'.mp3');a.play().catch(function(){});}catch(e){}}
+function light(el){el.classList.add('lit');setTimeout(function(){el.classList.remove('lit')},1400);}
+var rounds=[{name:'Bamba',give:'v14009',now:'v14010',thanks:'v14011'},{name:'Leo',give:'v14012',now:'v14013',thanks:'v14014'},{name:'Toto',give:'v14015',now:'v14016',thanks:'v14017'}];var r=0,step=0,tries=0;
+var give=document.getElementById('giveTile'),thanks=document.getElementById('thanksTile');
+function want(){return step===0?give:thanks;}
+function show(){var f=document.getElementById('fig');f.src='bilder/'+rounds[r].name.toLowerCase()+'.jpg';f.alt=rounds[r].name;document.getElementById('figName').textContent=rounds[r].name;}
+function prompt(){if(r>=rounds.length)return;if(step===0)say(rounds[r].give,'Give the diploma to '+rounds[r].name+'.');else say(rounds[r].now,'Now say thank you to '+rounds[r].name+'.');}
+function doStep(){if(r>=rounds.length)return;var el=want();el.classList.remove('hint','dim');light(el);tries=0;
+if(step===0){step=1;setTimeout(prompt,600);}
+else{say(rounds[r].thanks,'Thank you, '+rounds[r].name+'!');r++;step=0;
+if(r>=rounds.length){document.getElementById('banner').classList.add('show');setTimeout(function(){say('v14018','Thank you, everyone! Happy summer!');},800);}
+else{show();setTimeout(prompt,900);}}}
+function tap(which){if(r>=rounds.length)return;
+if(which===step){doStep();return;}
+tries++;var w=want(),bad=which===0?give:thanks;
+if(tries===1){bad.classList.add('dim');setTimeout(function(){bad.classList.remove('dim')},1200);w.classList.add('hint');say('v14019','Listen again. Tap this one.');setTimeout(prompt,900);}
+else if(tries===2){w.classList.add('hint');light(w);say('v14020','Watch me. Tap here.');}
+else{say('v14021','Let\'s do it together.');setTimeout(doStep,500);}}
+give.addEventListener('click',function(){tap(0);});
+thanks.addEventListener('click',function(){tap(1);});
+document.getElementById('again').addEventListener('click',function(){r=0;step=0;tries=0;show();document.getElementById('banner').classList.remove('show');say('v14008','Let\'s give a diploma, then say thank you.');setTimeout(prompt,700);});
+show();say('v14008','Let\'s give a diploma, then say thank you.');setTimeout(prompt,700);</script></body></html>

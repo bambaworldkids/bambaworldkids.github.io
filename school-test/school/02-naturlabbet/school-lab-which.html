@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What Sticks to the Magnet? — Bamba School</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Verdana,Arial,sans-serif;background:linear-gradient(180deg,#bfe8ff,#e6fff3 55%,#fff3d6);min-height:100vh;color:#4a2c6d}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 30px}.top{display:flex;align-items:center;gap:12px}.ulla{width:104px;height:104px;object-fit:cover;object-position:78% 30%;border-radius:50%;border:5px solid #fff;box-shadow:0 6px 18px rgba(90,50,140,.25);flex:0 0 auto;background:#fff}
+.bubble{background:#fff;border-radius:26px;padding:16px 18px;font-size:clamp(20px,5vw,30px);font-weight:bold;line-height:1.25;box-shadow:0 6px 18px rgba(90,50,140,.16);position:relative;min-height:76px;display:flex;align-items:center;flex:1}
+.bubble:before{content:"";position:absolute;left:-12px;top:38px;border:7px solid transparent;border-right-color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin-top:20px}
+.grid3{grid-template-columns:repeat(3,1fr)}
+.tile{border:5px solid #fff;background:#fff;border-radius:30px;padding:14px 8px 10px;cursor:pointer;box-shadow:0 8px 20px rgba(90,50,140,.18);text-align:center;transition:transform .25s,opacity .4s,filter .4s;font-family:inherit;position:relative}
+.tile img{width:100%;height:118px;object-fit:contain;pointer-events:none}
+.tile span{display:block;font-size:21px;font-weight:bold;color:#5b3a8e;margin-top:6px}
+.tile:focus-visible,.again:focus-visible{outline:6px solid #845ef7;outline-offset:3px}
+.tile:active{transform:scale(.96)}.tile.dim{opacity:.35;filter:saturate(.4)}.tile.glow{outline:6px solid #ffd93d;animation:bounce .7s infinite alternate}
+.tile.done{outline:6px solid #51cf66;background:#eaffef}.tile.selected{outline:6px solid #4dabf7;background:#e7f5ff}
+.tile .badge{position:absolute;margin-top:0;top:8px;left:8px;width:38px;height:38px;border-radius:50%;background:#ffd93d;color:#5b3a8e;font-size:22px;font-weight:bold;display:flex;align-items:center;justify-content:center;border:3px solid #fff;box-shadow:0 3px 8px rgba(90,50,140,.25)}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+@keyframes wiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+@keyframes sinkdown{from{transform:translateY(0)}to{transform:translateY(26px)}}
+@keyframes swing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.anim-wiggle img{animation:wiggle .5s 3}.anim-bob img{animation:bob .8s 3}.anim-sink img{animation:sinkdown .9s 2 alternate}.anim-swing img{animation:swing .6s 4;transform-origin:top center}
+.again{display:block;margin:22px auto 0;border:5px solid #fff;background:#845ef7;border-radius:50%;width:92px;height:92px;cursor:pointer;box-shadow:0 8px 20px rgba(90,50,140,.3)}
+.again img{width:58px;height:58px}
+.stage{margin:18px auto 0;background:rgba(255,255,255,.75);border:5px solid #fff;border-radius:28px;padding:12px;text-align:center;box-shadow:0 8px 20px rgba(90,50,140,.16);position:relative;max-width:520px;min-height:230px}
+.stage .big{width:min(240px,60vw);height:200px;object-fit:contain}
+.stage .stuck{position:absolute;width:120px;height:90px;object-fit:contain;right:12%;top:6%;opacity:0;transform:rotate(24deg) translateX(40px);transition:all .8s}
+.stage .stuck.on{opacity:1;transform:rotate(24deg) translateX(0)}
+.tubstage{min-height:300px}
+.tubstage .tub{width:min(420px,88vw);height:260px;object-fit:contain;margin-top:26px}
+.tubstage .item{position:absolute;width:118px;height:104px;object-fit:contain;left:50%;margin-left:-59px;top:2px;transition:top 1.25s ease,opacity .5s;opacity:0}
+.tubstage .item.show{opacity:1}
+.tubstage .item.floatpos{top:74px;animation:bob 1.1s infinite alternate}
+.tubstage .item.sinkpos{top:168px;opacity:.82}
+.seetile{display:block;margin:18px auto 0;width:min(300px,82vw)}
+.row{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.slot{width:86px;height:96px;border-radius:24px;background:rgba(255,255,255,.65);border:4px dashed #b197fc;display:flex;align-items:center;justify-content:center}
+.slot img{width:72px;height:80px;object-fit:contain}.slot.filled{border-style:solid;border-color:#51cf66;background:#fff}
+@media(max-width:480px){.ulla{width:82px;height:82px}.grid{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:repeat(3,1fr);gap:10px}.tile img{height:96px}.grid3 .tile img{height:82px}.grid3 .tile span{font-size:17px}.slot{width:70px;height:84px}.slot img{width:58px;height:68px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><main class="wrap">
+<div class="top"><img class="ulla" src="bilder/scene-ulla-close.png" alt="Ulla the owl teacher"><div class="bubble" id="bubble"></div></div>
+<div class="stage" id="stage"><img class="big" src="motiv/magnet.svg" alt="Magnet"><img class="stuck" id="stuck" src="motiv/nyckel.svg" alt=""></div><div class="grid grid3" id="grid"></div>
+<button class="again" id="again" aria-label="Play again"><img src="motiv/pil.svg" alt=""></button>
+</main><script>
+const $=s=>document.querySelector(s);
+function say(slug,text){const b=$('#bubble');if(b)b.textContent=text;try{const a=new Audio('rost/'+slug+'.mp3');const p=a.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}}
+function sayV(v){say(v[0],v[1]);}
+
+const ROUNDS=[{"choices": [{"label": "Iron key", "img": "motiv/nyckel.svg", "fact": ["v13086", "The iron key sticks to the magnet."]}, {"label": "Wood", "img": "motiv/tra.svg", "fact": ["v13087", "Wood does not stick to the magnet."]}, {"label": "Paper", "img": "motiv/papper.svg", "fact": ["v13088", "Paper does not stick to the magnet."]}], "answer": 0}, {"choices": [{"label": "Stone", "img": "motiv/sten.svg", "fact": ["v13089", "Stone does not stick to the magnet."]}, {"label": "Iron key", "img": "motiv/nyckel.svg", "fact": ["v13086", "The iron key sticks to the magnet."]}, {"label": "Leaf", "img": "motiv/lov.svg", "fact": ["v13090", "Leaf does not stick to the magnet."]}], "answer": 1}, {"choices": [{"label": "Paper", "img": "motiv/papper.svg", "fact": ["v13088", "Paper does not stick to the magnet."]}, {"label": "Stone", "img": "motiv/sten.svg", "fact": ["v13089", "Stone does not stick to the magnet."]}, {"label": "Iron key", "img": "motiv/nyckel.svg", "fact": ["v13086", "The iron key sticks to the magnet."]}], "answer": 2}, {"choices": [{"label": "Leaf", "img": "motiv/lov.svg", "fact": ["v13090", "Leaf does not stick to the magnet."]}, {"label": "Iron key", "img": "motiv/nyckel.svg", "fact": ["v13086", "The iron key sticks to the magnet."]}, {"label": "Wood", "img": "motiv/tra.svg", "fact": ["v13087", "Wood does not stick to the magnet."]}], "answer": 1}];
+const PROMPT=["v13085", "What sticks to the magnet?"];const MODEL=["v13104", "Look, friends. Like this."];const TOGETHER=["v13105", "Let's do it together."];
+const PRAISE=["v13109", "Thank you for trying, friends!"];const FINAL=["v13106", "Well done for looking, friends!"];
+let r=0,miss=0,busy=false;
+function render(){miss=0;busy=false;$('#stuck').classList.remove('on');const g=$('#grid');g.innerHTML='';
+ ROUNDS[r].choices.forEach((t,i)=>{const b=document.createElement('button');b.className='tile';b.dataset.i=i;b.setAttribute('aria-label',t.label);
+  b.innerHTML='<img src="'+t.img+'" alt="'+t.label+'"><span>'+t.label+'</span>';b.onclick=()=>tap(b,i);g.appendChild(b);});
+ sayV(PROMPT);}
+function complete(){busy=true;$('#stuck').classList.add('on');
+ const m=document.querySelectorAll('.tile')[ROUNDS[r].answer];m.classList.remove('dim','glow');m.classList.add('done','anim-wiggle');
+ sayV(ROUNDS[r].choices[ROUNDS[r].answer].fact);
+ const last=(r>=ROUNDS.length-1);
+ setTimeout(()=>{sayV(last?FINAL:PRAISE);},1600);
+ setTimeout(()=>{r=last?0:r+1;render();},3300);}
+function tap(el,i){if(busy)return;const rd=ROUNDS[r];
+ if(i===rd.answer){complete();return;}
+ miss++;
+ if(miss===1){el.classList.add('dim');sayV(rd.choices[i].fact);setTimeout(()=>{if(!busy)sayV(PROMPT);},1800);}
+ else if(miss===2){document.querySelectorAll('.tile').forEach(x=>x.classList.add('dim'));
+   const m=document.querySelectorAll('.tile')[rd.answer];m.classList.remove('dim');m.classList.add('glow');
+   $('#stuck').classList.add('on');sayV(MODEL);
+   setTimeout(()=>{if(!busy)sayV(rd.choices[rd.answer].fact);},1600);}
+ else{busy=true;const m=document.querySelectorAll('.tile')[rd.answer];m.classList.remove('dim');m.classList.add('glow');
+   sayV(TOGETHER);setTimeout(()=>{busy=false;complete();},1700);}
+}
+$('#again').onclick=()=>{r=0;render();};
+render();
+
+</script></body></html>

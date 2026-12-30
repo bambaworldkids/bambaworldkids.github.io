@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Class Mailbox — Write — Bamba School</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Verdana,Arial,sans-serif;min-height:100vh;color:#4a2c6d;background:linear-gradient(180deg,#fff3bf 0,#ffe8cc 45%,#e7f5e9 100%)}
+.wrap{max-width:800px;margin:0 auto;padding:14px 14px 36px}.top{display:flex;align-items:center;gap:12px}
+.ulla{width:104px;height:104px;object-fit:cover;object-position:76% 35%;border-radius:50%;border:5px solid #fff;box-shadow:0 6px 18px rgba(120,70,20,.3);flex:0 0 auto;background:#fff}
+.bubble{background:#fff;border-radius:26px;padding:16px 18px;font-size:clamp(19px,5vw,29px);font-weight:bold;line-height:1.25;box-shadow:0 6px 18px rgba(120,70,20,.22);min-height:76px;display:flex;align-items:center;flex:1}
+.bubble.pulse{animation:pulse .8s ease}@keyframes pulse{0%{transform:scale(1)}40%{transform:scale(1.045)}100%{transform:scale(1)}}
+.ring{width:58px;height:58px;border-radius:50%;flex:0 0 auto;background:conic-gradient(#ff6b6b,#ffa94d,#ffd93d,#51cf66,#4dabf7,#9775fa,#ff6b6b);display:flex;align-items:center;justify-content:center}
+.ring i{width:42px;height:42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:bold;color:#5b3a8e}
+.stage{display:flex;justify-content:center;margin-top:16px;gap:12px;flex-wrap:wrap}.stagecard{background:rgba(255,255,255,.92);border:5px solid #fff;border-radius:30px;padding:8px 20px;text-align:center;position:relative}
+.stagecard img{height:118px;max-width:240px;object-fit:contain}.stagecard img.photo{border-radius:24px;width:150px;object-fit:cover}
+.stagecard span{display:block;font-size:19px;font-weight:bold;color:#5b3a8e}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:20px}
+.tile{border:5px solid #fff;background:#fff;border-radius:30px;padding:14px 8px 10px;cursor:pointer;box-shadow:0 8px 20px rgba(120,70,20,.25);text-align:center;transition:transform .25s,opacity .4s;font-family:inherit;min-height:156px;position:relative}
+.tile img{width:100%;height:118px;object-fit:contain;pointer-events:none}.tile img.photo{border-radius:24px;width:118px;object-fit:cover}
+.tile span{display:block;font-size:20px;font-weight:bold;color:#5b3a8e;margin-top:6px;pointer-events:none}
+.tile:active{transform:scale(.96)}.tile.dim{opacity:.35}.tile.glow{outline:7px solid #ffd93d;animation:bounce .7s infinite alternate}
+.tile.done{outline:7px solid #51cf66;background:#eaffef}.tile.twinkle img{animation:twinkle .9s ease}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+@keyframes twinkle{0%{transform:scale(1)}40%{transform:scale(1.18) rotate(4deg)}100%{transform:scale(1)}}
+.chips{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}.chip{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.55);border:4px dashed #fff}
+.chip.done{background:#51cf66;border-style:solid}
+.slots{display:flex;gap:12px;justify-content:center;margin-top:10px}.slot{width:92px;height:92px;border-radius:24px;background:rgba(255,255,255,.65);border:4px dashed #b197fc;display:flex;align-items:center;justify-content:center}
+.slot img{width:78px;height:78px;object-fit:contain;visibility:hidden}.slot.filled img{visibility:visible}
+.scene{position:relative;width:min(560px,92vw);height:230px;background:rgba(255,255,255,.92);border:5px solid #fff;border-radius:30px;overflow:hidden}
+.scene .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.scene .mover{position:absolute;width:64px;height:64px;object-fit:contain;left:12%;top:8%;transition:left 1.4s ease,top 1.4s ease,transform 1.4s ease}
+.scene .mover.rolled{left:76%;top:58%;transform:rotate(300deg)}
+.scene .mover.near{left:52%;top:60%;transform:rotate(180deg)}
+.hidden{display:none!important}.tile img.mini{height:62px;width:62px;border-radius:18px;object-fit:cover;margin-top:4px}.stagecard img.big{height:150px;max-width:300px}
+</style></head>
+<body><div class="wrap"><div class="top"><img class="ulla" src="bilder/scene-ulla-close.png" alt="Ulla"><div class="bubble" id="bubble">Who is your letter for? Tap a friend.</div><div class="ring"><i>N1</i></div></div>
+<div class="stage"><div class="stagecard"><img id="paperimg" src="motiv/paper.svg" alt=""><span>your letter</span></div></div><div class="grid"><button class="tile" data-v="v27494" data-t="For Mimi." data-kind="who"><img class="photo" src="bilder/mimi.jpg" alt=""><span>Mimi</span></button><button class="tile" data-v="v27495" data-t="For Leo." data-kind="who"><img class="photo" src="bilder/leo.jpg" alt=""><span>Leo</span></button><button class="tile" data-v="v27496" data-t="For Kiki." data-kind="who"><img class="photo" src="bilder/kiki.jpg" alt=""><span>Kiki</span></button><button class="tile" data-v="v27498" data-t="A heart for your friend." data-kind="draw" data-paper="motiv/paper-heart.svg"><img class="" src="motiv/heart.svg" alt=""><span>heart</span></button><button class="tile" data-v="v27499" data-t="A flower for your friend." data-kind="draw" data-paper="motiv/paper-flower.svg"><img class="" src="motiv/flower.svg" alt=""><span>flower</span></button><button class="tile" data-v="v27500" data-t="A sun for your friend." data-kind="draw" data-paper="motiv/paper-sun.svg"><img class="" src="motiv/sun.svg" alt=""><span>sun</span></button><button class="tile" data-v="v27503" data-t="Post it in our red box." data-kind="box"><img class="" src="motiv/box.svg" alt=""><span>post</span></button></div></div><script>(function(){
+var bubble=document.getElementById('bubble');
+var sayToken=0,ready=false,busy=false;
+function say(slug,text){if(!slug)return;sayToken++;bubble.textContent=text;bubble.classList.remove('pulse');void bubble.offsetWidth;bubble.classList.add('pulse');try{var a=new Audio('rost/'+slug+'.mp3');var p=a.play();if(p&&p.catch){p.catch(function(){});}}catch(e){}}
+function sayLater(slug,text,ms){var tk=sayToken;setTimeout(function(){if(tk===sayToken)say(slug,text);},ms);}
+function tw(t){t.classList.remove('twinkle');void t.offsetWidth;t.classList.add('twinkle');setTimeout(function(){t.classList.remove('twinkle');},950);}
+function lock(ms){busy=true;setTimeout(function(){busy=false;},ms);}
+function openGate(ms){setTimeout(function(){ready=true;document.body.setAttribute('data-ready','1');},ms);}
+var LADDER=[["v27473", "Good trying, friend. Listen again."], ["v27474", "Watch me. Like this."], ["v27475", "Let's do it together."]];
+function ladderSay(w){var L=LADDER[Math.min(w,3)-1];say(L[0],L[1]);}
+var tiles=Array.prototype.slice.call(document.querySelectorAll('.tile'));
+
+var phase=0;var paper=document.getElementById('paperimg');
+var P_WHO=["v27493", "Who is your letter for? Tap a friend."],P_DRAW=["v27497", "Now choose a picture to draw."],P_POST=["v27501", "Tap the box to post your letter."],POSTED=["v27502", "In the box it goes. What a surprise!"];
+tiles.forEach(function(t){t.addEventListener('click',function(){if(!ready||busy)return;tw(t);
+ var k=t.getAttribute('data-kind');
+ if(phase===0&&k==='who'){lock(1500);t.classList.add('done');say(t.getAttribute('data-v'),t.getAttribute('data-t'));
+   setTimeout(function(){say(P_DRAW[0],P_DRAW[1]);},1250);phase=1;return;}
+ if(phase===1&&k==='draw'){lock(1500);t.classList.add('done');paper.src=t.getAttribute('data-paper');
+   say(t.getAttribute('data-v'),t.getAttribute('data-t'));
+   setTimeout(function(){say(P_POST[0],P_POST[1]);},1250);phase=2;return;}
+ if(phase===2&&k==='box'){lock(2600);t.classList.add('done');say(POSTED[0],POSTED[1]);
+   setTimeout(function(){tiles.forEach(function(x){x.classList.remove('done','dim','glow');});
+     paper.src='motiv/paper.svg';say(P_WHO[0],P_WHO[1]);phase=0;},2400);return;}
+ lock(900);var p=phase===0?P_WHO:(phase===1?P_DRAW:P_POST);say(p[0],p[1]);});});
+openGate(1000);
+say("v27493","Who is your letter for? Tap a friend.");
+
+})();</script></body></html>

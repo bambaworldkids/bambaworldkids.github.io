@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pack the Lunchbox — Bamba School</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Verdana,Arial,sans-serif;background:linear-gradient(180deg,#bfe8ff,#fff3d6 55%,#ffe3ec);min-height:100vh;color:#4a2c6d}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 30px}.top{display:flex;align-items:center;gap:12px}.ulla{width:104px;height:104px;object-fit:cover;object-position:78% 30%;border-radius:50%;border:5px solid #fff;box-shadow:0 6px 18px rgba(90,50,140,.25);flex:0 0 auto;background:#fff}
+.bubble{background:#fff;border-radius:26px;padding:16px 18px;font-size:clamp(20px,5vw,30px);font-weight:bold;line-height:1.25;box-shadow:0 6px 18px rgba(90,50,140,.16);position:relative;min-height:76px;display:flex;align-items:center}
+.bubble:before{content:"";position:absolute;left:-12px;top:38px;border:7px solid transparent;border-right-color:#fff}
+.hero{width:100%;max-height:240px;object-fit:cover;border-radius:28px;border:5px solid #fff;margin-top:14px;box-shadow:0 8px 22px rgba(90,50,140,.2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin-top:20px}
+.tile{border:5px solid #fff;background:#fff;border-radius:30px;padding:14px 8px 10px;cursor:pointer;box-shadow:0 8px 20px rgba(90,50,140,.18);text-align:center;transition:transform .25s,opacity .4s,filter .4s;font-family:inherit}
+.tile img{width:100%;height:118px;object-fit:contain;pointer-events:none}.tile .char{object-fit:cover;border-radius:22px}
+.tile span{display:block;font-size:21px;font-weight:bold;color:#5b3a8e;margin-top:6px}
+.tile:active{transform:scale(.96)}.tile.dim{opacity:.35;filter:saturate(.4)}.tile.glow{outline:6px solid #ffd93d;animation:bounce .7s infinite alternate}
+.tile.done{outline:6px solid #51cf66;background:#eaffef}.tile.hide{visibility:hidden}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+@keyframes wiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-34px)}}
+@keyframes run{0%{transform:translateX(-14px)}50%{transform:translateX(14px) translateY(-6px)}100%{transform:translateX(-14px)}}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes slide{0%{transform:translate(-16px,-14px)}100%{transform:translate(16px,14px)}}
+@keyframes swing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.anim-wiggle img{animation:wiggle .5s 3}.anim-jump img{animation:jump .55s 3}.anim-run img{animation:run .45s 4}.anim-spin img{animation:spin .8s 2}.anim-slide img{animation:slide .6s 3 alternate}.anim-swing img{animation:swing .6s 4;transform-origin:top center}
+.again{display:block;margin:22px auto 0;border:5px solid #fff;background:#845ef7;border-radius:50%;width:92px;height:92px;cursor:pointer;box-shadow:0 8px 20px rgba(90,50,140,.3)}
+.again img{width:58px;height:58px}.row{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.slot{width:86px;height:86px;border-radius:24px;background:rgba(255,255,255,.65);border:4px dashed #b197fc;display:flex;align-items:center;justify-content:center}
+.slot img{width:72px;height:72px;object-fit:contain}.slot.filled{border-style:solid;border-color:#51cf66;background:#fff}
+.lunchbox{text-align:center;margin-top:16px}.lunchbox img{width:min(300px,70vw);transition:transform .6s}.lunchbox.closed img{transform:scale(.92);filter:brightness(.92)}
+.heart{position:fixed;font-size:0;width:26px;height:26px;pointer-events:none;z-index:9}
+@media(max-width:480px){.ulla{width:82px;height:82px}.grid{grid-template-columns:repeat(2,1fr)}.tile img{height:96px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.flagimg{height:64px!important}.charimg{height:96px!important;object-fit:cover;border-radius:22px}
+.bagrow{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap;align-items:center}
+.baglabel{font-size:19px;font-weight:bold;color:#5b3a8e}
+</style></head>
+<body><main class="wrap">
+<div class="top"><img class="ulla" src="bilder/scene-ulla-close.png" alt="Ulla the owl teacher"><div class="bubble" id="bubble"></div></div>
+<div class="lunchbox"><img src="motiv/matlada.svg" alt="Lunchbox"></div><div class="row" id="boxslots"><div class="slot"></div><div class="slot"></div><div class="slot"></div></div><div class="bagrow"><span class="baglabel">School bag</span><img src="motiv/klader-ryggsack.svg" alt="School bag" style="width:74px;height:74px"><span id="bagslots" style="display:flex;gap:10px"><span class="slot"></span><span class="slot"></span></span></div><div class="grid" id="grid"></div><button class="again" id="again" aria-label="Play again"><img src="motiv/pil.svg" alt=""></button>
+</main><script>
+const $=s=>document.querySelector(s);
+function say(slug,text){const b=$('#bubble');if(b)b.textContent=text;try{const a=new Audio('rost/'+slug+'.mp3');a.play().catch(()=>{});}catch(e){}}
+function praise(p){say(p[0],p[1]);}
+function celebrate(el){if(!el)return;el.classList.add('done');}
+function anim(el,t){el.classList.remove('anim-wiggle','anim-jump','anim-run','anim-spin','anim-slide','anim-swing');void el.offsetWidth;el.classList.add('anim-'+(t.anim||'wiggle'));}
+
+const TILES=[{"label": "Crayon", "img": "motiv/kritor.svg", "v": "v10397", "say": "Crayon.", "anim": "wiggle"}, {"label": "Apple", "img": "motiv/mat-apple.svg", "v": "v10376", "say": "Apple.", "anim": "wiggle"}, {"label": "Bread", "img": "motiv/mat-brod.svg", "v": "v10377", "say": "Bread.", "anim": "wiggle"}, {"label": "Ball", "img": "motiv/boll.svg", "v": "v10398", "say": "Ball.", "anim": "wiggle"}, {"label": "Cheese", "img": "motiv/ost.svg", "v": "v10378", "say": "Cheese.", "anim": "wiggle"}, {"label": "Water", "img": "motiv/vatten.svg", "v": "v10374", "say": "Water.", "anim": "wiggle"}, {"label": "Milk", "img": "motiv/mat-mjolk.svg", "v": "v10375", "say": "Milk.", "anim": "wiggle"}];const FOOD=[false, true, true, false, true, true, true];const INTRO=["v10395", "Pack the lunchbox!"];const BAGLINE=["v10396", "That goes in the school bag!"];const SCHOOLBAG=["v10400", "School bag."];const LUNCHBOX=["v10399", "Lunchbox."];const YUM=["v10401", "Yum yum! Well done!"];
+let packed=0,busy=false;
+function render(){packed=0;busy=false;
+ document.querySelectorAll('.slot').forEach(s=>{s.classList.remove('filled');s.innerHTML='';});
+ const g=$('#grid');g.innerHTML='';
+ TILES.forEach((t,i)=>{const b=document.createElement('button');b.className='tile';b.dataset.i=i;b.setAttribute('aria-label',t.label);
+  b.innerHTML='<img src="'+t.img+'" alt="'+t.label+'"><span>'+t.label+'</span>';b.onclick=()=>tap(b,i);g.appendChild(b);});
+ say(INTRO[0],INTRO[1]);}
+function fill(id,t){const s=[...document.querySelectorAll(id+' .slot')].find(x=>!x.classList.contains('filled'));
+ if(s){s.classList.add('filled');s.innerHTML='<img src="'+t.img+'" alt="'+t.label+'">';}}
+function tap(el,i){if(busy||el.classList.contains('done'))return;const t=TILES[i];anim(el,t);
+ if(FOOD[i]){celebrate(el);fill('#boxslots',t);say(t.v,t.say);packed++;
+   if(packed>=3){busy=true;setTimeout(()=>say(LUNCHBOX[0],LUNCHBOX[1]),1500);
+     setTimeout(()=>{say(YUM[0],YUM[1]);busy=false;},3100);}}
+ else{celebrate(el);fill('#bagslots',t);say(t.v,t.say);
+   setTimeout(()=>say(BAGLINE[0],BAGLINE[1]),1400);
+   setTimeout(()=>say(SCHOOLBAG[0],SCHOOLBAG[1]),3300);}}
+$('#again').onclick=render;
+render();
+
+</script></body></html>

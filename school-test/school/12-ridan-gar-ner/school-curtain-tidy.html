@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Curtain — Tidy — Bamba School</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Verdana,Arial,sans-serif;min-height:100vh;color:#4a2c6d;background:linear-gradient(180deg,#fff3bf 0,#ffe8cc 45%,#e7f5e9 100%)}
+body.dimwarm{background:linear-gradient(180deg,#6b4666 0,#8a5a4a 55%,#a9744f 100%);color:#fff3e0}
+.wrap{max-width:800px;margin:0 auto;padding:14px 14px 36px}.top{display:flex;align-items:center;gap:12px}
+.ulla{width:104px;height:104px;object-fit:cover;object-position:76% 35%;border-radius:50%;border:5px solid #fff;box-shadow:0 6px 18px rgba(120,70,20,.3);flex:0 0 auto;background:#fff}
+.bubble{background:#fff;border-radius:26px;padding:16px 18px;font-size:clamp(19px,5vw,29px);font-weight:bold;line-height:1.25;box-shadow:0 6px 18px rgba(120,70,20,.22);min-height:76px;display:flex;align-items:center;flex:1;color:#4a2c6d}
+.bubble.pulse{animation:pulse .8s ease}@keyframes pulse{0%{transform:scale(1)}40%{transform:scale(1.045)}100%{transform:scale(1)}}
+.ring{width:58px;height:58px;border-radius:50%;flex:0 0 auto;background:conic-gradient(#ff6b6b,#ffa94d,#ffd93d,#51cf66,#4dabf7,#9775fa,#ff6b6b);display:flex;align-items:center;justify-content:center}
+.ring i{width:42px;height:42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:bold;color:#5b3a8e}
+.stage{display:flex;justify-content:center;margin-top:16px;gap:12px;flex-wrap:wrap}.stagecard{background:rgba(255,255,255,.94);border:5px solid #fff;border-radius:30px;padding:8px 20px;text-align:center;position:relative;transition:background 1.2s ease,box-shadow 1.2s ease}
+.stagecard img{height:118px;max-width:220px;object-fit:contain}.stagecard img.photo{border-radius:24px;width:150px;object-fit:cover}.stagecard img.photo[src*="scene-ulla"]{object-position:76% 35%}
+.stagecard img.token{height:64px;position:absolute;top:-18px;right:-6px;transform:rotate(10deg)}
+.stagecard span{display:block;font-size:19px;font-weight:bold;color:#5b3a8e}
+.stagecard.glow-warm{background:#fff0c2;box-shadow:0 0 44px 14px rgba(255,190,70,.75)}
+.stagecard.glow-star{background:#dbe0ff;box-shadow:0 0 44px 14px rgba(130,140,255,.65)}
+.stagecard.glow-moon{background:#e3ecff;box-shadow:0 0 44px 14px rgba(170,200,255,.7)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:20px}
+.tile{border:5px solid #fff;background:#fff;border-radius:30px;padding:14px 8px 10px;cursor:pointer;box-shadow:0 8px 20px rgba(120,70,20,.25);text-align:center;transition:transform .25s,opacity .4s;font-family:inherit;min-height:156px;position:relative}
+.tile img{width:100%;height:118px;object-fit:contain;pointer-events:none}.tile img.photo{border-radius:24px;width:118px;object-fit:cover}
+.tile span{display:block;font-size:20px;font-weight:bold;color:#5b3a8e;margin-top:6px;pointer-events:none}
+.tile:active{transform:scale(.96)}.tile.dim{opacity:.35}.tile.glow{outline:7px solid #ffd93d;animation:bounce .7s infinite alternate}
+.tile.done{outline:7px solid #51cf66;background:#eaffef}.tile.twinkle img{animation:twinkle .9s ease}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+@keyframes twinkle{0%{transform:scale(1)}40%{transform:scale(1.18) rotate(4deg)}100%{transform:scale(1)}}
+.chips{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}.chip{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.55);border:4px dashed #fff}
+.chip.done{background:#51cf66;border-style:solid}</style></head>
+<body class=""><div class="wrap"><div class="top"><img class="ulla" src="bilder/scene-ulla-close.png" alt="Ulla"><div class="bubble" id="bubble">Tidy the stage. Tap each thing&#x27;s place.</div><div class="ring"><i>N2</i></div></div>
+<div class="stage"><div class="stagecard"><img class="" id="stageimg" src="motiv/crown.svg" alt=""><span id="stagecap">the crown</span></div><div class="stagecard"><img class="photo" src="bilder/scene-ulla-close.png" alt=""><span>Ulla is here</span></div></div><div class="chips"><div class="chip"></div><div class="chip"></div><div class="chip"></div></div><div class="grid"><button class="tile"  ><img class="" src="motiv/costume-door.svg" alt=""><span>costume room</span></button><button class="tile"  ><img class="" src="motiv/prop-box.svg" alt=""><span>the box</span></button><button class="tile"  ><img class="" src="motiv/chair.svg" alt=""><span>the chair</span></button></div></div><script>(function(){
+var bubble=document.getElementById('bubble');
+var sayToken=0,ready=false,busy=false,curA=null;
+function say(slug,text){if(!slug)return;sayToken++;bubble.textContent=(text.indexOf('[LJUD')===0)?'Listen...':text;bubble.classList.remove('pulse');void bubble.offsetWidth;bubble.classList.add('pulse');try{if(curA){curA.pause();}curA=new Audio('rost/'+slug+'.mp3');var p=curA.play();if(p&&p.catch){p.catch(function(){});}}catch(e){}}
+function sayLater(slug,text,ms){var tk=sayToken;setTimeout(function(){if(tk===sayToken)say(slug,text);},ms);}
+function tw(t){t.classList.remove('twinkle');void t.offsetWidth;t.classList.add('twinkle');setTimeout(function(){t.classList.remove('twinkle');},950);}
+setTimeout(function(){ready=true;document.body.setAttribute('data-ready','1');},1000);
+var LADDER=[["v26073", "Good trying, friend. Listen again."], ["v26074", "Watch me. Like this."], ["v26075", "Let's do it together."]];
+function ladderSay(w){var L=LADDER[Math.min(w,3)-1];say(L[0],L[1]);}
+var ROUNDS=[{"img": "motiv/crown.svg", "cap": "the crown", "ok": 0, "prompt": ["v26094", "Where does the crown go?"], "praise": ["v26095", "Thank you. The crown hangs in the costume room."], "place": "the crown in its place"}, {"img": "motiv/star-prop.svg", "cap": "the star", "ok": 1, "prompt": ["v26096", "Where does the star go?"], "praise": ["v26097", "Thank you. The star rests in the box."], "place": "the star in its place"}, {"img": "motiv/cushion.svg", "cap": "the cushion", "ok": 2, "prompt": ["v26098", "Where does the cushion go?"], "praise": ["v26099", "Thank you. The cushion sits on the chair."], "place": "the cushion in its place"}];var CLOSE=["v26100", "Everything has a place. Nothing is thrown away."];
+var tiles=Array.prototype.slice.call(document.querySelectorAll('.tile'));
+var chipEls=Array.prototype.slice.call(document.querySelectorAll('.chip'));
+var stageImg=document.getElementById('stageimg'),stageCap=document.getElementById('stagecap');
+var round=0,wrong=0;
+function showRound(){var rd=ROUNDS[round];stageImg.src=rd.img;stageCap.textContent=rd.cap;
+ tiles.forEach(function(t){t.classList.remove('dim','glow','done');});say(rd.prompt[0],rd.prompt[1]);}
+function correct(){var rd=ROUNDS[round];say(rd.praise[0],rd.praise[1]);
+ tiles[rd.ok].classList.add('done');tiles[rd.ok].classList.remove('glow','dim');
+ stageCap.textContent=rd.place;
+ if(chipEls[round])chipEls[round].classList.add('done');
+ round++;wrong=0;busy=true;
+ setTimeout(function(){busy=false;
+   if(round<ROUNDS.length)showRound();
+   else{stageImg.src='motiv/tidy-stage.svg';stageCap.textContent='the tidy stage';say(CLOSE[0],CLOSE[1]);}},2100);}
+tiles.forEach(function(t,idx){t.addEventListener('click',function(){if(!ready||busy)return;tw(t);
+ if(round>=ROUNDS.length)return;
+ if(idx===ROUNDS[round].ok){correct();return;}
+ wrong++;busy=true;
+ if(wrong===1){t.classList.add('dim');ladderSay(1);setTimeout(function(){busy=false;},900);}
+ else if(wrong===2){tiles[ROUNDS[round].ok].classList.add('glow');ladderSay(2);setTimeout(function(){busy=false;},900);}
+ else{ladderSay(3);setTimeout(function(){correct();},1100);}
+});});
+setTimeout(function(){if(round===0&&!busy)showRound();},1150);
+
+say("v26093","Tidy the stage. Tap each thing's place.");
+})();</script></body></html>

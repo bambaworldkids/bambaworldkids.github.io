@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>In the Museum — Bamba School</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Verdana,Arial,sans-serif;background:linear-gradient(180deg,#bfe8ff,#fff3d6 55%,#ffe3ec);min-height:100vh;color:#4a2c6d}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 30px}.top{display:flex;align-items:center;gap:12px}.ulla{width:104px;height:104px;object-fit:cover;object-position:78% 30%;border-radius:50%;border:5px solid #fff;box-shadow:0 6px 18px rgba(90,50,140,.25);flex:0 0 auto;background:#fff}
+.bubble{background:#fff;border-radius:26px;padding:16px 18px;font-size:clamp(20px,5vw,30px);font-weight:bold;line-height:1.25;box-shadow:0 6px 18px rgba(90,50,140,.16);position:relative;min-height:76px;display:flex;align-items:center;flex:1}
+.bubble:before{content:"";position:absolute;left:-12px;top:38px;border:7px solid transparent;border-right-color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin-top:20px}
+.tile{border:5px solid #fff;background:#fff;border-radius:30px;padding:14px 8px 10px;cursor:pointer;box-shadow:0 8px 20px rgba(90,50,140,.18);text-align:center;transition:transform .25s,opacity .4s,filter .4s;font-family:inherit}
+.tile img{width:100%;height:118px;object-fit:contain;pointer-events:none}.tile .char{object-fit:cover;border-radius:22px}
+.tile span{display:block;font-size:21px;font-weight:bold;color:#5b3a8e;margin-top:6px}
+.tile:active{transform:scale(.96)}.tile.dim{opacity:.35;filter:saturate(.4)}.tile.glow{outline:6px solid #ffd93d;animation:bounce .7s infinite alternate}
+.tile.done{outline:6px solid #51cf66;background:#eaffef}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+@keyframes wiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-34px)}}
+.anim-wiggle img{animation:wiggle .5s 3}.anim-jump img{animation:jump .55s 3}
+.again{display:block;margin:22px auto 0;border:5px solid #fff;background:#845ef7;border-radius:50%;width:92px;height:92px;cursor:pointer;box-shadow:0 8px 20px rgba(90,50,140,.3)}
+.again img{width:58px;height:58px}
+.stage{background:linear-gradient(180deg,#dff3ff,#fff8e6);border:5px solid #fff;border-radius:30px;margin-top:18px;padding:18px 10px 14px;text-align:center;box-shadow:0 8px 22px rgba(90,50,140,.18);min-height:210px}
+.stage .buspic{width:min(560px,92vw);max-height:250px;object-fit:contain;background:#fff;border-radius:24px;border:5px solid #fff}
+.seats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.seat{border:5px solid #fff;background:#fff;border-radius:24px;padding:6px;cursor:pointer;box-shadow:0 6px 16px rgba(90,50,140,.18)}
+.seat img{width:76px;height:76px;object-fit:cover;border-radius:18px;display:block;pointer-events:none}
+.seat.glow{outline:6px solid #ffd93d}.seat.done{outline:6px solid #51cf66;background:#eaffef}
+.numtile{display:flex;align-items:center;justify-content:center;min-height:140px}.numtile .bignum{font-size:clamp(56px,13vw,88px);font-weight:bold;color:#5b3a8e}
+.stars{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:10px}
+.starbtn{border:5px solid #fff;background:#3b2a63;border-radius:28px;padding:12px;cursor:pointer;box-shadow:0 8px 20px rgba(90,50,140,.25)}
+.starbtn img{width:96px;height:96px;pointer-events:none;display:block}.starbtn.done{outline:6px solid #51cf66}.starbtn.glow{outline:6px solid #ffd93d}
+@media(max-width:480px){.ulla{width:82px;height:82px}.grid{grid-template-columns:repeat(2,1fr)}.tile img{height:96px}.seat img{width:58px;height:58px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><main class="wrap">
+<div class="top"><img class="ulla" src="bilder/scene-ulla-close.png" alt="Ulla the owl teacher"><div class="bubble" id="bubble"></div></div>
+<div class="grid" id="grid"></div>
+<button class="again" id="again" aria-label="Play again"><img src="motiv/pil.svg" alt=""></button>
+</main><script>
+const $=s=>document.querySelector(s);
+function say(slug,text){const b=$('#bubble');if(b)b.textContent=text;try{const a=new Audio('rost/'+slug+'.mp3');a.play().catch(()=>{});}catch(e){}}
+const PRAISE=["v13483","Well done, friends!"],MODEL=["v13484","Watch me. Like this."],TOGETHER=["v13485","Let's do it together."];
+function praise(){say(PRAISE[0],PRAISE[1]);}
+function tileBtn(t){const b=document.createElement('button');b.className='tile';b.setAttribute('aria-label',t.label);
+ b.innerHTML='<img class="'+(t.char?'char':'')+'" src="'+t.img+'" alt="'+t.label+'"><span>'+t.label+'</span>';return b;}
+const TILES=[{"label": "dinosaur", "img": "motiv/dinosaur.svg", "v": "v13510", "say": "Dinosaur.", "fv": "v13511", "fact": "A dinosaur lived a long, long time ago."}, {"label": "boat", "img": "motiv/boat.svg", "v": "v13481", "say": "Boat.", "fv": "v13512", "fact": "This boat sailed on the sea."}, {"label": "star", "img": "motiv/star.svg", "v": "v13482", "say": "Star.", "fv": "v13513", "fact": "We can see the stars."}];
+let seen=new Set();
+function render(){seen=new Set();const g=$('#grid');g.innerHTML='';
+ TILES.forEach(t=>{const b=tileBtn(t);b.onclick=()=>{b.classList.add('done','anim-wiggle');say(t.v,t.say);
+   setTimeout(()=>say(t.fv,t.fact),1500);setTimeout(()=>b.classList.remove('anim-wiggle'),1600);
+   seen.add(t.label);
+   if(seen.size===TILES.length)setTimeout(()=>{praise();setTimeout(()=>say("v13520","What a happy trip!"),1700);},3400);};
+  g.appendChild(b);});}
+$('#again').onclick=()=>{say("v13509","Look! We are in the museum.");render();};
+say("v13509","Look! We are in the museum.");render();
+
+</script></body></html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Choose the Roles — Bamba School</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Verdana,Arial,sans-serif;background:linear-gradient(180deg,#ffe3ec,#fff3d6 55%,#d3f9d8);min-height:100vh;color:#4a2c6d}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 30px}.top{display:flex;align-items:center;gap:12px}.ulla{width:104px;height:104px;object-fit:cover;object-position:78% 32%;border-radius:50%;border:5px solid #fff;box-shadow:0 6px 18px rgba(90,50,140,.25);flex:0 0 auto;background:#fff}
+.bubble{background:#fff;border-radius:26px;padding:16px 18px;font-size:clamp(20px,5vw,30px);font-weight:bold;line-height:1.25;box-shadow:0 6px 18px rgba(90,50,140,.16);position:relative;min-height:76px;display:flex;align-items:center;flex:1}
+.bubble:before{content:"";position:absolute;left:-12px;top:38px;border:7px solid transparent;border-right-color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin-top:20px}
+.tile{border:5px solid #fff;background:#fff;border-radius:30px;padding:14px 8px 10px;cursor:pointer;box-shadow:0 8px 20px rgba(90,50,140,.18);text-align:center;transition:transform .25s,opacity .4s,filter .4s;font-family:inherit;position:relative}
+.tile img{width:100%;height:118px;object-fit:contain;pointer-events:none}.tile .char{object-fit:cover;border-radius:22px}
+.tile span{display:block;font-size:21px;font-weight:bold;color:#5b3a8e;margin-top:6px}
+.tile:active{transform:scale(.96)}.tile.dim{opacity:.35;filter:saturate(.4)}.tile.glow{outline:6px solid #ffd93d;animation:bounce .7s infinite alternate}
+.tile.done{outline:6px solid #51cf66;background:#eaffef}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+@keyframes wiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-30px)}}
+@keyframes bowanim{0%,100%{transform:rotate(0) translateY(0)}50%{transform:rotate(9deg) translateY(12px)}}
+@keyframes floatup{from{transform:translateY(0);opacity:1}to{transform:translateY(-130px);opacity:0}}
+.anim-wiggle img{animation:wiggle .5s 3}.anim-jump img{animation:jump .55s 3}.anim-bow img{animation:bowanim .8s 3}
+.again{display:block;margin:22px auto 0;border:5px solid #fff;background:#845ef7;border-radius:50%;width:92px;height:92px;cursor:pointer;box-shadow:0 8px 20px rgba(90,50,140,.3)}
+.again img{width:58px;height:58px}
+.row{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap;align-items:center}
+.slot{width:96px;height:96px;border-radius:24px;background:rgba(255,255,255,.65);border:4px dashed #b197fc;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.slot img{width:62px;height:62px;object-fit:cover;border-radius:16px}.slot .mot{object-fit:contain}.slot small{font-weight:bold;color:#5b3a8e;font-size:14px}
+.slot.filled{border-style:solid;border-color:#51cf66;background:#fff}
+.stage-scene{position:relative;margin-top:18px;border:5px solid #fff;border-radius:30px;overflow:hidden;background:linear-gradient(180deg,#3b4a8f,#7b6fd6 60%,#c5a3e0);box-shadow:0 8px 22px rgba(90,50,140,.25);padding:26px 54px 16px}
+.stage-scene:before,.stage-scene:after{content:"";position:absolute;top:0;bottom:0;width:46px;background:repeating-linear-gradient(90deg,#ff6b9d 0 12px,#e64980 12px 24px);z-index:2}
+.stage-scene:before{left:0;border-radius:0 0 26px 0}.stage-scene:after{right:0;border-radius:0 0 0 26px}
+.sky-mot{position:absolute;width:64px;height:64px;z-index:1}
+.actors{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;position:relative;z-index:3}
+.floor{height:26px;margin:14px -40px -16px;background:repeating-linear-gradient(90deg,#e8b06a 0 44px,#d99a4e 44px 88px);position:relative;z-index:1}
+.badge{position:absolute;top:6px;right:6px;width:44px!important;height:44px!important}
+.gangrow{display:none;gap:8px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.gangrow.show{display:flex}.gangrow figure{margin:0;text-align:center;width:82px}
+.gangrow img{width:82px;height:82px;object-fit:cover;border-radius:22px;border:4px solid #fff;box-shadow:0 6px 14px rgba(90,50,140,.2)}
+.gangrow figcaption{font-weight:bold;color:#5b3a8e;font-size:14px;margin-top:3px}
+.gangrow.bowing img{animation:bowanim .8s 3}
+.heart{position:fixed;width:30px;height:30px;pointer-events:none;z-index:9;animation:floatup 1.8s ease-out forwards}
+.big-one{max-width:300px;margin:20px auto 0;display:block;width:100%}
+@media(max-width:480px){.ulla{width:82px;height:82px}.grid{grid-template-columns:repeat(2,1fr)}.tile img{height:96px}.stage-scene{padding:20px 40px 12px}.actors{gap:8px}.actors .tile span{font-size:16px}.actors .tile img{height:82px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><main class="wrap">
+<div class="top"><img class="ulla" src="bilder/scene-ulla-close.png" alt="Ulla the owl teacher"><div class="bubble" id="bubble"></div></div>
+<div class="row" id="slots"></div><div class="grid" id="grid"></div>
+<button class="again" id="again" aria-label="Play again"><img src="motiv/pil.svg" alt=""></button>
+</main><script>const $=s=>document.querySelector(s);
+function say(slug,text){const b=$('#bubble');if(b)b.textContent=text;try{const a=new Audio('rost/'+slug+'.mp3');const p=a.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}}
+function hearts(){for(let i=0;i<7;i++){const h=document.createElement('img');h.src='motiv/hjarta.svg';h.className='heart';h.style.left=(12+i*12)+'%';h.style.bottom='18%';document.body.appendChild(h);setTimeout(()=>h.remove(),1900);}}
+
+const FRIENDS=[{name:'Bamba',img:'bilder/bamba.jpg'},{name:'Fifi',img:'bilder/fifi.jpg'},{name:'Momo',img:'bilder/momo.jpg'},{name:'Zini',img:'bilder/zini.jpg'}];
+const ROLES=[{role:'Star',mot:'motiv/stjarna.svg',prompt:['v13286','Who is the star? Tap a friend.']},
+{role:'Moon',mot:'motiv/mane.svg',prompt:['v13287','Who is the moon? Tap a friend.']},
+{role:'Narrator',mot:'motiv/replik.svg',prompt:['v13288','Ulla is the narrator. Tap Ulla.']}];
+let step=0,chosen=[],busy=false;
+const SLOTWORD=[['v13281','Star.'],['v13282','Moon.'],['v13283','Line.']];
+function slots(){const s=$('#slots');s.innerHTML='';ROLES.forEach((r,i)=>{const d=document.createElement('button');d.className='slot'+(chosen[i]?' filled':'');d.setAttribute('aria-label',r.role);d.onclick=()=>say(SLOTWORD[i][0],SLOTWORD[i][1]);
+ d.innerHTML='<img class="'+(chosen[i]?'':'mot')+'" src="'+(chosen[i]?chosen[i].img:r.mot)+'" alt="'+r.role+'"><small>'+r.role+'</small>';s.appendChild(d);});}
+function render(){slots();const g=$('#grid');g.innerHTML='';
+ if(step>=ROLES.length){say('v13289','Wonderful! Our friends are ready.');hearts();return;}
+ say(ROLES[step].prompt[0],ROLES[step].prompt[1]);
+ if(step===2){const b=document.createElement('button');b.className='tile glow big-one';b.setAttribute('aria-label','Ulla');
+  b.innerHTML='<img class="char" src="bilder/scene-ulla-close.png" style="object-position:78% 32%" alt="Ulla"><span>Ulla</span>';
+  b.onclick=()=>pick(b,{name:'Ulla',img:'bilder/scene-ulla-close.png'});g.appendChild(b);return;}
+ FRIENDS.filter(f=>!chosen.some(c=>c.name===f.name)).forEach(f=>{const b=document.createElement('button');b.className='tile';b.setAttribute('aria-label',f.name);
+  b.innerHTML='<img class="char" src="'+f.img+'" alt="'+f.name+'"><span>'+f.name+'</span>';b.onclick=()=>pick(b,f);g.appendChild(b);});}
+function pick(el,f){if(busy)return;busy=true;el.classList.add('done','anim-jump');chosen[step]=f;slots();
+ say('v13290','Lovely choice!');setTimeout(()=>{busy=false;step++;render();},1300);}
+function start(){step=0;chosen=[];busy=false;say('v13285','Our play is The Little Star.');setTimeout(render,1400);}
+$('#again').onclick=start;start();
+</script></body></html>

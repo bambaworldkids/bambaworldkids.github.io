@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Garden in Every Season — Bamba School</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Verdana,Arial,sans-serif;background:linear-gradient(180deg,#bfe8ff,#fff3d6 55%,#ffe3ec);min-height:100vh;color:#4a2c6d}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 30px}.top{display:flex;align-items:center;gap:12px}.ulla{width:104px;height:104px;object-fit:cover;object-position:78% 30%;border-radius:50%;border:5px solid #fff;box-shadow:0 6px 18px rgba(90,50,140,.25);flex:0 0 auto;background:#fff}
+.bubble{background:#fff;border-radius:26px;padding:16px 18px;font-size:clamp(20px,5vw,30px);font-weight:bold;line-height:1.25;box-shadow:0 6px 18px rgba(90,50,140,.16);position:relative;min-height:76px;display:flex;align-items:center}
+.bubble:before{content:"";position:absolute;left:-12px;top:38px;border:7px solid transparent;border-right-color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin-top:20px}
+.grid.seasons{grid-template-columns:repeat(2,1fr)}
+.tile{border:5px solid #fff;background:#fff;border-radius:30px;padding:14px 8px 10px;cursor:pointer;box-shadow:0 8px 20px rgba(90,50,140,.18);text-align:center;transition:transform .25s,opacity .4s,filter .4s;font-family:inherit}
+.tile img{width:100%;height:118px;object-fit:contain;pointer-events:none}
+.grid.seasons .tile img{height:150px}
+.tile span{display:block;font-size:21px;font-weight:bold;color:#5b3a8e;margin-top:6px}
+.tile:active{transform:scale(.96)}.tile.dim{opacity:.35;filter:saturate(.4)}.tile.glow{outline:6px solid #ffd93d;animation:bounce .7s infinite alternate}
+.tile.done{outline:6px solid #51cf66;background:#eaffef}.tile.lit{outline:6px solid #ffd93d;background:#fff9db}
+.tile.soft{animation:softbounce .6s 2}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+@keyframes softbounce{0%,100%{transform:translateY(0)}40%{transform:translateY(-12px)}}
+@keyframes wiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-34px)}}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes swing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes growup{from{transform:scale(.2) translateY(30px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+.anim-wiggle img{animation:wiggle .5s 3}.anim-jump img{animation:jump .55s 3}.anim-spin img{animation:spin .8s 2}.anim-swing img{animation:swing .6s 4;transform-origin:top center}
+.again{display:block;margin:22px auto 0;border:5px solid #fff;background:#845ef7;border-radius:50%;width:92px;height:92px;cursor:pointer;box-shadow:0 8px 20px rgba(90,50,140,.3)}
+.again img{width:58px;height:58px}
+.stage{margin-top:18px;background:linear-gradient(180deg,#d3f9d8,#fff3d6);border:5px solid #fff;border-radius:28px;min-height:170px;display:flex;align-items:flex-end;justify-content:center;gap:8px;padding:14px;box-shadow:0 8px 20px rgba(90,50,140,.16);position:relative;overflow:hidden}
+.stage .bed{width:min(300px,64vw)}
+.stage .sproutimg{width:110px;display:none}
+.stage .sproutimg.show{display:block;animation:growup 1.2s ease both}
+.stage .sunimg{width:86px;position:absolute;top:10px;right:14px;opacity:.35;filter:saturate(.4);transition:opacity .8s,filter .8s}
+.stage .sunimg.lit{opacity:1;filter:none;animation:spin 6s linear infinite}
+@media(max-width:480px){.ulla{width:82px;height:82px}.grid{grid-template-columns:repeat(2,1fr)}.tile img{height:96px}.grid.seasons .tile img{height:120px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><main class="wrap">
+<div class="top"><img class="ulla" src="bilder/scene-ulla-close.png" alt="Ulla the owl teacher"><div class="bubble" id="bubble"></div></div>
+<div class="grid" id="grid"></div>
+<button class="again" id="again" aria-label="Play again"><img src="motiv/pil.svg" alt=""></button>
+</main><script>
+const $=s=>document.querySelector(s);
+function say(slug,text){const b=$('#bubble');if(b)b.textContent=text;try{const a=new Audio('rost/'+slug+'.mp3');a.play().catch(()=>{});}catch(e){}}
+function sayLine(p){say(p[0],p[1]);}
+function tileHTML(t){return '<img src="'+t.img+'" alt="'+t.label+'"><span>'+t.label+'</span>';}
+const PRAISE=["v13409", "Well done, friends!"],MODEL=["v13410", "Look, friends. Like this."],TOGETHER=["v13411", "Let's do it together."],CLOSING=["v13412", "Lovely work in the garden, friends!"];
+const TILES=[{"label": "Spring", "img": "motiv/tradgard-var.svg", "v": "v13384", "say": "Spring.", "anim": "jump", "fact": ["v13401", "In spring, little sprouts grow."]}, {"label": "Summer", "img": "motiv/tradgard-sommar.svg", "v": "v13385", "say": "Summer.", "anim": "swing", "fact": ["v13402", "In summer, the flowers bloom."]}, {"label": "Autumn", "img": "motiv/tradgard-host.svg", "v": "v13386", "say": "Autumn.", "anim": "wiggle", "fact": ["v13403", "In autumn, we pick the carrots."]}, {"label": "Winter", "img": "motiv/tradgard-vinter.svg", "v": "v13387", "say": "Winter.", "anim": "swing", "fact": ["v13404", "The garden is sleeping."]}];const INTRO=["v13400", "Tap a season, friends."];
+const g=$('#grid');g.classList.add('seasons');
+TILES.forEach(t=>{const b=document.createElement('button');b.className='tile';b.setAttribute('aria-label',t.label);b.innerHTML=tileHTML(t);
+b.onclick=()=>{document.querySelectorAll('.tile').forEach(x=>x.classList.remove('done'));b.classList.add('done','anim-'+t.anim);
+ say(t.v,t.say);setTimeout(()=>sayLine(t.fact),1300);setTimeout(()=>b.classList.remove('anim-'+t.anim),1700);};g.appendChild(b);});
+$('#again').onclick=()=>{document.querySelectorAll('.tile').forEach(x=>x.classList.remove('done'));sayLine(INTRO);};
+sayLine(INTRO);
+</script></body></html>

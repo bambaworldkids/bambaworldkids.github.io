@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lili's Song — Bamba School</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Verdana,Arial,sans-serif;min-height:100vh;color:#4a2c6d;background:linear-gradient(180deg,#e3d7fb,#fdf0d5 55%,#d8f3ee)}
+.wrap{max-width:780px;margin:0 auto;padding:14px 14px 34px}.top{display:flex;align-items:center;gap:12px}
+.ulla{width:104px;height:104px;object-fit:cover;object-position:78% 30%;border-radius:50%;border:5px solid #fff;box-shadow:0 6px 18px rgba(90,50,140,.25);flex:0 0 auto;background:#fff}
+.bubble{background:#fff;border-radius:26px;padding:16px 18px;font-size:clamp(20px,5vw,30px);font-weight:bold;line-height:1.25;box-shadow:0 6px 18px rgba(90,50,140,.16);position:relative;min-height:76px;display:flex;align-items:center;flex:1}
+.bubble:before{content:"";position:absolute;left:-12px;top:38px;border:7px solid transparent;border-right-color:#fff}
+.ring{width:58px;height:58px;border-radius:50%;flex:0 0 auto;background:conic-gradient(#ff6b6b,#ffa94d,#ffd93d,#51cf66,#4dabf7,#9775fa,#ff6b6b);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(90,50,140,.25)}
+.ring i{width:42px;height:42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:bold;color:#5b3a8e;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin-top:20px}.grid.three{grid-template-columns:repeat(3,1fr)}.grid.four{grid-template-columns:repeat(4,1fr)}
+.tile{border:5px solid #fff;background:#fff;border-radius:30px;padding:14px 8px 10px;cursor:pointer;box-shadow:0 8px 20px rgba(90,50,140,.18);text-align:center;transition:transform .25s,opacity .4s,filter .4s;font-family:inherit;min-height:150px;position:relative}
+.tile img{width:100%;height:118px;object-fit:contain;pointer-events:none}.tile img.photo{border-radius:50%;width:118px;object-fit:cover}
+.tile span{display:block;font-size:21px;font-weight:bold;color:#5b3a8e;margin-top:6px}
+.tile .token{overflow:hidden;position:absolute;right:6px;top:6px;width:54px;height:54px;background:#fff;border:3px solid #ffe3ec;border-radius:50%;padding:6px;pointer-events:none}
+.tile .token img{width:100%;height:100%;object-fit:contain}
+.tile:active{transform:scale(.96)}.tile.dim{opacity:.35;filter:saturate(.4)}.tile.glow{outline:6px solid #ffd93d;animation:bounce .7s infinite alternate}
+.tile.softglow{outline:5px solid rgba(255,217,61,.55)}.tile.done{outline:6px solid #51cf66;background:#eaffef}
+.tile .gift{position:absolute;right:6px;bottom:34px;width:56px;height:56px;display:none;pointer-events:none}.tile.done .gift{display:block}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-10px)}}@keyframes wiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-30px)}}
+.anim-wiggle img{animation:wiggle .5s 3}.anim-jump img{animation:jump .55s 3}
+.strip{display:flex;gap:12px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.strip .tile{min-height:0;flex:1;max-width:170px}
+.nowbox{display:flex;justify-content:center;margin-top:20px}.nowbox .tile{width:min(260px,70vw)}
+.nowbox .tile img.main{height:170px}.nowbox .tile img.photo{width:170px}
+.steps{display:flex;gap:12px;justify-content:center;margin-top:18px}.chip{width:76px;height:76px;border-radius:24px;background:rgba(255,255,255,.65);border:4px dashed #b197fc;display:flex;align-items:center;justify-content:center}
+.chip img{width:58px;height:58px;object-fit:contain}.chip.now{border-style:solid;border-color:#ffd93d;background:#fff}.chip.filled{border-style:solid;border-color:#51cf66;background:#eaffef}
+@media(max-width:480px){.ulla{width:82px;height:82px}.grid{grid-template-columns:repeat(2,1fr)}.grid.three{grid-template-columns:repeat(3,1fr);gap:10px}.grid.four{grid-template-columns:repeat(2,1fr)}.tile{min-height:128px}.tile img{height:92px}.tile img.photo{width:92px}.grid.three .tile img{height:80px}.tile span{font-size:18px}.tile .token{width:44px;height:44px}.ring{width:46px;height:46px}.ring i{width:33px;height:33px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style></head>
+<body><main class="wrap">
+<div class="top"><img class="ulla" src="bilder/scene-ulla-close.png" alt="Ulla the owl teacher"><div class="bubble" id="bubble"></div><div class="ring" role="img" aria-label="Rainbow ring level 2"><i>N2</i></div></div>
+<div class="grid" id="grid"></div>
+</main><script>
+const $=s=>document.querySelector(s);
+let seqId=0;const timers=[];
+function later(fn,ms){const id=setTimeout(fn,ms);timers.push(id);return id;}
+function stopSeq(){seqId++;timers.forEach(clearTimeout);timers.length=0;}
+function playVoice(slug){try{const a=new Audio('rost/'+slug+'.mp3');const p=a.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}}
+function say(slug,text){const b=$('#bubble');if(b&&text)b.textContent=text;playVoice(slug);}
+function seq(items){stopSeq();const my=seqId;let t=0;items.forEach(it=>{later(()=>{if(my===seqId)say(it[0],it[1]);},t);t+=(it[2]||1900);});return t;}
+function tile(label,img,photo,token){const b=document.createElement('button');b.className='tile';b.setAttribute('aria-label',label);b.dataset.key=label;
+ b.innerHTML='<img class="main'+(photo?' photo':'')+'" src="'+img+'" alt="'+label+'">'+(token?'<span class="token"><img src="'+token+'" alt=""></span>':'')+'<span>'+label+'</span>';return b;}
+function wiggle(el){el.classList.remove('anim-wiggle');void el.offsetWidth;el.classList.add('anim-wiggle');}
+function chips(imgs){const c=$('#steps');if(!c)return;c.innerHTML='';imgs.forEach((im,i)=>{const d=document.createElement('div');d.className='chip'+(i===0?' now':'');d.innerHTML='<img src="'+im+'" alt="">';c.appendChild(d);});}
+function chipState(i,state){const c=$('#steps');if(!c||!c.children[i])return;c.children[i].className='chip '+state;}
+/* choice with 3-step error ladder: dampen+repeat -> model shows -> do together. Never ends on error. */
+function makeChoice(gridEl,items,correct,prompt,target,ladder,onDone,support){
+ gridEl.innerHTML='';gridEl.className='grid three';let wrong=0,done=false;const btns=[];
+ items.forEach((it,i)=>{const b=tile(it.label,it.img,it.photo,it.token);if(support&&i===correct)b.classList.add('softglow');
+  b.onclick=()=>{if(done)return;stopSeq();
+   if(i===correct){done=true;b.classList.remove('glow','softglow','dim');b.classList.add('done','anim-jump');
+     btns.forEach((x,j)=>{if(j!==correct)x.classList.add('dim');});
+     seq(target.concat([ladder.praise]));later(onDone,1900*(target.length+1)+300);}
+   else{wrong++;b.classList.add('dim');wiggle(b);
+     if(wrong===1){seq([ladder.trying,prompt]);}
+     else if(wrong===2){btns[correct].classList.add('glow');seq([ladder.model,prompt]);}
+     else{btns.forEach((x,j)=>{if(j!==correct)x.classList.add('dim');});btns[correct].classList.add('glow');seq([ladder.together,prompt]);}
+    }};
+  btns.push(b);gridEl.appendChild(b);});
+ return btns;
+}
+/* ordered steps on one persistent grid, same 3-step ladder */
+function makeSequence(gridEl,items,steps,ladder,onDone,intro){
+ gridEl.innerHTML='';gridEl.className='grid three';chips(steps.map(s=>items.find(i=>i.label===s.key).img));
+ const btns={};let idx=0,wrong=0;
+ items.forEach(it=>{const b=tile(it.label,it.img,it.photo,it.token);
+  b.onclick=()=>{if(idx>=steps.length)return;stopSeq();const st=steps[idx];
+   if(it.label===st.key){b.classList.remove('glow','dim');b.classList.add('done','anim-jump');chipState(idx,'filled');
+     const last=idx===steps.length-1;idx++;wrong=0;if(!last)chipState(idx,'now');
+     seq(st.target);later(()=>{if(last)onDone();else seq([steps[idx].prompt]);},1900*st.target.length+300);}
+   else{wrong++;wiggle(b);const correct=btns[st.key];
+     if(wrong===1){b.classList.add('dim');seq([ladder.trying,st.prompt]);}
+     else if(wrong===2){correct.classList.add('glow');seq([ladder.model,st.prompt]);}
+     else{Object.values(btns).forEach(x=>{if(x!==correct&&!x.classList.contains('done'))x.classList.add('dim');});correct.classList.add('glow');seq([ladder.together,st.prompt]);}
+    }};
+  btns[it.label]=b;gridEl.appendChild(b);});
+ seq((intro||[]).concat([steps[0].prompt]));
+}
+/* tap-and-listen meet page */
+function meetPage(tiles,intro,end,gridClass){
+ const g=$('#grid');g.className='grid '+(gridClass||'');let seen={};
+ tiles.forEach(t=>{const b=tile(t.label,t.img,t.photo,t.token);
+  b.onclick=()=>{stopSeq();b.classList.add('done','anim-jump');const first=!seen[t.label];seen[t.label]=1;
+   seq(t.lines);if(first&&Object.keys(seen).length===tiles.length)later(()=>seq(end),1900*t.lines.length+300);};
+  g.appendChild(b);});
+ seq(intro);
+}
+/* two-step missions, flattened steps each a 3-tile choice */
+function missionsPage(steps,ladder,intro,finale){
+ const g=$('#grid');let i=0;
+ function next(){if(i>=steps.length){if(finale)finale();return;}
+  const st=steps[i];makeChoice(g,st.items,st.correct,st.prompt,st.target,ladder,()=>{i++;next();},st.support);
+  if(i===0)seq(intro.concat([st.prompt]));else seq([st.prompt]);}
+ next();
+}
+
+meetPage([{"label": "hello", "img": "bilder/lili.jpg", "photo": true, "lines": [["v18678", "Hello, friends, I am Lili!"]], "token": "motiv/not.svg"}, {"label": "sing and play", "img": "motiv/not.svg", "photo": false, "lines": [["v18679", "Today we sing and play."]]}, {"label": "tomorrow", "img": "bilder/scene-ulla-close.png", "photo": true, "lines": [["v18680", "Tomorrow Ulla is back again!"]], "token": "motiv/dorr.svg"}],[["v18699", "This is my song. Tap the pictures."]],[["v18700", "Thank you, friends!"]],'three');
+</script></body></html>

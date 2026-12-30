@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Winter Help for the Animals — Hedgehog — Bamba School</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Verdana,Arial,sans-serif;min-height:100vh;color:#4a2c6d;background:linear-gradient(180deg,#fff3bf 0,#ffe8cc 45%,#e7f5e9 100%)}
+.wrap{max-width:800px;margin:0 auto;padding:14px 14px 36px}.top{display:flex;align-items:center;gap:12px}
+.ulla{width:104px;height:104px;object-fit:cover;object-position:76% 35%;border-radius:50%;border:5px solid #fff;box-shadow:0 6px 18px rgba(120,70,20,.3);flex:0 0 auto;background:#fff}
+.bubble{background:#fff;border-radius:26px;padding:16px 18px;font-size:clamp(19px,5vw,29px);font-weight:bold;line-height:1.25;box-shadow:0 6px 18px rgba(120,70,20,.22);min-height:76px;display:flex;align-items:center;flex:1}
+.bubble.pulse{animation:pulse .8s ease}@keyframes pulse{0%{transform:scale(1)}40%{transform:scale(1.045)}100%{transform:scale(1)}}
+.ring{width:58px;height:58px;border-radius:50%;flex:0 0 auto;background:conic-gradient(#ff6b6b,#ffa94d,#ffd93d,#51cf66,#4dabf7,#9775fa,#ff6b6b);display:flex;align-items:center;justify-content:center}
+.ring i{width:42px;height:42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:bold;color:#5b3a8e}
+.stage{display:flex;justify-content:center;margin-top:16px;gap:12px;flex-wrap:wrap}.stagecard{position:relative;background:rgba(255,255,255,.92);border:5px solid #fff;border-radius:30px;padding:8px 20px;text-align:center}
+.stagecard img{height:118px;max-width:220px;object-fit:contain}.stagecard img.photo{border-radius:24px;width:150px;object-fit:cover}
+.stagecard span{display:block;font-size:19px;font-weight:bold;color:#5b3a8e}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:20px}
+.tile{position:relative;border:5px solid #fff;background:#fff;border-radius:30px;padding:14px 8px 10px;cursor:pointer;box-shadow:0 8px 20px rgba(120,70,20,.25);text-align:center;transition:transform .25s,opacity .4s;font-family:inherit;min-height:156px}
+.tile img{width:100%;height:118px;object-fit:contain;pointer-events:none}.tile img.photo{border-radius:24px;width:118px;object-fit:cover}
+.tile img.token,.stagecard img.token{position:absolute;top:2px;right:8px;width:56px;height:56px;object-fit:contain;pointer-events:none}
+.tile span{display:block;font-size:20px;font-weight:bold;color:#5b3a8e;margin-top:6px;pointer-events:none}
+.tile:active{transform:scale(.96)}.tile.dim{opacity:.35}.tile.glow{outline:7px solid #ffd93d;animation:bounce .7s infinite alternate}
+.tile.done{outline:7px solid #51cf66;background:#eaffef}.tile.twinkle img{animation:twinkle .9s ease}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+@keyframes twinkle{0%{transform:scale(1)}40%{transform:scale(1.18) rotate(4deg)}100%{transform:scale(1)}}
+.chips{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}.chip{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.55);border:4px dashed #fff}
+.chip.done{background:#51cf66;border-style:solid}
+.basketrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px;background:rgba(255,255,255,.85);border:5px solid #fff;border-radius:30px;padding:14px;min-height:96px}
+.basketrow img{width:64px;height:64px;object-fit:contain}
+.hidden{display:none!important}</style></head>
+<body><div class="wrap"><div class="top"><img class="ulla" src="bilder/scene-ulla-close.png" alt="Ulla"><div class="bubble" id="bubble">Tap a leaf. Make the pile soft and big.</div><div class="ring"><i>N1–N2</i></div></div>
+<div class="stage"><div class="stagecard"><img class="photo" src="bilder/bamba.jpg" alt=""><span>Bamba</span></div><div class="stagecard"><img class="" src="motiv/leaf-pile.svg" alt=""><span>the leaf pile</span></div></div><div class="stage hidden" id="reveal"><div class="stagecard"><img src="motiv/hedgehog-sleep.svg" alt=""><span>sleeping, seen from far away</span></div></div><div class="chips"><div class="chip"></div><div class="chip"></div><div class="chip"></div><div class="chip"></div><div class="chip"></div></div><div class="grid"><button class="tile"><img class="" src="motiv/leaf.svg" alt=""><span>a leaf</span></button><button class="tile"><img class="" src="motiv/leaf-yellow.svg" alt=""><span>a yellow leaf</span></button><button class="tile"><img class="" src="motiv/leaf-red.svg" alt=""><span>a red leaf</span></button><button class="tile"><img class="" src="motiv/leaf-orange.svg" alt=""><span>an orange leaf</span></button><button class="tile"><img class="" src="motiv/leaf-brown.svg" alt=""><span>a brown leaf</span></button></div><div class="basketrow" id="basket"></div></div><script>(function(){
+var bubble=document.getElementById('bubble');
+function say(slug,text){if(!slug)return;bubble.textContent=text;bubble.classList.remove('pulse');void bubble.offsetWidth;bubble.classList.add('pulse');try{var a=new Audio('rost/'+slug+'.mp3');var p=a.play();if(p&&p.catch){p.catch(function(){});}}catch(e){}}
+function tw(t){t.classList.remove('twinkle');void t.offsetWidth;t.classList.add('twinkle');setTimeout(function(){t.classList.remove('twinkle');},950);}
+var tiles=Array.prototype.slice.call(document.querySelectorAll('.tile'));
+var chips=Array.prototype.slice.call(document.querySelectorAll('.chip'));
+var COUNTS=[["v24194", "One leaf."], ["v24195", "Two leaves."], ["v24196", "Three leaves."], ["v24197", "Four leaves."], ["v24198", "Five leaves."]];var FINAL=["v24199", "A hedgehog can sleep here all winter."];var FINAL2=["v24200", "We never touch the hedgehog. We leave it quiet."];
+var doneCount=0;
+tiles.forEach(function(t){t.addEventListener('click',function(){tw(t);
+ if(t.classList.contains('done')){say(COUNTS[Math.min(doneCount,COUNTS.length)-1][0],COUNTS[Math.min(doneCount,COUNTS.length)-1][1]);return;}
+ t.classList.add('done');if(chips[doneCount])chips[doneCount].classList.add('done');
+ var basket=document.getElementById('basket');if(basket){var im=document.createElement('img');im.src=t.querySelector('img').getAttribute('src');im.alt='';basket.appendChild(im);}
+ say(COUNTS[doneCount][0],COUNTS[doneCount][1]);doneCount++;
+ if(doneCount>=tiles.length){var rev=document.getElementById('reveal');if(rev)rev.classList.remove('hidden');
+  setTimeout(function(){say(FINAL[0],FINAL[1]);if(FINAL2)setTimeout(function(){say(FINAL2[0],FINAL2[1]);},1500);},1300);}
+});});
+say("v24193","Tap a leaf. Make the pile soft and big.");
+})();</script></body></html>

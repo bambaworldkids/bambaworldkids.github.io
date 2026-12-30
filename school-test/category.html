@@ -1,0 +1,182 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Category | Bamba World</title><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;padding:0}
+body{font-family:"Baloo 2","Comic Sans MS",Tahoma,system-ui,sans-serif;color:#173a5e;min-height:100dvh;padding:max(env(safe-area-inset-top,0px),16px) 16px max(env(safe-area-inset-bottom,0px),28px);user-select:none;-webkit-user-select:none;transition:background .4s}
+main{max-width:560px;margin:0 auto}
+a.back{display:inline-flex;align-items:center;color:#173a5e;text-decoration:none;font-weight:700;font-size:1.05rem;background:rgba(255,255,255,.75);padding:13px 22px;min-height:52px;border-radius:999px;margin-bottom:10px;box-shadow:0 4px 12px rgba(20,40,80,.18)}
+body.dark{color:#f2f7ff}body.dark a.back{color:#f2f7ff;background:rgba(255,255,255,.16)}
+.head{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.82);border-radius:22px;padding:12px 16px;box-shadow:0 8px 20px rgba(20,40,80,.2)}
+body.dark .head{background:rgba(16,28,54,.72)}
+.head .plate{width:76px;height:76px;border-radius:16px;background:#eef4ff;overflow:hidden;flex:none;display:flex;align-items:center;justify-content:center}
+.head .plate img{width:100%;height:100%;object-fit:cover}
+.head .plate .mw{width:88%;height:88%;display:inline-flex}.head .plate .mw svg{width:100%;height:100%}
+.head h1{font-size:1.55rem;font-weight:800;margin:0;line-height:1.1}
+.head .place{font-weight:700;color:#7c5cbf;font-size:1rem}
+body.dark .head .place{color:#d6bcfa}
+.deco{position:fixed;right:10px;top:86px;width:74px;height:74px;opacity:.95;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(20,40,80,.25))}
+.deco svg{width:100%;height:100%}
+.ringzone{position:relative;margin:26px auto 6px;touch-action:none;cursor:grab}
+.ringzone:active{cursor:grabbing}
+.band{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#ff6b6b 0deg 118deg,#ffd43b 118deg 238deg,#4dabf7 238deg 360deg);box-shadow:0 14px 30px rgba(20,40,80,.35),inset 0 0 0 6px rgba(255,255,255,.55)}
+.centerdisc{position:absolute;border-radius:50%;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 5px rgba(255,255,255,.9),0 6px 16px rgba(20,40,80,.25)}
+.centerdisc img{width:100%;height:100%;object-fit:cover}
+.centerdisc .mw{width:86%;height:86%;display:inline-flex}.centerdisc .mw svg{width:100%;height:100%}
+.marker{position:absolute;left:50%;top:-14px;transform:translateX(-50%);font-size:1.7rem;filter:drop-shadow(0 3px 4px rgba(20,40,80,.4));z-index:5}
+.placebtn{position:absolute;width:86px;height:86px;margin:-43px 0 0 -43px;border-radius:50%;border:4px solid #fff;background:#fdfdfd;box-shadow:0 8px 18px rgba(20,40,80,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;padding:0;z-index:4}
+.placebtn .num{font-size:2rem;font-weight:800;line-height:1;color:#5b3a8e}
+.placebtn .lv{font-size:.72rem;font-weight:800;color:#8a97a8;letter-spacing:.4px}
+.placebtn.sel{outline:5px solid #ffd93d;transform-origin:center}
+.placebtn.empty{opacity:.75;border-style:dashed}
+.spin-hint{text-align:center;font-weight:700;opacity:.75;margin:2px 0 8px}
+.leveltitle{text-align:center;font-size:1.45rem;font-weight:800;margin:10px 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:#fff;border-radius:20px;padding:12px 10px;color:#1e3a5f;box-shadow:0 8px 20px rgba(20,40,80,.28);display:flex;flex-direction:column;align-items:center;gap:7px;text-decoration:none}
+.card:active{transform:scale(.97)}
+.card .plate{width:100%;aspect-ratio:1/1;border-radius:14px;background:#eef4ff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.card .plate img{width:100%;height:100%;object-fit:cover}
+.card .plate .mw{width:86%;height:86%;display:inline-flex}.card .plate .mw svg{width:100%;height:100%}
+.card .nm{font-size:1.08rem;font-weight:800;text-align:center;line-height:1.15}
+.card .tag{font-size:.8rem;font-weight:800;color:#7c5cbf;background:#f1eafd;border-radius:999px;padding:3px 10px}
+.grow{grid-column:1/-1;background:rgba(255,255,255,.65);border:3px dashed rgba(90,110,140,.45);border-radius:20px;padding:22px 14px;text-align:center;font-weight:800;font-size:1.15rem;color:#41618c}
+body.dark .grow{background:rgba(16,28,54,.5);color:#cfe2ff;border-color:rgba(255,255,255,.4)}
+</style></head><body><main>
+<a class="back" id="backlink" href="index.html">⬅ Back</a>
+<div class="head"><span class="plate" id="catface"></span><span><h1 id="catname">…</h1><span class="place" id="placename"></span></span></div>
+<div class="deco" id="deco"></div>
+<div class="ringzone" id="ringzone">
+  <div class="band" id="band"></div>
+  <div class="centerdisc" id="centerdisc"></div>
+  <div class="marker">⭐</div>
+</div>
+<p class="spin-hint">Spin the rainbow ring!</p>
+<div class="leveltitle" id="leveltitle">Level 1</div>
+<div class="grid" id="levelgrid"></div>
+</main>
+<script src="categories.js"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var part = q.get("part") || "learn", catid = q.get("cat") || "";
+  var list = (window.CATEGORIES || {})[part] || [];
+  var cat = null;
+  for (var i = 0; i < list.length; i++) if (list[i].id === catid) cat = list[i];
+  if (!cat) { document.getElementById("catname").textContent = "Not found"; return; }
+  document.getElementById("backlink").href = part + "/index.html";
+  document.getElementById("backlink").textContent = "⬅ " + part.charAt(0).toUpperCase() + part.slice(1);
+  document.title = cat.name + " | Bamba World";
+  function faceHTML(o) {
+    if (o.svg) return '<span class="mw">' + o.svg + "</span>";
+    if (o.img) return '<img src="' + o.img + '" alt="">';
+    return "";
+  }
+  document.getElementById("catface").innerHTML = faceHTML(cat);
+  document.getElementById("centerdisc").innerHTML = faceHTML(cat);
+  document.getElementById("catname").textContent = cat.name;
+  var place = cat.place || {};
+  document.getElementById("placename").textContent = place.name ? ("📍 " + place.name) : "";
+  if (place.bg) document.body.style.background = place.bg;
+  if (place.dark) document.body.classList.add("dark");
+  if (place.decoSvg) document.getElementById("deco").innerHTML = place.decoSvg;
+
+  var zone = document.getElementById("ringzone"), band = document.getElementById("band"),
+      disc = document.getElementById("centerdisc"), grid = document.getElementById("levelgrid"),
+      ltitle = document.getElementById("leveltitle");
+  var SIZE = Math.min(window.innerWidth - 48, 330);
+  zone.style.width = SIZE + "px"; zone.style.height = SIZE + "px";
+  var RADIUS = SIZE / 2 - 46;
+  disc.style.width = (SIZE - 150) + "px"; disc.style.height = (SIZE - 150) + "px";
+  disc.style.left = "75px"; disc.style.top = "75px";
+
+  var btns = [];
+  for (var lv = 1; lv <= 3; lv++) {
+    var b = document.createElement("button");
+    b.className = "placebtn" + ((cat.levels[String(lv)] || []).length ? "" : " empty");
+    b.innerHTML = '<span class="num">' + lv + '</span><span class="lv">LEVEL</span>';
+    b.dataset.level = lv;
+    zone.appendChild(b); btns.push(b);
+  }
+  var R = 0, selected = 1;
+  function render() {
+    band.style.transform = "rotate(" + R + "deg)";
+    btns.forEach(function (b, idx) {
+      var a = (idx * 120 + R) * Math.PI / 180;
+      var x = SIZE / 2 + Math.sin(a) * RADIUS, y = SIZE / 2 - Math.cos(a) * RADIUS;
+      b.style.left = x + "px"; b.style.top = y + "px";
+      b.classList.toggle("sel", selected === idx + 1);
+    });
+  }
+  function showLevel() {
+    ltitle.textContent = "Level " + selected;
+    var places = cat.levels[String(selected)] || [];
+    if (!places.length) {
+      grid.innerHTML = '<div class="grow">🌱 Growing here soon…</div>';
+      return;
+    }
+    grid.innerHTML = "";
+    places.forEach(function (p) {
+      var a = document.createElement("a");
+      a.className = "card"; a.href = p.href;
+      a.innerHTML = '<span class="plate">' + faceHTML(p) + '</span><span class="nm">' + p.name +
+        '</span>' + (p.tag ? '<span class="tag">' + p.tag + "</span>" : "");
+      grid.appendChild(a);
+    });
+  }
+  function snap() {
+    var step = Math.round(R / 120) * 120;
+    animateTo(step);
+  }
+  var anim = null;
+  function animateTo(target) {
+    if (anim) cancelAnimationFrame(anim);
+    var from = R, t0 = performance.now(), dur = 320;
+    function fr(t) {
+      var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      R = from + (target - from) * e; render();
+      if (k < 1) anim = requestAnimationFrame(fr); else { R = target; settle(); }
+    }
+    anim = requestAnimationFrame(fr);
+  }
+  function settle() {
+    var idx = ((-Math.round(R / 120)) % 3 + 3) % 3;
+    selected = idx + 1; render(); showLevel();
+  }
+  // drag to spin
+  var dragging = false, lastA = 0, lastT = 0, vel = 0, moved = 0, cx = 0, cy = 0;
+  function ang(e) {
+    var r = zone.getBoundingClientRect(); cx = r.left + r.width / 2; cy = r.top + r.height / 2;
+    return Math.atan2(e.clientX - cx, -(e.clientY - cy)) * 180 / Math.PI;
+  }
+  zone.addEventListener("pointerdown", function (e) {
+    dragging = true; moved = 0; lastA = ang(e); lastT = performance.now(); vel = 0;
+    if (anim) cancelAnimationFrame(anim);
+    zone.setPointerCapture(e.pointerId);
+  });
+  zone.addEventListener("pointermove", function (e) {
+    if (!dragging) return;
+    var a = ang(e), d = a - lastA;
+    if (d > 180) d -= 360; if (d < -180) d += 360;
+    R += d; moved += Math.abs(d);
+    var now = performance.now();
+    if (now > lastT) vel = 0.7 * vel + 0.3 * (d / (now - lastT) * 16.7);
+    lastA = a; lastT = now; render();
+  });
+  zone.addEventListener("pointerup", function (e) {
+    if (!dragging) return; dragging = false;
+    if (moved < 6) { // treat as tap: find tapped button
+      var t = e.target.closest ? e.target.closest(".placebtn") : null;
+      if (t) { spinToLevel(parseInt(t.dataset.level, 10)); return; }
+    }
+    R += vel * 9; snap();
+  });
+  zone.addEventListener("pointercancel", function () { dragging = false; snap(); });
+  function spinToLevel(lv) {
+    var cur = ((-Math.round(R / 120)) % 3 + 3) % 3 + 1;
+    var diff = (lv - cur + 3) % 3;
+    if (diff === 2) diff = -1;
+    animateTo(Math.round(R / 120) * 120 - diff * 120);
+  }
+  btns.forEach(function (b) {
+    b.addEventListener("click", function (e) { e.preventDefault(); });
+  });
+  render(); showLevel();
+})();
+</script></body></html>

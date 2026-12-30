@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Story Dice — Roll — Bamba School</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Verdana,Arial,sans-serif;min-height:100vh;color:#4a2c6d;background:linear-gradient(180deg,#fff3bf 0,#ffe8cc 45%,#e7f5e9 100%)}
+.wrap{max-width:800px;margin:0 auto;padding:14px 14px 36px}.top{display:flex;align-items:center;gap:12px}
+.ulla{width:104px;height:104px;object-fit:cover;object-position:76% 35%;border-radius:50%;border:5px solid #fff;box-shadow:0 6px 18px rgba(120,70,20,.3);flex:0 0 auto;background:#fff}
+.bubble{background:#fff;border-radius:26px;padding:16px 18px;font-size:clamp(19px,5vw,29px);font-weight:bold;line-height:1.25;box-shadow:0 6px 18px rgba(120,70,20,.22);min-height:76px;display:flex;align-items:center;flex:1}
+.bubble.pulse{animation:pulse .8s ease}@keyframes pulse{0%{transform:scale(1)}40%{transform:scale(1.045)}100%{transform:scale(1)}}
+.ring{width:58px;height:58px;border-radius:50%;flex:0 0 auto;background:conic-gradient(#ff6b6b,#ffa94d,#ffd93d,#51cf66,#4dabf7,#9775fa,#ff6b6b);display:flex;align-items:center;justify-content:center}
+.ring i{width:42px;height:42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:bold;color:#5b3a8e}
+.stage{display:flex;justify-content:center;margin-top:16px;gap:12px;flex-wrap:wrap}.stagecard{background:rgba(255,255,255,.92);border:5px solid #fff;border-radius:30px;padding:8px 20px;text-align:center;position:relative}
+.stagecard img{height:118px;max-width:240px;object-fit:contain}.stagecard img.photo{border-radius:24px;width:150px;object-fit:cover}
+.stagecard span{display:block;font-size:19px;font-weight:bold;color:#5b3a8e}
+.stagecard.glow{outline:7px solid #ffd93d;animation:bounce .7s infinite alternate}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:20px}
+.tile{border:5px solid #fff;background:#fff;border-radius:30px;padding:14px 8px 10px;cursor:pointer;box-shadow:0 8px 20px rgba(120,70,20,.25);text-align:center;transition:transform .25s,opacity .4s;font-family:inherit;min-height:156px;position:relative}
+.tile img{width:100%;height:118px;object-fit:contain;pointer-events:none}.tile img.photo{border-radius:24px;width:118px;object-fit:cover}
+.tile span{display:block;font-size:20px;font-weight:bold;color:#5b3a8e;margin-top:6px;pointer-events:none}
+.tile:active{transform:scale(.96)}.tile.dim{opacity:.35}.tile.glow{outline:7px solid #ffd93d;animation:bounce .7s infinite alternate}
+.tile.done{outline:7px solid #51cf66;background:#eaffef}.tile.twinkle img{animation:twinkle .9s ease}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+@keyframes twinkle{0%{transform:scale(1)}40%{transform:scale(1.18) rotate(4deg)}100%{transform:scale(1)}}
+.chips{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}.chip{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.55);border:4px dashed #fff}
+.chip.done{background:#51cf66;border-style:solid}
+.slots{display:flex;gap:12px;justify-content:center;margin-top:14px;flex-wrap:wrap}.slotwrap{text-align:center}
+.slot{width:104px;height:104px;border-radius:24px;background:rgba(255,255,255,.65);border:4px dashed #b197fc;display:flex;align-items:center;justify-content:center;margin:0 auto}
+.slot img{width:88px;height:88px;object-fit:contain;visibility:hidden}.slot img.photo{border-radius:18px;object-fit:cover}
+.slot.filled img{visibility:visible}.slotwrap span{display:block;font-size:18px;font-weight:bold;color:#5b3a8e;margin-top:5px}
+.bigwrap{display:flex;justify-content:center;margin-top:20px}
+.bigtile{border:5px solid #fff;background:#fff;border-radius:36px;padding:18px 14px 12px;cursor:pointer;box-shadow:0 8px 20px rgba(120,70,20,.25);text-align:center;font-family:inherit;width:min(350px,88vw);position:relative}
+.bigtile img{width:100%;height:230px;object-fit:contain;pointer-events:none}
+.bigtile img.photo{border-radius:26px;object-fit:cover}
+.bigtile span{display:block;font-size:22px;font-weight:bold;color:#5b3a8e;margin-top:8px;pointer-events:none}
+.bigtile.spin img{animation:spinsoft 1.1s ease}@keyframes spinsoft{0%{transform:rotate(0) scale(1)}45%{transform:rotate(200deg) scale(.82)}100%{transform:rotate(360deg) scale(1)}}
+.bigtile.breath img{transition:transform 2.6s ease;transform:scale(.86)}
+.bigtile.breath.open img{transform:scale(1.1)}
+.bigtile.done{outline:7px solid #51cf66;background:#eaffef}
+.hidden{display:none!important}</style></head>
+<body><div class="wrap"><div class="top"><img class="ulla" src="bilder/scene-ulla-close.png" alt="Ulla"><div class="bubble" id="bubble">Once upon a time…</div><div class="ring"><i>N1–N2</i></div></div>
+<div class="stage"><div class="stagecard"><img src="motiv/story.svg" alt=""><span>our story</span></div></div><div class="chips"><div class="chip"></div><div class="chip"></div><div class="chip"></div></div><div class="bigwrap"><button class="bigtile" id="dice"><img id="diceimg" src="motiv/dice.svg" alt=""><span id="dicelabel">roll the dice</span></button></div><div class="slots"><div class="slotwrap"><div class="slot"><img class="photo" src="bilder/bamba.jpg" alt=""></div><span>begin</span></div><div class="slotwrap"><div class="slot"><img src="motiv/forest.svg" alt=""></div><span>middle</span></div><div class="slotwrap"><div class="slot"><img src="motiv/boat.svg" alt=""></div><span>end</span></div></div></div><script>(function(){
+var bubble=document.getElementById('bubble');
+var sayToken=0,ready=false,busy=false;
+function say(slug,text){if(!slug)return;sayToken++;bubble.textContent=text;bubble.classList.remove('pulse');void bubble.offsetWidth;bubble.classList.add('pulse');try{var a=new Audio('rost/'+slug+'.mp3');var p=a.play();if(p&&p.catch){p.catch(function(){});}}catch(e){}}
+function sayLater(slug,text,ms){var tk=sayToken;setTimeout(function(){if(tk===sayToken)say(slug,text);},ms);}
+function tw(t){t.classList.remove('twinkle');void t.offsetWidth;t.classList.add('twinkle');setTimeout(function(){t.classList.remove('twinkle');},950);}
+function lock(ms){busy=true;setTimeout(function(){busy=false;},ms);}
+setTimeout(function(){ready=true;document.body.setAttribute('data-ready','1');},1000);
+var LADDER=[["v27673", "Good trying, friend. Listen again."], ["v27674", "Watch me. Like this."], ["v27675", "Let's do it together."]];
+function ladderSay(w){var L=LADDER[Math.min(w,3)-1];say(L[0],L[1]);}
+var DATA={"pics": [{"img": "bilder/bamba.jpg", "label": "Bamba", "v": "v27695", "t": "Bamba went for a walk.", "photo": true}, {"img": "motiv/forest.svg", "label": "the forest", "v": "v27696", "t": "Bamba walked into the green forest.", "photo": false}, {"img": "motiv/boat.svg", "label": "a boat", "v": "v27697", "t": "Then Bamba sailed home in a little boat.", "photo": false}], "close": ["v27698", "The end. What a lovely story!"], "again": ["v27699", "Again! A new story can begin."], "once": ["v27693", "Once upon a time…"]};
+var dice=document.getElementById('dice');
+var diceImg=document.getElementById('diceimg');
+var diceLabel=document.getElementById('dicelabel');
+var slotEls=Array.prototype.slice.call(document.querySelectorAll('.slot'));
+var chipEls=Array.prototype.slice.call(document.querySelectorAll('.chip'));
+var step=0;
+dice.addEventListener('click',function(){if(!ready||busy)return;
+ if(step>=DATA.pics.length){step=0;
+  slotEls.forEach(function(s){s.classList.remove('filled');});
+  chipEls.forEach(function(c){c.classList.remove('done');});
+  diceImg.src='motiv/dice.svg';diceImg.className='';diceLabel.textContent='roll again';
+  lock(2500);say(DATA.again[0],DATA.again[1]);sayLater(DATA.once[0],DATA.once[1],1250);return;}
+ var pic=DATA.pics[step];lock(2400);
+ dice.classList.remove('spin');void dice.offsetWidth;dice.classList.add('spin');
+ setTimeout(function(){diceImg.src=pic.img;diceImg.className=pic.photo?'photo':'';diceLabel.textContent=pic.label;},550);
+ say(pic.v,pic.t);
+ if(slotEls[step])slotEls[step].classList.add('filled');
+ if(chipEls[step])chipEls[step].classList.add('done');
+ step++;
+ if(step>=DATA.pics.length){var tk=sayToken;
+  setTimeout(function(){if(tk===sayToken)say(DATA.close[0],DATA.close[1]);},2350);}
+});
+
+say("v27693","Once upon a time…");
+sayLater("v27694","Tap the dice to roll.",1300);
+})();</script></body></html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Draw</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Verdana,Geneva,sans-serif;background:linear-gradient(#fff7e8,#e7f5e9);color:#4a3520;min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:14px 14px 28px}
+.top{display:flex;align-items:center;gap:14px}
+.ulla{width:104px;height:104px;object-fit:cover;object-position:50% 30%;border-radius:50%;border:5px solid #fff;box-shadow:0 4px 14px rgba(90,60,20,.25);flex:none;cursor:pointer;background:#fff}
+.bubble{background:#fff;border-radius:26px;padding:18px 20px;font-size:clamp(22px,5vw,34px);font-weight:bold;line-height:1.25;box-shadow:0 4px 14px rgba(90,60,20,.15);position:relative;flex:1}
+.bubble:before{content:"";position:absolute;left:-14px;top:42px;border:8px solid transparent;border-right:14px solid #fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:22px}
+.tile{background:#fff;border:0;border-radius:30px;padding:16px 8px 12px;cursor:pointer;box-shadow:0 5px 0 rgba(90,60,20,.18);font-family:inherit;transition:transform .15s,opacity .3s}
+.tile:active{transform:scale(.96)}
+.tile img{width:min(128px,32vw);height:min(128px,32vw);object-fit:contain;pointer-events:none}
+.tile .lab{display:block;font-size:clamp(20px,4.5vw,27px);font-weight:bold;color:#4a3520;margin-top:6px}
+.tile.bounce{animation:bounce .55s}
+@keyframes bounce{0%{transform:scale(1)}35%{transform:scale(1.1) rotate(-2deg)}70%{transform:scale(1.05) rotate(2deg)}100%{transform:scale(1)}}
+.tile.dim{opacity:.32}
+.tile.model{outline:7px solid #ffd43b;animation:pulse 1s infinite}
+.tile.together{outline:9px solid #69db7c;transform:scale(1.08);animation:pulse .7s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,212,59,.7)}50%{box-shadow:0 0 0 16px rgba(255,212,59,0)}}
+.gang{display:flex;justify-content:center;gap:8px;margin-top:24px;flex-wrap:wrap}
+.gang img{width:76px;height:76px;object-fit:cover;border-radius:50%;border:4px solid #fff;box-shadow:0 3px 10px rgba(90,60,20,.2);background:#fff}
+.gang img.happy{animation:bounce .6s 2}
+.row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.colour{width:84px;height:84px;border-radius:50%;border:6px solid #fff;box-shadow:0 4px 12px rgba(90,60,20,.25);cursor:pointer}
+.colour.sel{outline:7px solid #4a3520;transform:scale(1.1)}
+.stage{background:#fff;border-radius:30px;min-height:340px;margin-top:18px;position:relative;overflow:hidden;box-shadow:inset 0 0 0 5px #ffe8cc;cursor:pointer;touch-action:manipulation}
+.floor{position:absolute;left:0;right:0;bottom:0;height:44px;background:#d3f9d8}
+.piece{position:absolute;border:3px solid rgba(60,30,10,.25);border-radius:8px;animation:pop .35s}
+@keyframes pop{0%{transform:translateY(-46px) scale(.7);opacity:0}100%{transform:none;opacity:1}}
+.side{position:absolute;bottom:8px;width:110px;height:110px;object-fit:cover;border-radius:50%;border:4px solid #fff;background:#fff}
+.small{font-size:15px;text-align:center;color:#8a6d4b;margin-top:14px}
+@media(max-width:520px){.ulla{width:80px;height:80px}.grid{grid-template-columns:repeat(2,1fr)}.gang img{width:56px;height:56px}}
+</style></head>
+<body><div class="wrap"><div class="top"><img class="ulla" id="ulla" data-v="v13595" data-t="Draw with shapes." src="bilder/scene-ulla-close.png" alt="Ulla">
+<div class="bubble" id="bubble">Draw with shapes.</div></div>
+<div class="grid" style="grid-template-columns:repeat(4,1fr)"><button class="tile shape" data-k="circle" data-v="v13584" data-t="Circle."><img src="motiv/fritids-circle.svg" alt="Circle"><span class="lab">Circle</span></button><button class="tile shape" data-k="square" data-v="v13585" data-t="Square."><img src="motiv/fritids-square.svg" alt="Square"><span class="lab">Square</span></button><button class="tile shape" data-k="triangle" data-v="v13586" data-t="Triangle."><img src="motiv/fritids-triangle.svg" alt="Triangle"><span class="lab">Triangle</span></button><button class="tile shape" data-k="star" data-v="v13587" data-t="Star."><img src="motiv/fritids-star.svg" alt="Star"><span class="lab">Star</span></button></div>
+<div class="row" id="colours">
+<button class="colour sel" data-c="#ff8787" aria-label="red" style="background:#ff8787"></button>
+<button class="colour" data-c="#74c0fc" aria-label="blue" style="background:#74c0fc"></button>
+<button class="colour" data-c="#69db7c" aria-label="green" style="background:#69db7c"></button>
+<button class="tile" id="tidyTile" style="padding:8px 14px"><img src="motiv/fritids-tidy.svg" alt="Tidy" style="width:64px;height:64px"><span class="lab">Tidy</span></button>
+</div>
+<div class="stage" id="board" style="background:#fffdf5;min-height:380px">
+<img class="side" src="bilder/didi.jpg" alt="Didi" style="left:10px;pointer-events:none">
+<img class="side" src="bilder/fifi.jpg" alt="Fifi" style="right:10px;pointer-events:none"></div>
+<p class="small">Tap the board. The shape lands there.</p></div>
+<script>
+function say(id,text){var b=document.getElementById('bubble');if(b)b.textContent=text;
+ try{var a=new Audio('rost/'+id+'.mp3');var p=a.play();if(p&&p.catch)p.catch(function(){});}catch(e){}}
+function bounce(el){el.classList.remove('bounce');void el.offsetWidth;el.classList.add('bounce');}
+
+document.getElementById('ulla').addEventListener('click',function(){say('v13596','Tap here.');});
+var shape='circle',colour='#ff8787',count=0,praised=false;
+var board=document.getElementById('board');
+document.querySelectorAll('.shape').forEach(function(t){t.addEventListener('click',function(){
+ bounce(t);shape=t.dataset.k;say(t.dataset.v,t.dataset.t);});});
+document.querySelectorAll('.colour').forEach(function(c){c.addEventListener('click',function(){
+ document.querySelectorAll('.colour').forEach(function(x){x.classList.remove('sel');});
+ c.classList.add('sel');colour=c.dataset.c;say('v13581','Choose.');});});
+document.getElementById('tidyTile').addEventListener('click',function(){bounce(this);
+ board.querySelectorAll('.placed').forEach(function(p){p.remove();});count=0;praised=false;
+ say('v13599','Time to tidy up!');});
+var SHAPES={circle:'<circle cx="50" cy="50" r="42"/>',
+ square:'<rect x="10" y="10" width="80" height="80" rx="10"/>',
+ triangle:'<path d="M50 8 L94 90 L6 90Z"/>',
+ star:'<path d="M50 4 l13 30 32 4 -24 22 7 32 -28-17 -28 17 7-32 -24-22 32-4z"/>'};
+board.addEventListener('click',function(e){
+ var r=board.getBoundingClientRect();
+ var x=(e.clientX-r.left),y=(e.clientY-r.top);
+ if(!x&&!y){x=r.width/2;y=r.height/2;}
+ var s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ s.setAttribute('viewBox','0 0 100 100');s.setAttribute('class','placed');
+ s.style.cssText='position:absolute;width:76px;height:76px;left:'+(x-38)+'px;top:'+(y-38)+'px;pointer-events:none';
+ s.innerHTML=SHAPES[shape].replace('/>',' fill="'+colour+'" stroke="rgba(60,30,10,.25)" stroke-width="3" stroke-linejoin="round"/>');
+ board.appendChild(s);count++;
+ if(count>=5&&!praised){praised=true;setTimeout(function(){say('v13597','What a picture!');},300);}
+});
+</script></body></html>

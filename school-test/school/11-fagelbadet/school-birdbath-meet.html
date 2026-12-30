@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Birdbath — Meet — Bamba School</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Verdana,Arial,sans-serif;min-height:100vh;color:#4a2c6d;background:linear-gradient(180deg,#fff3bf 0,#ffe8cc 45%,#e7f5e9 100%)}
+.wrap{max-width:800px;margin:0 auto;padding:14px 14px 36px}.top{display:flex;align-items:center;gap:12px}
+.ulla{width:104px;height:104px;object-fit:cover;object-position:76% 35%;border-radius:50%;border:5px solid #fff;box-shadow:0 6px 18px rgba(120,70,20,.3);flex:0 0 auto;background:#fff}
+.bubble{background:#fff;border-radius:26px;padding:16px 18px;font-size:clamp(19px,5vw,29px);font-weight:bold;line-height:1.25;box-shadow:0 6px 18px rgba(120,70,20,.22);min-height:76px;display:flex;align-items:center;flex:1}
+.bubble.pulse{animation:pulse .8s ease}@keyframes pulse{0%{transform:scale(1)}40%{transform:scale(1.045)}100%{transform:scale(1)}}
+.ring{width:58px;height:58px;border-radius:50%;flex:0 0 auto;background:conic-gradient(#ff6b6b,#ffa94d,#ffd93d,#51cf66,#4dabf7,#9775fa,#ff6b6b);display:flex;align-items:center;justify-content:center}
+.ring i{width:42px;height:42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:bold;color:#5b3a8e}
+.stage{display:flex;justify-content:center;margin-top:16px;gap:12px;flex-wrap:wrap}.stagecard{background:rgba(255,255,255,.92);border:5px solid #fff;border-radius:30px;padding:8px 20px;text-align:center;position:relative}
+.stagecard img{height:118px;max-width:240px;object-fit:contain}.stagecard img.photo{border-radius:24px;width:150px;object-fit:cover}
+.stagecard span{display:block;font-size:19px;font-weight:bold;color:#5b3a8e}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:20px}
+.tile{border:5px solid #fff;background:#fff;border-radius:30px;padding:14px 8px 10px;cursor:pointer;box-shadow:0 8px 20px rgba(120,70,20,.25);text-align:center;transition:transform .25s,opacity .4s;font-family:inherit;min-height:156px;position:relative}
+.tile img{width:100%;height:118px;object-fit:contain;pointer-events:none}.tile img.photo{border-radius:24px;width:118px;object-fit:cover}
+.tile span{display:block;font-size:20px;font-weight:bold;color:#5b3a8e;margin-top:6px;pointer-events:none}
+.tile:active{transform:scale(.96)}.tile.dim{opacity:.35}.tile.glow{outline:7px solid #ffd93d;animation:bounce .7s infinite alternate}
+.tile.done{outline:7px solid #51cf66;background:#eaffef}.tile.twinkle img{animation:twinkle .9s ease}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+@keyframes twinkle{0%{transform:scale(1)}40%{transform:scale(1.18) rotate(4deg)}100%{transform:scale(1)}}
+.chips{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}.chip{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.55);border:4px dashed #fff}
+.chip.done{background:#51cf66;border-style:solid}
+.slots{display:flex;gap:12px;justify-content:center;margin-top:10px}.slot{width:92px;height:92px;border-radius:24px;background:rgba(255,255,255,.65);border:4px dashed #b197fc;display:flex;align-items:center;justify-content:center}
+.slot img{width:78px;height:78px;object-fit:contain;visibility:hidden}.slot.filled img{visibility:visible}
+.scene{position:relative;width:min(560px,92vw);height:230px;background:rgba(255,255,255,.92);border:5px solid #fff;border-radius:30px;overflow:hidden}
+.scene .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.scene .mover{position:absolute;width:64px;height:64px;object-fit:contain;left:12%;top:8%;transition:left 1.4s ease,top 1.4s ease,transform 1.4s ease}
+.scene .mover.rolled{left:76%;top:58%;transform:rotate(300deg)}
+.scene .mover.near{left:52%;top:60%;transform:rotate(180deg)}
+.hidden{display:none!important}.tile img.mini{height:62px;width:62px;border-radius:18px;object-fit:cover;margin-top:4px}.stagecard img.big{height:150px;max-width:300px}
+
+.sceneimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity 1.2s ease}
+.faded{opacity:.12!important}
+.grow{animation:grow 1.2s ease}@keyframes grow{from{transform:scale(.4);opacity:.2}to{transform:scale(1);opacity:1}}
+.tickmark{position:absolute;right:6px;top:6px;width:34px;height:34px}
+.listcard{position:relative}
+</style></head>
+<body><div class="wrap"><div class="top"><img class="ulla" src="bilder/scene-ulla-close.png" alt="Ulla"><div class="bubble" id="bubble">Welcome to the birdbath. Sit quietly and watch.</div><div class="ring"><i>N1</i></div></div>
+<div class="stage"><div class="scene"><img class="bg" src="motiv/birdbath-full.svg" alt=""><img class="sceneimg hidden" id="meet-bird" src="motiv/bird-lands.svg" alt=""></div></div><div class="grid"><button class="tile" data-v="v29578" data-t="bird." data-cv="v29579" data-ct="A little bird comes to visit." data-show="meet-bird" data-ljud="v29577"><img class="" src="motiv/bird.svg" alt=""><span>bird</span></button><button class="tile" data-v="v29580" data-t="bath." data-cv="v29581" data-ct="The bath is a low, wide bowl."><img class="" src="motiv/bath.svg" alt=""><span>bath</span></button><button class="tile" data-v="v29582" data-t="water." data-cv="v29583" data-ct="Fresh water for the birds."><img class="" src="motiv/water.svg" alt=""><span>water</span></button><button class="tile" data-v="v29584" data-t="drink." data-cv="v29585" data-ct="The bird drinks the water."><img class="" src="motiv/drink.svg" alt=""><span>drink</span></button><button class="tile" data-v="v29586" data-t="splash." data-cv="v29587" data-ct="Splash! The bird washes in the water."><img class="" src="motiv/splash.svg" alt=""><span>splash</span></button><button class="tile" data-v="v29588" data-t="sit." data-cv="v29589" data-ct="We sit on the bench."><img class="" src="motiv/sit.svg" alt=""><span>sit</span></button><button class="tile" data-v="v29590" data-t="watch." data-cv="v29591" data-ct="We watch quietly."><img class="" src="motiv/watch.svg" alt=""><span>watch</span></button><button class="tile" data-v="v29592" data-t="quiet." data-cv="v29593" data-ct="Quiet and still, so birds can come."><img class="" src="motiv/quiet.svg" alt=""><span>quiet</span></button></div></div><script>(function(){
+var bubble=document.getElementById('bubble');
+var sayToken=0,ready=false,busy=false;
+function say(slug,text){if(!slug)return;sayToken++;bubble.textContent=text;bubble.classList.remove('pulse');void bubble.offsetWidth;bubble.classList.add('pulse');try{var a=new Audio('rost/'+slug+'.mp3');var p=a.play();if(p&&p.catch){p.catch(function(){});}}catch(e){}}
+function sayLater(slug,text,ms){var tk=sayToken;setTimeout(function(){if(tk===sayToken)say(slug,text);},ms);}
+function playSound(slug){try{var a=new Audio('rost/'+slug+'.mp3');var p=a.play();if(p&&p.catch){p.catch(function(){});}}catch(e){}}
+function tw(t){t.classList.remove('twinkle');void t.offsetWidth;t.classList.add('twinkle');setTimeout(function(){t.classList.remove('twinkle');},950);}
+function lock(ms){busy=true;setTimeout(function(){busy=false;},ms);}
+function openGate(ms){setTimeout(function(){ready=true;document.body.setAttribute('data-ready','1');},ms);}
+function showEl(id){var e=document.getElementById(id);if(e){e.classList.remove('hidden');e.classList.add('grow');}}
+function fadeEl(id){var e=document.getElementById(id);if(e)e.classList.add('faded');}
+var LADDER=[["v29573", "Good trying, friend. Listen again."], ["v29574", "Watch me. Like this."], ["v29575", "Let's do it together."]];
+function ladderSay(w){var L=LADDER[Math.min(w,3)-1];say(L[0],L[1]);}
+var tiles=Array.prototype.slice.call(document.querySelectorAll('.tile'));
+
+var seen={},seenCount=0;var CLOSE=["v29594", "Lovely quiet watching."];
+tiles.forEach(function(t,idx){t.addEventListener('click',function(){if(!ready||busy)return;tw(t);
+ lock(t.getAttribute('data-cv')?2400:1750);
+ say(t.getAttribute('data-v'),t.getAttribute('data-t'));
+ var cv=t.getAttribute('data-cv');if(cv)sayLater(cv,t.getAttribute('data-ct'),1150);
+ var sh=t.getAttribute('data-show');if(sh&&!seen[idx]){setTimeout(function(){showEl(sh);},900);}
+ var lj=t.getAttribute('data-ljud');if(lj&&!seen[idx]){setTimeout(function(){playSound(lj);},1500);}
+ if(!seen[idx]){seen[idx]=1;seenCount++;t.classList.add('done');
+  if(CLOSE&&seenCount>=tiles.length){var d=cv?2700:1500;setTimeout(function(){say(CLOSE[0],CLOSE[1]);},d);}}});});
+openGate(1000);
+say(["v29576", "Welcome to the birdbath. Sit quietly and watch."][0],["v29576", "Welcome to the birdbath. Sit quietly and watch."][1]);
+var LJUD1=["v29577", "[LJUD: fågelsång på avstånd, mjuk och lugn]"];})();</script></body></html>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><ellipse cx="50" cy="88" rx="46" ry="9" fill="#ffe3ec" stroke="rgba(60,30,10,.25)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(46 58) scale(0.92)">
+<path d="M0 -22 Q-18 -32 -36 -28 L-36 26 Q-18 22 0 30 Q18 22 36 26 L36 -28 Q18 -32 0 -22 Z" fill="#ff8787" stroke="rgba(60,30,10,.25)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M0 -18 Q-16 -27 -31 -24 L-31 21 Q-16 18 0 25 Q16 18 31 21 L31 -24 Q16 -27 0 -18 Z" fill="#fffdf5" stroke="rgba(60,30,10,.25)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M0 -18 L0 25" stroke="#e8d9b8" stroke-width="3"/>
+<path d="M-25 -12 q9 -3 18 0 M-25 -2 q9 -3 18 0 M-25 8 q9 -3 18 0 M7 -12 q9 -3 18 0 M7 -2 q9 -3 18 0 M7 8 q9 -3 18 0" fill="none" stroke="#b197fc" stroke-width="3" stroke-linecap="round"/></g><rect x="24" y="40" width="46" height="12" rx="6" fill="#ffe8a3" stroke="rgba(60,30,10,.25)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" transform="rotate(-18 47 46)"/><g transform="translate(82 78) scale(0.52)">
+<path d="M14 -16 q26 -8 30 4 q-14 8 -28 6 Z" fill="#ffe8a3" stroke="rgba(60,30,10,.25)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="0" cy="0" r="27" fill="#ffd93d" stroke="rgba(60,30,10,.25)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="0" cy="0" r="19" fill="#ffe8a3"/>
+<circle cx="0" cy="0" r="11" fill="#fff" stroke="rgba(60,30,10,.25)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g></svg>

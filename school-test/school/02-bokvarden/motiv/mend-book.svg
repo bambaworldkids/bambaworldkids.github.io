@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><ellipse cx="50" cy="88" rx="46" ry="9" fill="#ffe3ec" stroke="rgba(60,30,10,.25)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(46 54) rotate(0) scale(0.95)">
+<path d="M-24 -30 q4 -3 8 0 v58 q-4 -3 -8 0 Z" fill="#fff" stroke="rgba(60,30,10,.25)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-18" y="-32" width="42" height="64" rx="6" fill="#ff8787" stroke="rgba(60,30,10,.25)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-18" y="-32" width="9" height="64" fill="rgba(0,0,0,.14)"/>
+<path d="M0 6 C-9 -4 -20 2 -13 11 C-8 17 0 22 0 22 C0 22 8 17 13 11 C20 2 9 -4 0 6 Z" fill="#fff" stroke="rgba(60,30,10,.25)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" transform="translate(0 -14) scale(0.85)"/><path d="M-4 16 h20 M-4 23 h14" stroke="rgba(255,255,255,.85)" stroke-width="3.4" stroke-linecap="round"/></g><rect x="28" y="66" width="38" height="11" rx="5" fill="#ffe8a3" stroke="rgba(60,30,10,.25)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" transform="rotate(-14 47 72)"/><g transform="translate(80 76) scale(0.5)">
+<path d="M14 -16 q26 -8 30 4 q-14 8 -28 6 Z" fill="#ffe8a3" stroke="rgba(60,30,10,.25)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="0" cy="0" r="27" fill="#ffd93d" stroke="rgba(60,30,10,.25)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="0" cy="0" r="19" fill="#ffe8a3"/>
+<circle cx="0" cy="0" r="11" fill="#fff" stroke="rgba(60,30,10,.25)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g></svg>

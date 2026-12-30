@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Move Slow and Soft — Bamba School</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Verdana,Arial,sans-serif;background:linear-gradient(180deg,#d6f0ff,#fff3d6 55%,#ffe3ec);min-height:100vh;color:#4a2c6d}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 30px}.top{display:flex;align-items:center;gap:12px}.ulla{width:104px;height:104px;object-fit:cover;object-position:78% 30%;border-radius:50%;border:5px solid #fff;box-shadow:0 6px 18px rgba(90,50,140,.25);flex:0 0 auto;background:#fff}
+.bubble{background:#fff;border-radius:26px;padding:16px 18px;font-size:clamp(20px,5vw,30px);font-weight:bold;line-height:1.25;box-shadow:0 6px 18px rgba(90,50,140,.16);position:relative;min-height:76px;display:flex;align-items:center}
+.bubble:before{content:"";position:absolute;left:-12px;top:38px;border:7px solid transparent;border-right-color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin-top:20px}
+.grid.two{grid-template-columns:repeat(2,1fr)}.grid.three{grid-template-columns:repeat(3,1fr)}
+.tile{border:5px solid #fff;background:#fff;border-radius:30px;padding:14px 8px 10px;cursor:pointer;box-shadow:0 8px 20px rgba(90,50,140,.18);text-align:center;transition:transform .3s,opacity .5s,filter .5s;font-family:inherit}
+.tile img{width:100%;height:118px;object-fit:contain;pointer-events:none}.tile .char{object-fit:cover;border-radius:22px}
+.tile span{display:block;font-size:21px;font-weight:bold;color:#5b3a8e;margin-top:6px}
+.tile:active{transform:scale(.97)}.tile.dim{opacity:.32;filter:saturate(.35)}.tile.glow{outline:7px solid #ffd93d;background:#fffbe8}
+.tile.done{outline:7px solid #51cf66;background:#eaffef}
+@keyframes m-stretch{from{transform:scaleY(1)}to{transform:scaleY(1.09) translateY(-5px)}}
+@keyframes m-bend{from{transform:rotate(0)}to{transform:rotate(9deg) translateY(7px)}}
+@keyframes m-reach{from{transform:translateY(0)}to{transform:translateY(-13px) scale(1.04)}}
+@keyframes m-tiptoe{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes m-balance{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
+@keyframes m-roll{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+@keyframes m-throw{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(7px,-6px) rotate(4deg)}}
+@keyframes m-catch{0%,100%{transform:scale(1)}50%{transform:scale(1.07) translateY(-4px)}}
+@keyframes m-dance{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+.anim-stretch img{animation:m-stretch 1.6s ease-in-out infinite alternate;transform-origin:bottom center}
+.anim-bend img{animation:m-bend 1.7s ease-in-out infinite alternate;transform-origin:bottom center}
+.anim-reach img{animation:m-reach 1.7s ease-in-out infinite alternate}
+.anim-tiptoe img{animation:m-tiptoe 1.5s ease-in-out infinite}
+.anim-balance img{animation:m-balance 1.9s ease-in-out infinite alternate;transform-origin:bottom center}
+.anim-roll img{animation:m-roll 2s ease-in-out infinite alternate;transform-origin:center 75%}
+.anim-throw img{animation:m-throw 1.8s ease-in-out infinite}
+.anim-catch img{animation:m-catch 1.7s ease-in-out infinite}
+.anim-dance img{animation:m-dance 1.8s ease-in-out infinite}
+.again{display:block;margin:22px auto 0;border:5px solid #fff;background:#845ef7;border-radius:50%;width:92px;height:92px;cursor:pointer;box-shadow:0 8px 20px rgba(90,50,140,.3)}
+.again img{width:58px;height:58px;pointer-events:none}
+.stage{position:relative;margin-top:18px;background:rgba(255,255,255,.55);border:5px solid #fff;border-radius:30px;padding:16px 12px 74px;box-shadow:0 8px 20px rgba(90,50,140,.15)}
+.friends{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ballwrap{position:absolute;bottom:10px;left:43%;width:14%;max-width:76px;transition:left 2.3s ease-in-out;pointer-events:none}
+.ballwrap img{width:100%;display:block;transition:transform 2.3s ease-in-out}
+@media(max-width:480px){.ulla{width:82px;height:82px}.grid{grid-template-columns:repeat(2,1fr)}.grid.three{grid-template-columns:repeat(3,1fr)}.tile img{height:96px}.friends .tile img{height:82px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><main class="wrap">
+<div class="top"><img class="ulla" src="bilder/scene-ulla-close.png" alt="Ulla the owl teacher"><div class="bubble" id="bubble">Welcome to the gym. We move slow and soft.</div></div>
+<div class="grid" id="grid"></div>
+<button class="again" id="again" aria-label="Again"><img src="motiv/pil.svg" alt=""></button>
+</main><script>
+const $=s=>document.querySelector(s);
+function say(slug,text){const b=$('#bubble');if(b)b.textContent=text;try{const a=new Audio('rost/'+slug+'.mp3');const p=a.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}}
+function sayV(pair){say(pair[0],pair[1]);}
+
+const TILES=[{"word": "stretch", "label": "Stretch", "img": "motiv/stretch.svg", "v": ["v13174", "Stretch!"], "anim": "stretch", "char": false}, {"word": "bend", "label": "Bend", "img": "motiv/bend.svg", "v": ["v13175", "Bend!"], "anim": "bend", "char": false}, {"word": "reach", "label": "Reach", "img": "motiv/reach.svg", "v": ["v13176", "Reach!"], "anim": "reach", "char": false}, {"word": "tiptoe", "label": "Tiptoe", "img": "motiv/tiptoe.svg", "v": ["v13177", "Tiptoe!"], "anim": "tiptoe", "char": false}, {"word": "balance", "label": "Balance", "img": "motiv/balance.svg", "v": ["v13178", "Balance!"], "anim": "balance", "char": false}, {"word": "roll", "label": "Roll", "img": "motiv/roll.svg", "v": ["v13179", "Roll!"], "anim": "roll", "char": false}, {"word": "throw", "label": "Throw", "img": "motiv/throw.svg", "v": ["v13180", "Throw!"], "anim": "throw", "char": false}, {"word": "catch", "label": "Catch", "img": "motiv/catch.svg", "v": ["v13181", "Catch!"], "anim": "catch", "char": false}];const INTRO=["v13173", "Welcome to the gym. We move slow and soft."];const PRAISE=["v13186", "Great moving, friends!"];const AGAIN=["v13185", "Again!"];
+const seen=new Set();
+function render(){seen.clear();const g=$('#grid');g.innerHTML='';
+ TILES.forEach(t=>{const b=document.createElement('button');b.className='tile anim-'+t.anim;b.dataset.word=t.word;b.setAttribute('aria-label',t.label);
+  b.innerHTML='<img src="'+t.img+'" alt="'+t.label+'"><span>'+t.label+'</span>';
+  b.onclick=()=>{sayV(t.v);b.classList.add('done');seen.add(t.word);
+    if(seen.size===TILES.length)setTimeout(()=>sayV(PRAISE),1300);};
+  g.appendChild(b);});}
+$('#again').onclick=()=>{sayV(AGAIN);render();setTimeout(()=>sayV(INTRO),1100);};
+render();sayV(INTRO);
+</script></body></html>

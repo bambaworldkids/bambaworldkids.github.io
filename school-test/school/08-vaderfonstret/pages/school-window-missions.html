@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Window Missions — Bamba School</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Verdana,Arial,sans-serif;background:linear-gradient(180deg,#ffe8cc,#fff6e8 55%,#e6fcf5);min-height:100vh;color:#4a2c6d}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 30px}.top{display:flex;align-items:center;gap:12px}.ulla{width:104px;height:104px;object-fit:cover;object-position:78% 30%;border-radius:50%;border:5px solid #fff;box-shadow:0 6px 18px rgba(90,50,140,.25);flex:0 0 auto;background:#fff}
+.bubble{background:#fff;border-radius:26px;padding:16px 18px;font-size:clamp(20px,5vw,30px);font-weight:bold;line-height:1.25;box-shadow:0 6px 18px rgba(90,50,140,.16);position:relative;min-height:76px;display:flex;align-items:center;flex:1}
+.bubble:before{content:"";position:absolute;left:-12px;top:38px;border:7px solid transparent;border-right-color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin-top:20px}.grid.three{grid-template-columns:repeat(3,1fr)}
+.tile{border:5px solid #fff;background:#fff;border-radius:30px;padding:14px 8px 10px;cursor:pointer;box-shadow:0 8px 20px rgba(90,50,140,.18);text-align:center;transition:transform .25s,opacity .4s,filter .4s;font-family:inherit}
+.tile img{width:100%;height:118px;object-fit:contain;pointer-events:none}.tile span{display:block;font-size:21px;font-weight:bold;color:#5b3a8e;margin-top:6px}
+.tile:active{transform:scale(.96)}.tile.dim{opacity:.35;filter:saturate(.4)}.tile.glow{outline:6px solid #ffd93d;animation:bounce .7s infinite alternate}.tile.done{outline:6px solid #51cf66;background:#eaffef}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-10px)}}@keyframes wiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}@keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-30px)}}
+.anim-wiggle img{animation:wiggle .5s 3}.anim-jump img{animation:jump .55s 3}
+.stage{display:block;width:min(540px,100%);margin:20px auto 0;border:5px solid #fff;background:#fff;border-radius:34px;padding:18px 12px 12px;cursor:pointer;box-shadow:0 8px 22px rgba(90,50,140,.18);text-align:center;font-family:inherit}
+.stage img{width:min(300px,70vw);height:min(280px,60vw);object-fit:contain;pointer-events:none}.stage span{display:block;font-size:26px;font-weight:bold;color:#5b3a8e;margin-top:6px}.stage.done{outline:6px solid #51cf66;background:#eaffef}
+.steps{display:flex;gap:12px;justify-content:center;margin-top:18px}.chip{width:76px;height:76px;border-radius:24px;background:rgba(255,255,255,.65);border:4px dashed #b197fc;display:flex;align-items:center;justify-content:center}.chip img{width:58px;height:58px;object-fit:contain}.chip.now{border-style:solid;border-color:#ffd93d;background:#fff}.chip.filled{border-style:solid;border-color:#51cf66;background:#eaffef}
+.buns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px;background:#fff;border:5px solid #fff;border-radius:30px;padding:16px;box-shadow:0 8px 20px rgba(90,50,140,.15)}
+.bunbtn{border:none;background:#fff8ec;border-radius:24px;cursor:pointer;padding:6px}.bunbtn img{width:86px;height:86px;pointer-events:none}.bunbtn.done{outline:5px solid #51cf66}
+@media(max-width:480px){.ulla{width:82px;height:82px}.grid{grid-template-columns:repeat(2,1fr)}.grid.three{grid-template-columns:repeat(3,1fr);gap:10px}.tile img{height:96px}.grid.three .tile img{height:84px}.tile span{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style></head>
+<body><main class="wrap">
+<div class="top"><img class="ulla" src="../bilder/scene-ulla-close.png" alt="Ulla the owl teacher"><div class="bubble" id="bubble"></div></div>
+<div class="steps" id="steps"></div><div class="grid" id="grid"></div>
+</main><script>
+const $=s=>document.querySelector(s);
+function say(slug,text){const b=$('#bubble');if(b)b.textContent=text;try{const a=new Audio('../rost/'+slug+'.mp3');const p=a.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}}
+function tile(t,fn){const b=document.createElement('button');b.className='tile';b.dataset.id=t.id||t.label;b.setAttribute('aria-label',t.label);b.innerHTML='<img src="'+t.img+'" alt="'+t.label+'"><span>'+t.label+'</span>';b.onclick=()=>fn(b,t);return b;}
+function ladderSay(step,repeat,modelTile){document.querySelectorAll('.tile').forEach(x=>x.classList.remove('glow'));
+ if(step===1){say(TRYING[0],TRYING[1]);setTimeout(()=>say(repeat[0],repeat[1]),1200);}
+ else if(step===2){say(MODEL[0],MODEL[1]);if(modelTile)modelTile.classList.add('glow');}
+ else{say(TOGETHER[0],TOGETHER[1]);if(modelTile)modelTile.classList.add('glow');}}
+const TRYING=["v16073", "Good trying, friend!"];const MODEL=["v16074", "Watch me. Like this."];const TOGETHER=["v16075", "Let's look together."];
+const MISSIONS=[[{"id": "window", "label": "look", "img": "../motiv/window.svg", "say": ["v16115", "Look out the window."], "done": ["v16116", "It is rainy today."]}, {"id": "raincoat", "label": "raincoat and umbrella", "img": "../motiv/raincoat-umbrella.svg", "say": ["v16117", "Dress Ulla for the rain."], "done": ["v16118", "Ulla is ready for the rain."]}], [{"id": "window2", "label": "look", "img": "../motiv/window.svg", "say": ["v16119", "Look out the window again."], "done": ["v16120", "It is sunny today."]}, {"id": "hat", "label": "sun hat", "img": "../motiv/hat.svg", "say": ["v16121", "Dress Ulla for the sun."], "done": ["v16122", "Ulla is ready for the sun."]}]];const INTRO=["v16114", "Look, then dress Ulla."];const PRAISE=["v16123", "Lovely work, friends!"];
+let mi=0,idx=0,wrong=0;const g=$('#grid'),chips=$('#steps');
+function render(){g.innerHTML='';chips.innerHTML='';idx=0;wrong=0;const steps=MISSIONS[mi];
+ steps.forEach((s,i)=>{const c=document.createElement('div');c.className='chip'+(i===0?' now':'');c.innerHTML='<img src="'+s.img+'" alt="">';chips.appendChild(c);});
+ const order=mi===0?[0,1]:[1,0];
+ // distractors: other mission tiles so a wrong tap is possible and ladder can be practised
+ const all=[...steps,...MISSIONS[1-mi]];
+ order.concat([2,3]).forEach(i=>{const s=all[i];g.appendChild(tile(s,(b)=>tap(b,s)));});
+ say(INTRO[0],INTRO[1]);setTimeout(ask,1500);}
+function ask(){if(mi>=MISSIONS.length||idx>=MISSIONS[mi].length)return;const s=MISSIONS[mi][idx];say(s.say[0],s.say[1]);
+ document.querySelectorAll('.tile').forEach(t=>t.classList.toggle('glow',mi===0&&t.dataset.id===s.id));
+ document.querySelectorAll('.chip').forEach((c,i)=>{c.className='chip'+(i<idx?' filled':i===idx?' now':'');});}
+function tap(b,s){if(idx>=2)return;const cur=MISSIONS[mi][idx];
+ if(s.id===cur.id){b.classList.add('done','anim-jump');wrong=0;say(cur.done[0],cur.done[1]);idx++;
+  document.querySelectorAll('.chip').forEach((c,j)=>{c.className='chip'+(j<idx?' filled':j===idx?' now':'');});
+  if(idx>=2){setTimeout(()=>say(PRAISE[0],PRAISE[1]),1300);mi=(mi+1)%2;setTimeout(render,3200);}else setTimeout(ask,1600);}
+ else{wrong=Math.min(wrong+1,3);b.classList.add('dim');setTimeout(()=>b.classList.remove('dim'),1600);
+  const model=[...document.querySelectorAll('.tile')].find(t=>t.dataset.id===cur.id);ladderSay(wrong,cur.say,model);}}
+render();
+</script></body></html>

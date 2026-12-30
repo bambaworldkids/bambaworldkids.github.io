@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Seasons</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Verdana,Geneva,sans-serif;background:linear-gradient(180deg,#fff7e8,#e8f6ff);color:#5a4632;min-height:100vh}
+.wrap{max-width:880px;margin:0 auto;padding:14px 14px 28px}
+header{display:flex;align-items:center;gap:14px;background:#ffffffcc;border:4px solid #ffe3b3;border-radius:26px;padding:10px 16px}
+.ulla{width:92px;height:92px;object-fit:cover;object-position:84% 30%;border-radius:50%;border:4px solid #ffd8a8;flex:0 0 auto}
+h1{font-size:clamp(24px,5vw,38px);margin:0;color:#7a4a21}.sub{font-size:clamp(16px,3.4vw,21px);margin:4px 0 0}
+.say{margin:16px auto;max-width:720px;background:#fff;border:4px solid #cdeffd;border-radius:24px;padding:14px 20px;font-size:clamp(21px,4.6vw,30px);text-align:center;min-height:74px;display:flex;align-items:center;justify-content:center}
+.grid{display:grid;gap:16px}.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:640px){.g3{grid-template-columns:1fr}.ulla{width:72px;height:72px}}
+.tile{border:5px solid #fff;border-radius:28px;padding:14px;cursor:pointer;text-align:center;font-family:inherit;box-shadow:0 6px 0 rgba(90,60,20,.16);transition:transform .25s,opacity .3s,box-shadow .25s;min-height:120px}
+.tile img{width:100%;max-width:260px;height:auto;display:block;margin:0 auto;pointer-events:none}
+.tile .lab{font-size:clamp(22px,4.5vw,32px);font-weight:bold;color:#6b4423;margin-top:8px;pointer-events:none}
+.tile:active{transform:scale(.97)}.tile:focus-visible{outline:5px solid #74c0fc;outline-offset:3px}
+.autumn{background:#ffe8cc}.winter{background:#dff4ff}.spring{background:#d9f7d4}
+.dim{opacity:.32}.glow{box-shadow:0 0 0 7px #ffd43b,0 8px 0 rgba(90,60,20,.16);transform:scale(1.04)}
+.done{box-shadow:0 0 0 7px #8ce99a,0 8px 0 rgba(90,60,20,.16)}
+.chips{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.chip{width:96px;min-height:96px;border:4px solid #fff;border-radius:22px;background:#ffffffd9;cursor:pointer;font-family:inherit;padding:8px;box-shadow:0 4px 0 rgba(90,60,20,.14)}
+.chip img{width:52px;height:52px;pointer-events:none}.chip .lab{font-size:19px;font-weight:bold;color:#6b4423;pointer-events:none}
+.bigwin{max-width:420px;margin:0 auto}.bigwin img{width:100%}
+.next{display:none;margin:18px auto 0;width:132px;min-height:132px;border:none;background:none;cursor:pointer;padding:0}
+.next img{width:132px;height:132px;pointer-events:none}.next.show{display:block;animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+nav{display:flex;gap:10px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+nav a{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border:4px solid #ffe3b3;border-radius:20px;padding:10px 14px;text-decoration:none;color:#6b4423;font-weight:bold;font-size:17px;min-width:104px;min-height:96px;justify-content:center}
+nav a img{width:48px;height:48px}nav a.here{border-color:#8ce99a;background:#eefbee}
+.celebrate{text-align:center;display:none}.celebrate.show{display:block}.celebrate img{width:150px;height:150px}
+.restart{margin-top:12px}
+</style></head><body><div class="wrap">
+<header><img class="ulla" src="bilder/scene-ulla-close.png" alt="Ulla the owl"><div><h1>The Seasons</h1><p class="sub">Autumn, winter, spring</p></div></header>
+<div class="say" id="say">Look out the window. Tap a window.</div><div class="grid g3"><div><button class="tile autumn season-tile" data-season="autumn" data-voice="v13874" data-text="It is autumn. The leaves are falling. Rain is on the window." aria-label="autumn window"><img src="motiv/fonster-host.svg" alt=""><div class="lab">autumn</div></button><div class="chips"><button class="chip" data-word="leaf" data-voice="v13878" aria-label="leaf"><img src="motiv/lov.svg" alt=""><div class="lab">leaf</div></button><button class="chip" data-word="rain" data-voice="v13879" aria-label="rain"><img src="motiv/regn.svg" alt=""><div class="lab">rain</div></button></div></div><div><button class="tile winter season-tile" data-season="winter" data-voice="v13875" data-text="It is winter. The snow is falling." aria-label="winter window"><img src="motiv/fonster-vinter.svg" alt=""><div class="lab">winter</div></button><div class="chips"><button class="chip" data-word="snow" data-voice="v13880" aria-label="snow"><img src="motiv/snoflinga.svg" alt=""><div class="lab">snow</div></button></div></div><div><button class="tile spring season-tile" data-season="spring" data-voice="v13876" data-text="It is spring. The sun is shining. The flowers are growing." aria-label="spring window"><img src="motiv/fonster-var.svg" alt=""><div class="lab">spring</div></button><div class="chips"><button class="chip" data-word="flower" data-voice="v13881" aria-label="flower"><img src="motiv/blomma.svg" alt=""><div class="lab">flower</div></button><button class="chip" data-word="sun" data-voice="v13882" aria-label="sun"><img src="motiv/sol.svg" alt=""><div class="lab">sun</div></button></div></div></div>
+<nav><a href="school-seasons-meet.html" class="here"><img src="motiv/fonster-host.svg" alt=""><span>Meet</span></a><a href="school-seasons-which.html" class=""><img src="motiv/fonster-vinter.svg" alt=""><span>Which?</span></a><a href="school-seasons-clothes.html" class=""><img src="motiv/halsduk.svg" alt=""><span>Clothes</span></a><a href="school-seasons-missions.html" class=""><img src="motiv/kappa-regn.svg" alt=""><span>Missions</span></a></nav></div>
+<script>
+let curAudio=null,queue=[];
+function playOne(slug,done){try{const a=new Audio('rost/'+slug+'.mp3');curAudio=a;let fin=false;const f=()=>{if(!fin){fin=true;clearTimeout(t);done&&done();}};const t=setTimeout(f,6000);a.onended=f;a.onerror=f;const p=a.play();if(p&&p.catch)p.catch(()=>setTimeout(f,350));}catch(e){done&&done();}}
+function say(slugs){if(!Array.isArray(slugs))slugs=[slugs];queue=slugs.slice();(function nxt(){if(queue.length)playOne(queue.shift(),nxt);})();}
+function setSay(t){document.getElementById('say').textContent=t;}
+
+const seen=new Set();
+document.querySelectorAll('.season-tile').forEach(t=>t.addEventListener('click',()=>{
+ document.querySelectorAll('.season-tile').forEach(x=>x.classList.remove('glow'));
+ t.classList.add('glow');setSay(t.dataset.text);say(t.dataset.voice);seen.add(t.dataset.season);
+ if(seen.size===3){setTimeout(()=>{setSay('Autumn, winter, spring. Three seasons at school.');say('v13877');},6500);}
+}));
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{setSay(c.dataset.word);say(c.dataset.voice);}));
+say('v13873');
+</script></body></html>

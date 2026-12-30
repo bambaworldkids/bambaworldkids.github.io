@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Meet the Class News — Bamba School</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Verdana,Arial,sans-serif;min-height:100vh;color:#4a2c6d;background:linear-gradient(180deg,#e3d7fb,#fdf0d5 55%,#d8f3ee)}
+.wrap{max-width:780px;margin:0 auto;padding:14px 14px 34px}.top{display:flex;align-items:center;gap:12px}
+.ulla{width:104px;height:104px;object-fit:cover;object-position:76% 35%;border-radius:50%;border:5px solid #fff;box-shadow:0 6px 18px rgba(90,50,140,.25);flex:0 0 auto;background:#fff}
+.bubble{background:#fff;border-radius:26px;padding:16px 18px;font-size:clamp(19px,5vw,29px);font-weight:bold;line-height:1.25;box-shadow:0 6px 18px rgba(90,50,140,.16);position:relative;min-height:76px;display:flex;align-items:center;flex:1}
+.ring{width:58px;height:58px;border-radius:50%;flex:0 0 auto;background:conic-gradient(#ff6b6b,#ffa94d,#ffd93d,#51cf66,#4dabf7,#9775fa,#ff6b6b);display:flex;align-items:center;justify-content:center}
+.ring i{width:42px;height:42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:bold;color:#5b3a8e}
+.stage{display:flex;justify-content:center;margin-top:16px;gap:12px;flex-wrap:wrap}.stagecard{background:rgba(255,255,255,.85);border:5px solid #fff;border-radius:30px;padding:8px 20px;text-align:center}
+.stagecard img{height:120px;max-width:210px;object-fit:contain}.stagecard img.photo{border-radius:50%;width:120px;object-fit:cover}
+.stagecard span{display:block;font-size:20px;font-weight:bold;color:#5b3a8e}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin-top:20px}.grid.three{grid-template-columns:repeat(3,1fr)}.grid.four{grid-template-columns:repeat(4,1fr)}
+.tile{border:5px solid #fff;background:#fff;border-radius:30px;padding:14px 8px 10px;cursor:pointer;box-shadow:0 8px 20px rgba(90,50,140,.18);text-align:center;transition:transform .25s,opacity .4s;font-family:inherit;min-height:150px}
+.tile img{width:100%;height:118px;object-fit:contain;pointer-events:none}.tile img.photo{border-radius:50%;width:118px;object-fit:cover}
+.tile span{display:block;font-size:20px;font-weight:bold;color:#5b3a8e;margin-top:6px}
+.tile:active{transform:scale(.96)}.tile.dim{opacity:.35}.tile.glow{outline:6px solid #ffd93d;animation:bounce .7s infinite alternate}
+.tile.done{outline:6px solid #51cf66;background:#eaffef}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-10px)}}@keyframes wiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.anim-wiggle img{animation:wiggle .5s 3}
+.steps{display:flex;gap:12px;justify-content:center;margin-top:16px;flex-wrap:wrap}.chip{width:62px;height:62px;border-radius:20px;background:rgba(255,255,255,.65);border:4px dashed #b197fc;display:flex;align-items:center;justify-content:center}
+.chip img{width:46px;height:46px;object-fit:contain}.chip.now{border-style:solid;border-color:#ffd93d;background:#fff}.chip.filled{border-style:solid;border-color:#51cf66;background:#eaffef}
+@media(max-width:520px){.ulla{width:76px;height:76px}.grid{grid-template-columns:repeat(2,1fr)}.grid.three{grid-template-columns:repeat(3,1fr);gap:10px}.grid.four{grid-template-columns:repeat(2,1fr)}.tile{min-height:128px}.tile img{height:92px}.tile img.photo{width:92px}.tile span{font-size:16px}.ring{width:46px;height:46px}.ring i{width:33px;height:33px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style></head><body><main class="wrap"><div class="top"><img class="ulla" src="bilder/scene-ulla-close.png" alt="Ulla the owl teacher"><div class="bubble" id="bubble"></div><div class="ring" role="img" aria-label="Rainbow ring level 1"><i>N1</i></div></div><div class="stage" id="stage"></div><div class="steps" id="steps"></div><div class="grid" id="grid"></div></main><script>window.PAGE={"mode": "listen", "intro": ["v19173", "Today we make our class newspaper!"], "finish": ["v19174", "Our own newspaper!"], "praise": ["v19175", "Well done, friend!"], "ladder": [["v19176", "Good trying, friend!"], ["v19177", "Watch me. Like this."], ["v19178", "Let's do it together."]], "tiles": [{"label": "news", "img": "motiv/news.svg", "line": ["v19179", "news."]}, {"label": "paper", "img": "motiv/paper.svg", "line": ["v19180", "paper."]}, {"label": "draw", "img": "motiv/draw.svg", "line": ["v19181", "draw."]}, {"label": "tell", "img": "motiv/tell.svg", "line": ["v19182", "tell."]}, {"label": "picture", "img": "motiv/picture.svg", "line": ["v19183", "picture."]}, {"label": "week", "img": "motiv/week.svg", "line": ["v19184", "week."]}, {"label": "class", "img": "motiv/class.svg", "line": ["v19185", "class."]}, {"label": "pin", "img": "motiv/pin.svg", "line": ["v19186", "pin."]}], "stage": [{"label": "news", "img": "motiv/news.svg"}]};
+const $=s=>document.querySelector(s),C=window.PAGE;let seqId=0;const waits=[];
+function later(f,ms){const id=setTimeout(f,ms);waits.push(id);return id}
+function stopSeq(){seqId++;waits.forEach(clearTimeout);waits.length=0}
+function playVoice(slug){try{const a=new Audio('rost/'+slug+'.mp3');const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+function say(line){if(!line)return;$('#bubble').textContent=line[1];playVoice(line[0])}
+function seq(items){stopSeq();const my=seqId;let t=0;items.filter(Boolean).forEach(it=>{later(()=>{if(my===seqId)say(it)},t);t+=(it[2]||2000)});return t}
+function tileEl(it){const b=document.createElement('button');b.className='tile';b.setAttribute('aria-label',it.label);
+ b.innerHTML='<img '+(it.photo?'class="photo" ':'')+'src="'+it.img+'" alt="'+it.label+'"><span>'+it.label+'</span>';return b}
+function wiggle(el){el.classList.remove('anim-wiggle');void el.offsetWidth;el.classList.add('anim-wiggle')}
+function setStage(items){const st=$('#stage');st.innerHTML='';(items||[]).forEach(it=>{if(!it)return;
+ st.innerHTML+='<div class="stagecard"><img '+(it.photo?'class="photo" ':'')+'src="'+it.img+'" alt="'+it.label+'"><span>'+it.label+'</span></div>'})}
+function setChips(imgs,now){const c=$('#steps');c.innerHTML='';imgs.forEach((im,i)=>{const d=document.createElement('div');
+ d.className='chip'+(i<now?' filled':i===now?' now':'');d.innerHTML='<img src="'+im+'" alt="">';c.appendChild(d)})}
+/* 3-step ladder: dim+repeat -> model glows -> do together. Never ends on a wrong tap. */
+function ladder(state,btn,btns,ci,prompt,together){state.wrong++;btn.classList.add('dim');wiggle(btn);
+ if(state.wrong===1)seq([C.ladder[0],prompt]);
+ else if(state.wrong===2){btns[ci].classList.add('glow');seq([C.ladder[1],prompt])}
+ else{btns.forEach((b,i)=>{if(i!==ci)b.classList.add('dim')});btns[ci].classList.add('glow');
+  seq([C.ladder[2]]);later(()=>{if(!state.done)together()},1800)}}
+function finish(){seq([C.praise,C.finish])}
+function runListen(){const g=$('#grid');g.className='grid four';const heard=new Set();setStage(C.stage);
+ C.tiles.forEach(it=>{const b=tileEl(it);b.onclick=()=>{wiggle(b);b.classList.add('done');say(it.line);if(it.sound)later(()=>playVoice(it.sound),2100);
+  if(it.stage)setStage(it.stage);heard.add(it.label);
+  if(heard.size===C.tiles.length)later(finish,2100)};g.appendChild(b)});seq([C.intro])}
+function runSequence(){let idx=0;const g=$('#grid');const order=C.steps.map((s,i)=>i);
+ const disp=order.slice(1).concat(order[0]); /* gentle shuffle, deterministic */
+ function render(){g.innerHTML='';g.className='grid '+(C.steps.length<=3?'three':'four');
+  setChips(C.steps.map(s=>s.tile.img),idx);setStage(C.steps[idx]?C.steps[idx].stage:C.endStage);
+  const state={wrong:0,done:false};const btns=[];
+  disp.forEach(si=>{const s=C.steps[si];const b=tileEl(s.tile);btns.push(b);
+   b.onclick=()=>{if(state.done)return;
+    if(si===idx){state.done=true;b.classList.add('done');wiggle(b);
+     const lines=[s.done];if(s.done2)lines.push(s.done2);
+     seq(lines);later(()=>{idx++;if(idx>=C.steps.length){setChips(C.steps.map(x=>x.tile.img),idx);setStage(C.endStage);finish()}else render()},lines.length*2000+300)}
+    else ladder(state,b,btns,disp.indexOf(idx),C.steps[idx].prompt,()=>btns[disp.indexOf(idx)].click())};
+   g.appendChild(b)});
+  seq([idx===0?C.intro:null,C.steps[idx].prompt])}
+ render()}
+function runRounds(){let r=0;const g=$('#grid');
+ function render(){const round=C.rounds[r];g.innerHTML='';g.className='grid three';
+  setChips(C.rounds.map(x=>x.tiles[Math.max(x.correct,0)].img),r);setStage(round.stage);
+  const state={wrong:0,done:false};const btns=[];
+  round.tiles.forEach((it,i)=>{const b=tileEl(it);btns.push(b);
+   b.onclick=()=>{if(state.done)return;
+    if(round.correct<0||i===round.correct){state.done=true;b.classList.add('done');wiggle(b);
+     const lines=[round.done];if(round.done2)lines.push(round.done2);seq(lines);
+     later(()=>{r++;if(r>=C.rounds.length){setChips(C.rounds.map(x=>x.tiles[Math.max(x.correct,0)].img),r);setStage(C.endStage);finish()}else render()},lines.length*2000+300)}
+    else ladder(state,b,btns,round.correct,round.prompt,()=>btns[round.correct].click())};
+   g.appendChild(b)});
+  seq([r===0?C.intro:null,round.intro,round.prompt])}
+ render()}
+function runMissions(){let m=0,step=0;const g=$('#grid');
+ function render(){const mission=C.missions[m];g.innerHTML='';g.className='grid three';
+  setChips(mission.steps.map(s=>s.tile.img),step);setStage(mission.stage);
+  const state={wrong:0,done:false};const btns=[];
+  mission.tiles.forEach((it,i)=>{const b=tileEl(it);btns.push(b);
+   b.onclick=()=>{if(state.done)return;
+    if(it.label===mission.steps[step].tile.label){state.done=true;b.classList.add('done');wiggle(b);
+     seq([mission.steps[step].done]);later(()=>{step++;
+      if(step>=mission.steps.length){m++;step=0;
+       if(m>=C.missions.length){setStage(C.endStage);finish()}else render()}
+      else render()},2300)}
+    else{const ci=mission.tiles.findIndex(t=>t.label===mission.steps[step].tile.label);
+     ladder(state,b,btns,ci,mission.steps[step].prompt,()=>btns[ci].click())}};
+   g.appendChild(b)});
+  seq([m===0&&step===0?C.intro:null,step===0?mission.intro:null,mission.steps[step].prompt])}
+ render()}
+function runAdvance(){let n=0;const g=$('#grid');g.className='grid three';setStage(C.stage);
+ setChips(C.rounds.map(x=>x.tile.img),0);seq([C.intro,C.rounds[0].prompt]);
+ const b=tileEl(C.rounds[0].tile);g.appendChild(b);
+ b.onclick=()=>{if(n>=C.rounds.length)return;wiggle(b);const round=C.rounds[n];
+  const lines=[round.done];if(round.done2)lines.push(round.done2);seq(lines);n++;
+  setChips(C.rounds.map(x=>x.tile.img),n);
+  if(n>=C.rounds.length)later(()=>{setStage(C.endStage);finish()},lines.length*2000+200);
+  else later(()=>seq([C.rounds[n].prompt]),lines.length*2000)}}
+({listen:runListen,sequence:runSequence,rounds:runRounds,missions:runMissions,advance:runAdvance})[C.mode]();
+</script></body></html>

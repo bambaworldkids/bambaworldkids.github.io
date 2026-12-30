@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Goodbye Missions — Bamba School</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Verdana,Arial,sans-serif;min-height:100vh;color:#4a2c6d}
+.wrap{max-width:780px;margin:0 auto;padding:14px 14px 34px}.top{display:flex;align-items:center;gap:12px}
+.ulla{width:104px;height:104px;object-fit:cover;object-position:78% 30%;border-radius:50%;border:5px solid #fff;box-shadow:0 6px 18px rgba(90,50,140,.25);flex:0 0 auto;background:#fff}
+.bubble{background:#fff;border-radius:26px;padding:16px 18px;font-size:clamp(20px,5vw,30px);font-weight:bold;line-height:1.25;box-shadow:0 6px 18px rgba(90,50,140,.16);position:relative;min-height:76px;display:flex;align-items:center;flex:1}
+.bubble:before{content:"";position:absolute;left:-12px;top:38px;border:7px solid transparent;border-right-color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin-top:20px}.grid.three{grid-template-columns:repeat(3,1fr)}
+.tile{border:5px solid #fff;background:#fff;border-radius:30px;padding:14px 8px 10px;cursor:pointer;box-shadow:0 8px 20px rgba(90,50,140,.18);text-align:center;transition:transform .25s,opacity .4s,filter .4s;font-family:inherit;min-height:150px}
+.tile img{width:100%;height:118px;object-fit:contain;pointer-events:none}.tile img.photo{border-radius:50%;width:118px}
+.tile span{display:block;font-size:21px;font-weight:bold;color:#5b3a8e;margin-top:6px}
+.tile:active{transform:scale(.96)}.tile.dim{opacity:.35;filter:saturate(.4)}.tile.glow{outline:6px solid #ffd93d;animation:bounce .7s infinite alternate}
+.tile.softglow{outline:5px solid rgba(255,217,61,.55)}.tile.done{outline:6px solid #51cf66;background:#eaffef}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-10px)}}@keyframes wiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-30px)}}
+.anim-wiggle img{animation:wiggle .5s 3}.anim-jump img{animation:jump .55s 3}
+.stage{display:block;width:min(560px,100%);margin:20px auto 0;border:5px solid #fff;background:#fff;border-radius:34px;padding:18px 12px 12px;cursor:pointer;box-shadow:0 8px 22px rgba(90,50,140,.18);text-align:center;font-family:inherit}
+.stage img{width:min(360px,76vw);height:min(300px,62vw);object-fit:contain;pointer-events:none}.stage span{display:block;font-size:26px;font-weight:bold;color:#5b3a8e;margin-top:6px}
+.steps{display:flex;gap:12px;justify-content:center;margin-top:18px}.chip{width:76px;height:76px;border-radius:24px;background:rgba(255,255,255,.65);border:4px dashed #b197fc;display:flex;align-items:center;justify-content:center}
+.chip img{width:58px;height:58px;object-fit:contain}.chip.now{border-style:solid;border-color:#ffd93d;background:#fff}.chip.filled{border-style:solid;border-color:#51cf66;background:#eaffef}
+.scene{position:relative;margin-top:20px;background:rgba(255,255,255,.55);border:5px solid #fff;border-radius:34px;padding:18px;overflow:hidden}
+.waiting{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}.friend{width:92px;text-align:center;transition:opacity .5s,transform .5s}
+.friend img{width:84px;height:84px;object-fit:cover;border-radius:50%;border:5px solid #fff}.friend span{display:block;font-weight:bold;color:#5b3a8e}
+.friend.now{transform:scale(1.14)}.friend.now img{outline:6px solid #ffd93d}.friend.did{opacity:.75}
+.bigpaper{position:relative;margin:20px auto 0;width:min(640px,100%);height:min(380px,66vw);background:linear-gradient(180deg,#e7f5ff 0 62%,#d3f9d8 62% 100%);border:8px solid #fff;border-radius:18px;box-shadow:0 10px 26px rgba(90,50,140,.22);overflow:hidden}
+.bigpaper.hung{outline:8px solid #c08a4e}
+.slot{position:absolute;width:27%;height:44%;display:flex;align-items:center;justify-content:center;background:none;border:none;cursor:pointer;padding:0}
+.slot img{max-width:100%;max-height:100%;object-fit:contain;pointer-events:none;animation:jump .55s 2}
+.slot.empty{border:4px dashed rgba(151,117,250,.45);border-radius:24px}
+.slot.done{outline:5px solid #51cf66;border-radius:24px}
+.turn{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:18px;font-size:24px;font-weight:bold;color:#5b3a8e}
+.turn img{width:96px;height:96px;object-fit:cover;border-radius:50%;border:5px solid #fff;box-shadow:0 6px 16px rgba(90,50,140,.2)}
+.schoolwrap{position:relative;width:min(480px,92%);margin:0 auto}
+.schoolwrap .schoolimg{width:100%;height:auto;display:block;pointer-events:none}
+.schoolwrap .flag{position:absolute;left:46%;top:-6%;width:26%;height:auto;transform-origin:8% 90%;pointer-events:none}
+.schoolwrap.waving .flag{animation:flagwave .45s 8 alternate ease-in-out}
+.schoolwrap.waving{animation:wiggle .5s 4}
+@keyframes flagwave{from{transform:rotate(-9deg)}to{transform:rotate(13deg)}}
+.friend.waving img{animation:wiggle .45s 6}
+@media(max-width:480px){.ulla{width:82px;height:82px}.grid{grid-template-columns:repeat(2,1fr)}.grid.three{grid-template-columns:repeat(3,1fr);gap:10px}.tile{min-height:128px}.tile img{height:92px}.tile img.photo{width:92px}.grid.three .tile img{height:80px}.tile span{font-size:18px}.friend{width:72px}.friend img{width:66px;height:66px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{background:linear-gradient(180deg,#ffe8cc,#fdf0d5 55%,#d0ebff)}</style></head>
+<body><main class="wrap">
+<div class="top"><img class="ulla" src="bilder/scene-ulla-close.png" alt="Ulla the owl teacher"><div class="bubble" id="bubble"></div></div>
+<div class="steps" id="steps"></div><div class="grid three" id="grid"></div>
+</main><script>
+const $=s=>document.querySelector(s);
+let seqId=0;const timers=[];
+function later(fn,ms){const id=setTimeout(fn,ms);timers.push(id);return id;}
+function stopSeq(){seqId++;timers.forEach(clearTimeout);timers.length=0;}
+function say(slug,text){const b=$('#bubble');if(b&&text)b.textContent=text;try{const a=new Audio('rost/'+slug+'.mp3');const p=a.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}}
+function seq(items){stopSeq();const my=seqId;let t=0;items.forEach(it=>{later(()=>{if(my===seqId)say(it[0],it[1]);},t);t+=(it[2]||1900);});return t;}
+function tile(label,img,photo){const b=document.createElement('button');b.className='tile';b.setAttribute('aria-label',label);b.innerHTML='<img '+(photo?'class="photo" ':'')+'src="'+img+'" alt="'+label+'"><span>'+label+'</span>';return b;}
+function wiggle(el){el.classList.remove('anim-wiggle');void el.offsetWidth;el.classList.add('anim-wiggle');}
+function chips(imgs){const c=$('#steps');if(!c)return;c.innerHTML='';imgs.forEach((im,i)=>{const d=document.createElement('div');d.className='chip'+(i===0?' now':'');d.innerHTML='<img src="'+im+'" alt="">';c.appendChild(d);});}
+function chipState(i,state){const c=$('#steps');if(!c||!c.children[i])return;c.children[i].className='chip '+state;}
+function makeChoice(gridEl,items,correct,prompt,target,ladder,onDone,support){
+ gridEl.innerHTML='';let wrong=0,done=false;const btns=[];
+ items.forEach((it,i)=>{const b=tile(it.label,it.img,it.photo);if(support&&i===correct)b.classList.add('softglow');
+  b.onclick=()=>{if(done)return;stopSeq();
+   if(i===correct){done=true;b.classList.remove('glow','softglow','dim');b.classList.add('done','anim-jump');
+     btns.forEach((x,j)=>{if(j!==correct)x.classList.add('dim');});
+     seq([target,ladder.praise]);later(onDone,3400);}
+   else{wrong++;b.classList.add('dim');wiggle(b);
+     if(wrong===1){seq([ladder.trying,prompt]);}
+     else if(wrong===2){btns[correct].classList.add('glow');seq([ladder.model,target]);}
+     else{btns.forEach((x,j)=>{if(j!==correct)x.classList.add('dim');});btns[correct].classList.add('glow');seq([ladder.together,target]);}
+    }};
+  btns.push(b);gridEl.appendChild(b);});
+ return btns;
+}
+
+const ITEMS=[{"label": "flower", "img": "bilder/natur-solros.svg", "w": ["v17675", "flower."]}, {"label": "picture", "img": "motiv/bild.svg", "w": ["v17676", "picture."]}, {"label": "door", "img": "motiv/dorr.svg", "w": ["v17677", "door."]}, {"label": "school", "img": "bilder/kalender-forskola.svg", "w": ["v17682", "school."]}, {"label": "backpack", "img": "bilder/klader-ryggsack.svg", "w": ["v17674", "goodbye."]}, {"label": "books", "img": "bilder/hem-bok.svg", "w": ["v17674", "goodbye."]}];
+const by={};ITEMS.forEach(t=>by[t.label]=t);
+const LADDER={"trying": ["v17683", "Good trying, friend!"], "model": ["v17684", "Watch me. Like this."], "together": ["v17685", "Let's say goodbye together."], "praise": ["v17686", "Well done, friends!"]};
+const STEPS=[
+ {prompt:["v17688", "Say goodbye to the flower."],opts:['picture','flower','door'],correct:'flower',target:["v17694", "Goodbye, flower. See you on Monday!"],chip:"bilder/natur-solros.svg"},
+ {prompt:["v17705", "Wave to the school."],opts:['door','picture','school'],correct:'school',target:["v17702", "Our school waves back!"],chip:"bilder/kalender-forskola.svg"},
+ {prompt:["v17706", "Hang your backpack."],opts:['books','backpack','door'],correct:'backpack',target:["v17707", "Your backpack is home."],chip:"bilder/klader-ryggsack.svg"},
+ {prompt:["v17708", "Say: See you on Monday!"],opts:[],correct:'bamba',chip:'bilder/bamba.jpg'}];
+let step=0;chips(STEPS.map(s=>s.chip));
+function start(){const s=STEPS[step];chipState(step,'now');
+ if(step<3){makeChoice($('#grid'),s.opts.map(o=>by[o]),s.opts.indexOf(s.correct),s.prompt,s.target,LADDER,next,step===0);}
+ else{const g=$('#grid');g.innerHTML='';const b=tile('Bamba','bilder/bamba.jpg',true);b.classList.add('softglow');
+  b.onclick=()=>{b.classList.remove('softglow');b.classList.add('done','anim-jump');seq([["v17709", "See you on Monday!"]]);later(next,2600);};
+  g.appendChild(b);}
+ seq([s.prompt]);}
+function next(){chipState(step,'filled');step++;
+ if(step<STEPS.length)start();else{$('#grid').innerHTML='';seq([["v17710", "Goodbye, school. Happy weekend!"]]);later(()=>{step=0;chips(STEPS.map(s=>s.chip));start();},3400);}}
+start();
+
+</script></body></html>

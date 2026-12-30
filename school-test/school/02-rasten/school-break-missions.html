@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Play Missions — Bamba School</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Verdana,Arial,sans-serif;background:linear-gradient(180deg,#bfe8ff,#fff3d6 55%,#ffe3ec);min-height:100vh;color:#4a2c6d}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 30px}.top{display:flex;align-items:center;gap:12px}.ulla{width:104px;height:104px;object-fit:cover;object-position:78% 30%;border-radius:50%;border:5px solid #fff;box-shadow:0 6px 18px rgba(90,50,140,.25);flex:0 0 auto;background:#fff}
+.bubble{background:#fff;border-radius:26px;padding:16px 18px;font-size:clamp(20px,5vw,30px);font-weight:bold;line-height:1.25;box-shadow:0 6px 18px rgba(90,50,140,.16);position:relative;min-height:76px;display:flex;align-items:center}
+.bubble:before{content:"";position:absolute;left:-12px;top:38px;border:7px solid transparent;border-right-color:#fff}
+.hero{width:100%;max-height:240px;object-fit:cover;border-radius:28px;border:5px solid #fff;margin-top:14px;box-shadow:0 8px 22px rgba(90,50,140,.2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin-top:20px}
+.tile{border:5px solid #fff;background:#fff;border-radius:30px;padding:14px 8px 10px;cursor:pointer;box-shadow:0 8px 20px rgba(90,50,140,.18);text-align:center;transition:transform .25s,opacity .4s,filter .4s;font-family:inherit}
+.tile img{width:100%;height:118px;object-fit:contain;pointer-events:none}.tile .char{object-fit:cover;border-radius:22px}
+.tile span{display:block;font-size:21px;font-weight:bold;color:#5b3a8e;margin-top:6px}
+.tile:active{transform:scale(.96)}.tile.dim{opacity:.35;filter:saturate(.4)}.tile.glow{outline:6px solid #ffd93d;animation:bounce .7s infinite alternate}
+.tile.done{outline:6px solid #51cf66;background:#eaffef}.tile.hide{visibility:hidden}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+@keyframes wiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-34px)}}
+@keyframes run{0%{transform:translateX(-14px)}50%{transform:translateX(14px) translateY(-6px)}100%{transform:translateX(-14px)}}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes slide{0%{transform:translate(-16px,-14px)}100%{transform:translate(16px,14px)}}
+@keyframes swing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.anim-wiggle img{animation:wiggle .5s 3}.anim-jump img{animation:jump .55s 3}.anim-run img{animation:run .45s 4}.anim-spin img{animation:spin .8s 2}.anim-slide img{animation:slide .6s 3 alternate}.anim-swing img{animation:swing .6s 4;transform-origin:top center}
+.again{display:block;margin:22px auto 0;border:5px solid #fff;background:#845ef7;border-radius:50%;width:92px;height:92px;cursor:pointer;box-shadow:0 8px 20px rgba(90,50,140,.3)}
+.again img{width:58px;height:58px}.row{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.slot{width:86px;height:86px;border-radius:24px;background:rgba(255,255,255,.65);border:4px dashed #b197fc;display:flex;align-items:center;justify-content:center}
+.slot img{width:72px;height:72px;object-fit:contain}.slot.filled{border-style:solid;border-color:#51cf66;background:#fff}
+.lunchbox{text-align:center;margin-top:16px}.lunchbox img{width:min(300px,70vw);transition:transform .6s}.lunchbox.closed img{transform:scale(.92);filter:brightness(.92)}
+.heart{position:fixed;font-size:0;width:26px;height:26px;pointer-events:none;z-index:9}
+@media(max-width:480px){.ulla{width:82px;height:82px}.grid{grid-template-columns:repeat(2,1fr)}.tile img{height:96px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><main class="wrap">
+<div class="top"><img class="ulla" src="bilder/scene-ulla-close.png" alt="Ulla the owl teacher"><div class="bubble" id="bubble"></div></div>
+<div class="row" id="slots"></div><div class="grid" id="grid"><button class="tile" data-i="0" aria-label="Run"><img class="char" src="bilder/momo.jpg" alt="Run"><span>Run</span></button><button class="tile" data-i="1" aria-label="Jump"><img class="char" src="bilder/didi.jpg" alt="Jump"><span>Jump</span></button><button class="tile" data-i="2" aria-label="Slide"><img class="" src="motiv/rutschkana.svg" alt="Slide"><span>Slide</span></button><button class="tile" data-i="3" aria-label="Swing"><img class="" src="motiv/gunga.svg" alt="Swing"><span>Swing</span></button><button class="tile" data-i="4" aria-label="Ball"><img class="" src="motiv/boll.svg" alt="Ball"><span>Ball</span></button><button class="tile" data-i="5" aria-label="Climb"><img class="" src="motiv/stege.svg" alt="Climb"><span>Climb</span></button></div><button class="again" id="again" aria-label="Play again"><img src="motiv/pil.svg" alt=""></button>
+</main><script>
+const $=s=>document.querySelector(s);
+function say(slug,text){const b=$('#bubble');if(b)b.textContent=text;try{const a=new Audio('rost/'+slug+'.mp3');a.play().catch(()=>{});}catch(e){}}
+function praise(p){say(p[0],p[1]);}
+function celebrate(el){if(!el)return;el.classList.add('done');}
+
+const STEPS=[{"label": "Run", "img": "bilder/momo.jpg", "v": "v9474", "say": "Run!", "anim": "run", "char": true}, {"label": "Jump", "img": "bilder/didi.jpg", "v": "v9475", "say": "Jump!", "anim": "jump", "char": true}, {"label": "Slide", "img": "motiv/rutschkana.svg", "v": "v9476", "say": "Slide!", "anim": "slide"}, {"label": "Swing", "img": "motiv/gunga.svg", "v": "v9477", "say": "Swing!", "anim": "swing"}, {"label": "Ball", "img": "motiv/boll.svg", "v": "v9478", "say": "Ball!", "anim": "spin"}, {"label": "Climb", "img": "motiv/stege.svg", "v": "v9479", "say": "Climb!", "anim": "jump"}];const ROUNDS=[{"prompt": ["v9487", "Run, then jump!"], "order": [0, 1], "together": ["v9485", "Let's move together."]}, {"prompt": ["v9488", "Slide, then swing!"], "order": [2, 3], "together": ["v9485", "Let's move together."]}, {"prompt": ["v9489", "Jump, then run!"], "order": [1, 0], "together": ["v9485", "Let's move together."]}, {"prompt": ["v9490", "Climb, then slide!"], "order": [5, 2], "together": ["v9485", "Let's move together."]}];const INTRO=["v9491", "Listen, then move!"];
+const PRAISE=["v9483", "Great moving, friends!"];const MODEL=["v9484", "Watch me. Like this."];const SUPPORT=2;
+let r=0,pos=0,miss=0,busy=false;
+function slots(){const s=$('#slots');s.innerHTML='';ROUNDS[r].order.forEach((_,k)=>{const d=document.createElement('div');
+ d.className='slot'+(k<pos?' filled':'');if(k<pos)d.innerHTML='<img src="'+STEPS[ROUNDS[r].order[k]].img+'" alt="">';s.appendChild(d);});}
+function support(){document.querySelectorAll('.tile').forEach(x=>x.classList.remove('glow'));
+ if(pos<ROUNDS[r].order.length&&(r<SUPPORT||miss>=2)){const want=ROUNDS[r].order[pos];
+  document.querySelectorAll('.tile')[want].classList.add('glow');}}
+function start(){pos=0;miss=0;document.querySelectorAll('.tile').forEach(x=>x.classList.remove('dim','done'));
+ slots();say(ROUNDS[r].prompt[0],ROUNDS[r].prompt[1]);setTimeout(support,900);}
+function tap(el,i){if(busy)return;const want=ROUNDS[r].order[pos],t=STEPS[i];
+ if(i===want){celebrate(el);el.classList.add('anim-'+(t.anim||'wiggle'));if(t.v)say(t.v,t.say||t.label);
+   pos++;miss=0;slots();
+   if(pos>=ROUNDS[r].order.length){busy=true;setTimeout(()=>{praise(PRAISE);busy=false;r++;
+     if(r>=ROUNDS.length){r=0;setTimeout(start,2600);}else setTimeout(start,1900);},1500);}
+   else setTimeout(support,700);return;}
+ miss++;
+ if(miss===1){el.classList.add('dim');setTimeout(()=>say(ROUNDS[r].prompt[0],ROUNDS[r].prompt[1]),700);}
+ else if(miss===2){say(MODEL[0],MODEL[1]);setTimeout(support,800);}
+ else{say(ROUNDS[r].together[0],ROUNDS[r].together[1]);setTimeout(support,800);}
+}
+document.querySelectorAll('.tile').forEach(el=>el.onclick=()=>tap(el,+el.dataset.i));
+$('#again').onclick=()=>{r=0;start();};
+say(INTRO[0],INTRO[1]);setTimeout(start,1900);
+</script></body></html>

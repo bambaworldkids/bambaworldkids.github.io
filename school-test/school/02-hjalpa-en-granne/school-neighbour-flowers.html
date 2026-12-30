@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Help a Neighbour — Flowers — Bamba School</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Verdana,Arial,sans-serif;min-height:100vh;color:#4a2c6d;background:linear-gradient(180deg,#fff3bf 0,#ffe8cc 45%,#e7f5e9 100%)}
+.wrap{max-width:800px;margin:0 auto;padding:14px 14px 36px}.top{display:flex;align-items:center;gap:12px}
+.ulla{width:104px;height:104px;object-fit:cover;object-position:76% 35%;border-radius:50%;border:5px solid #fff;box-shadow:0 6px 18px rgba(120,70,20,.3);flex:0 0 auto;background:#fff}
+.bubble{background:#fff;border-radius:26px;padding:16px 18px;font-size:clamp(19px,5vw,29px);font-weight:bold;line-height:1.25;box-shadow:0 6px 18px rgba(120,70,20,.22);min-height:76px;display:flex;align-items:center;flex:1}
+.bubble.pulse{animation:pulse .8s ease}@keyframes pulse{0%{transform:scale(1)}40%{transform:scale(1.045)}100%{transform:scale(1)}}
+.ring{width:58px;height:58px;border-radius:50%;flex:0 0 auto;background:conic-gradient(#ff6b6b,#ffa94d,#ffd93d,#51cf66,#4dabf7,#9775fa,#ff6b6b);display:flex;align-items:center;justify-content:center}
+.ring i{width:42px;height:42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:bold;color:#5b3a8e}
+.stage{display:flex;justify-content:center;margin-top:16px;gap:12px;flex-wrap:wrap}.stagecard{background:rgba(255,255,255,.92);border:5px solid #fff;border-radius:30px;padding:8px 20px;text-align:center;position:relative}
+.stagecard img{height:118px;max-width:220px;object-fit:contain}.stagecard img.photo{border-radius:24px;width:150px;object-fit:cover}
+.stagecard img.token{height:64px;position:absolute;top:-18px;right:-6px;transform:rotate(10deg)}
+.stagecard span{display:block;font-size:19px;font-weight:bold;color:#5b3a8e}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:20px}
+.grid.small{grid-template-columns:repeat(auto-fit,minmax(92px,1fr))}
+.tile{border:5px solid #fff;background:#fff;border-radius:30px;padding:14px 8px 10px;cursor:pointer;box-shadow:0 8px 20px rgba(120,70,20,.25);text-align:center;transition:transform .25s,opacity .4s;font-family:inherit;min-height:156px;position:relative}
+.grid.small .tile{min-height:104px}.grid.small .tile img{height:70px}
+.tile img{width:100%;height:118px;object-fit:contain;pointer-events:none}.tile img.photo{border-radius:24px;width:118px;object-fit:cover}
+.tile span{display:block;font-size:20px;font-weight:bold;color:#5b3a8e;margin-top:6px;pointer-events:none}
+.tile:active{transform:scale(.96)}.tile.dim{opacity:.35}.tile.glow{outline:7px solid #ffd93d;animation:bounce .7s infinite alternate}
+.tile.done{outline:7px solid #51cf66;background:#eaffef}.tile.twinkle img{animation:twinkle .9s ease}
+.tile .drops{position:absolute;top:2px;left:50%;transform:translateX(-50%);height:44px;width:auto;display:none}
+.tile.watered{background:#e7f5ff}.tile.watered .drops{display:block}
+.tile .tag{position:absolute;bottom:44px;right:8px;height:40px;width:auto;display:none;transform:rotate(-8deg)}
+.tile.tagged .tag{display:block}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+@keyframes twinkle{0%{transform:scale(1)}40%{transform:scale(1.18) rotate(4deg)}100%{transform:scale(1)}}
+.chips{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}.chip{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.55);border:4px dashed #fff}
+.chip.done{background:#51cf66;border-style:solid}
+.hidden{display:none!important}</style></head>
+<body><div class="wrap"><div class="top"><img class="ulla" src="bilder/scene-ulla-close.png" alt="Ulla"><div class="bubble" id="bubble">The flowers by the door are thirsty.</div><div class="ring"><i>N2</i></div></div>
+<div class="stage"><div class="stagecard"><img class="photo" src="bilder/scene-ulla-close.png" alt=""><img class="token" src="motiv/sun-hat.svg" alt=""><span>our neighbour</span></div><div class="stagecard"><img class="" src="motiv/door.svg" alt=""><span>by the door</span></div></div>
+<div class="chips"><div class="chip"></div><div class="chip"></div><div class="chip"></div><div class="chip"></div><div class="chip"></div></div><div class="grid"><button class="tile" id="can"><img src="motiv/watering-can.svg" alt=""><span>the can</span></button></div><div class="grid small"><button class="tile flower"><img class="drops" src="motiv/water.svg" alt=""><img src="motiv/flower.svg" alt=""><span>flower</span></button><button class="tile flower"><img class="drops" src="motiv/water.svg" alt=""><img src="motiv/flower.svg" alt=""><span>flower</span></button><button class="tile flower"><img class="drops" src="motiv/water.svg" alt=""><img src="motiv/flower.svg" alt=""><span>flower</span></button><button class="tile flower"><img class="drops" src="motiv/water.svg" alt=""><img src="motiv/flower.svg" alt=""><span>flower</span></button><button class="tile flower"><img class="drops" src="motiv/water.svg" alt=""><img src="motiv/flower.svg" alt=""><span>flower</span></button></div></div><script>(function(){
+var bubble=document.getElementById('bubble');
+var sayToken=0,ready=false,busy=false;
+function say(slug,text){if(!slug)return;sayToken++;bubble.textContent=text;bubble.classList.remove('pulse');void bubble.offsetWidth;bubble.classList.add('pulse');try{var a=new Audio('rost/'+slug+'.mp3');var p=a.play();if(p&&p.catch){p.catch(function(){});}}catch(e){}}
+function sayLater(slug,text,ms){var tk=sayToken;setTimeout(function(){if(tk===sayToken)say(slug,text);},ms);}
+function tw(t){t.classList.remove('twinkle');void t.offsetWidth;t.classList.add('twinkle');setTimeout(function(){t.classList.remove('twinkle');},950);}
+setTimeout(function(){ready=true;document.body.setAttribute('data-ready','1');},1000);
+var LADDER=[["v23873", "Good trying, friend. Listen again."],["v23874", "Watch me. Like this."],["v23875", "Let's do it together."]];
+function ladderSay(w){var L=LADDER[Math.min(w,3)-1];say(L[0],L[1]);}
+var COUNTS=[["v23904", "One flower."], ["v23905", "Two flowers."], ["v23906", "Three flowers."], ["v23907", "Four flowers."], ["v23908", "Five flowers."]];
+var THANKS=["v23909", "Thank you, children!"];
+var CLOSE=["v23910", "All five flowers have water now."];
+var PROMPT=["v23903", "Tap the can. Give the flowers water."];
+
+var can=document.getElementById('can');
+var flowers=Array.prototype.slice.call(document.querySelectorAll('.flower'));
+var chipEls=Array.prototype.slice.call(document.querySelectorAll('.chip'));
+var count=0,wrong=0;
+function water(){if(count>=flowers.length)return;
+ flowers[count].classList.add('watered','done');flowers[count].classList.remove('dim');
+ if(chipEls[count])chipEls[count].classList.add('done');
+ say(COUNTS[count][0],COUNTS[count][1]);count++;wrong=0;can.classList.remove('glow');
+ if(count>=flowers.length){var tk=sayToken;setTimeout(function(){if(tk===sayToken){say(THANKS[0],THANKS[1]);
+   setTimeout(function(){say(CLOSE[0],CLOSE[1]);},1700);}},1500);}}
+can.addEventListener('click',function(){tw(can);if(!ready||busy)return;water();});
+flowers.forEach(function(f){f.addEventListener('click',function(){tw(f);if(!ready||busy)return;
+ if(count>=flowers.length){say(PROMPT[0],PROMPT[1]);return;}
+ wrong++;
+ if(wrong===1){f.classList.add('dim');ladderSay(1);}
+ else if(wrong===2){can.classList.add('glow');ladderSay(2);}
+ else{busy=true;ladderSay(3);setTimeout(function(){busy=false;water();},1100);}
+});});
+setTimeout(function(){if(count===0)say(PROMPT[0],PROMPT[1]);},1200);
+
+say("v23902","The flowers by the door are thirsty.");
+})();</script></body></html>

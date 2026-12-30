@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Plant a Seed — Bamba School</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Verdana,Arial,sans-serif;background:linear-gradient(180deg,#bfe8ff,#fff3d6 55%,#ffe3ec);min-height:100vh;color:#4a2c6d}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 30px}.top{display:flex;align-items:center;gap:12px}.ulla{width:104px;height:104px;object-fit:cover;object-position:78% 30%;border-radius:50%;border:5px solid #fff;box-shadow:0 6px 18px rgba(90,50,140,.25);flex:0 0 auto;background:#fff}
+.bubble{background:#fff;border-radius:26px;padding:16px 18px;font-size:clamp(20px,5vw,30px);font-weight:bold;line-height:1.25;box-shadow:0 6px 18px rgba(90,50,140,.16);position:relative;min-height:76px;display:flex;align-items:center}
+.bubble:before{content:"";position:absolute;left:-12px;top:38px;border:7px solid transparent;border-right-color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin-top:20px}
+.grid.seasons{grid-template-columns:repeat(2,1fr)}
+.tile{border:5px solid #fff;background:#fff;border-radius:30px;padding:14px 8px 10px;cursor:pointer;box-shadow:0 8px 20px rgba(90,50,140,.18);text-align:center;transition:transform .25s,opacity .4s,filter .4s;font-family:inherit}
+.tile img{width:100%;height:118px;object-fit:contain;pointer-events:none}
+.grid.seasons .tile img{height:150px}
+.tile span{display:block;font-size:21px;font-weight:bold;color:#5b3a8e;margin-top:6px}
+.tile:active{transform:scale(.96)}.tile.dim{opacity:.35;filter:saturate(.4)}.tile.glow{outline:6px solid #ffd93d;animation:bounce .7s infinite alternate}
+.tile.done{outline:6px solid #51cf66;background:#eaffef}.tile.lit{outline:6px solid #ffd93d;background:#fff9db}
+.tile.soft{animation:softbounce .6s 2}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+@keyframes softbounce{0%,100%{transform:translateY(0)}40%{transform:translateY(-12px)}}
+@keyframes wiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-34px)}}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes swing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes growup{from{transform:scale(.2) translateY(30px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+.anim-wiggle img{animation:wiggle .5s 3}.anim-jump img{animation:jump .55s 3}.anim-spin img{animation:spin .8s 2}.anim-swing img{animation:swing .6s 4;transform-origin:top center}
+.again{display:block;margin:22px auto 0;border:5px solid #fff;background:#845ef7;border-radius:50%;width:92px;height:92px;cursor:pointer;box-shadow:0 8px 20px rgba(90,50,140,.3)}
+.again img{width:58px;height:58px}
+.stage{margin-top:18px;background:linear-gradient(180deg,#d3f9d8,#fff3d6);border:5px solid #fff;border-radius:28px;min-height:170px;display:flex;align-items:flex-end;justify-content:center;gap:8px;padding:14px;box-shadow:0 8px 20px rgba(90,50,140,.16);position:relative;overflow:hidden}
+.stage .bed{width:min(300px,64vw)}
+.stage .sproutimg{width:110px;display:none}
+.stage .sproutimg.show{display:block;animation:growup 1.2s ease both}
+.stage .sunimg{width:86px;position:absolute;top:10px;right:14px;opacity:.35;filter:saturate(.4);transition:opacity .8s,filter .8s}
+.stage .sunimg.lit{opacity:1;filter:none;animation:spin 6s linear infinite}
+@media(max-width:480px){.ulla{width:82px;height:82px}.grid{grid-template-columns:repeat(2,1fr)}.tile img{height:96px}.grid.seasons .tile img{height:120px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><main class="wrap">
+<div class="top"><img class="ulla" src="bilder/scene-ulla-close.png" alt="Ulla the owl teacher"><div class="bubble" id="bubble"></div></div>
+<div class="stage" id="stage"><img class="sunimg" id="sunimg" src="motiv/sol.svg" alt="Sun"><img class="bed" src="motiv/jord.svg" alt="Soil"><img class="sproutimg" id="sproutimg" src="motiv/grodd.svg" alt="Sprout"></div><div class="grid" id="grid"></div>
+<button class="again" id="again" aria-label="Play again"><img src="motiv/pil.svg" alt=""></button>
+</main><script>
+const $=s=>document.querySelector(s);
+function say(slug,text){const b=$('#bubble');if(b)b.textContent=text;try{const a=new Audio('rost/'+slug+'.mp3');a.play().catch(()=>{});}catch(e){}}
+function sayLine(p){say(p[0],p[1]);}
+function tileHTML(t){return '<img src="'+t.img+'" alt="'+t.label+'"><span>'+t.label+'</span>';}
+const PRAISE=["v13409", "Well done, friends!"],MODEL=["v13410", "Look, friends. Like this."],TOGETHER=["v13411", "Let's do it together."],CLOSING=["v13412", "Lovely work in the garden, friends!"];
+const STEPS=[{"prompt": ["v13393", "First, dig in the soil."], "tile": {"label": "Dig", "img": "motiv/spade.svg", "v": "v13382", "say": "Dig.", "anim": "wiggle"}}, {"prompt": ["v13394", "Now, plant the seed."], "tile": {"label": "Seed", "img": "motiv/fro.svg", "v": "v13374", "say": "Seed.", "anim": "jump"}}, {"prompt": ["v13395", "Now, give it water."], "tile": {"label": "Water", "img": "motiv/vattenkanna.svg", "v": "v13376", "say": "Water.", "anim": "swing"}}, {"prompt": ["v13396", "Now we wait."], "tile": {"label": "Wait", "img": "motiv/vanta.svg", "v": "v13383", "say": "Wait.", "anim": "swing"}}];const INTRO=["v13392", "Let's plant a seed together."];
+const SUNLINE=["v13377", "Sun."],SHINING=["v13397", "The sun is shining."],LOOK=["v13398", "Look! A sprout!"],GROW=["v13399", "The seed can grow."];
+const ORDERS=[[0,1,2,3],[2,0,3,1]];
+let round=0,step=0,miss=0,busy=false;
+function render(){step=0;miss=0;busy=false;$('#sunimg').classList.remove('lit');$('#sproutimg').classList.remove('show');
+ const g=$('#grid');g.innerHTML='';
+ ORDERS[round].forEach(si=>{const t=STEPS[si].tile;const b=document.createElement('button');b.className='tile';b.dataset.step=si;b.setAttribute('aria-label',t.label);b.innerHTML=tileHTML(t);b.onclick=()=>tap(b,si);g.appendChild(b);});
+ promptStep();}
+function promptStep(){miss=0;document.querySelectorAll('.tile').forEach(x=>{x.classList.remove('dim','glow','anim-wiggle');
+  if(round===0&&+x.dataset.step===step)x.classList.add('glow');});
+ sayLine(STEPS[step].prompt);}
+function finish(){busy=true;$('#sunimg').classList.add('lit');sayLine(SUNLINE);
+ setTimeout(()=>sayLine(SHINING),1400);
+ setTimeout(()=>{$('#sproutimg').classList.add('show');sayLine(LOOK);},3000);
+ setTimeout(()=>sayLine(GROW),4600);
+ setTimeout(()=>{sayLine(PRAISE);busy=false;round=(round+1)%2;setTimeout(render,1800);},6200);}
+function tap(el,si){if(busy)return;const t=STEPS[si].tile;
+ if(si===step){busy=true;el.classList.add('done','anim-'+t.anim);el.classList.remove('glow');say(t.v,t.say);
+   setTimeout(()=>{el.classList.remove('anim-'+t.anim);busy=false;step++;
+     if(step>=STEPS.length)finish();else promptStep();},1500);return;}
+ miss++;el.classList.remove('soft');void el.offsetWidth;el.classList.add('soft');
+ const m=document.querySelector('.tile[data-step="'+step+'"]');
+ if(miss===1){el.classList.add('dim');setTimeout(()=>sayLine(STEPS[step].prompt),800);}
+ else if(miss===2){document.querySelectorAll('.tile').forEach(x=>x.classList.add('dim'));m.classList.remove('dim');m.classList.add('glow');
+   sayLine(MODEL);setTimeout(()=>sayLine(STEPS[step].prompt),1700);}
+ else{m.classList.remove('dim');m.classList.add('glow','anim-wiggle');sayLine(TOGETHER);}}
+$('#again').onclick=()=>{round=0;render();};
+sayLine(INTRO);setTimeout(render,1900);
+</script></body></html>

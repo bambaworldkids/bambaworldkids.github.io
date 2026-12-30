@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stage Lights — Sounds — Bamba School</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Verdana,Arial,sans-serif;min-height:100vh;color:#4a2c6d;background:linear-gradient(180deg,#fff3bf 0,#ffe8cc 45%,#e7f5e9 100%)}
+body.dimwarm{background:linear-gradient(180deg,#6b4666 0,#8a5a4a 55%,#a9744f 100%);color:#fff3e0}
+.wrap{max-width:800px;margin:0 auto;padding:14px 14px 36px}.top{display:flex;align-items:center;gap:12px}
+.ulla{width:104px;height:104px;object-fit:cover;object-position:76% 35%;border-radius:50%;border:5px solid #fff;box-shadow:0 6px 18px rgba(120,70,20,.3);flex:0 0 auto;background:#fff}
+.bubble{background:#fff;border-radius:26px;padding:16px 18px;font-size:clamp(19px,5vw,29px);font-weight:bold;line-height:1.25;box-shadow:0 6px 18px rgba(120,70,20,.22);min-height:76px;display:flex;align-items:center;flex:1;color:#4a2c6d}
+.bubble.pulse{animation:pulse .8s ease}@keyframes pulse{0%{transform:scale(1)}40%{transform:scale(1.045)}100%{transform:scale(1)}}
+.ring{width:58px;height:58px;border-radius:50%;flex:0 0 auto;background:conic-gradient(#ff6b6b,#ffa94d,#ffd93d,#51cf66,#4dabf7,#9775fa,#ff6b6b);display:flex;align-items:center;justify-content:center}
+.ring i{width:42px;height:42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:bold;color:#5b3a8e}
+.stage{display:flex;justify-content:center;margin-top:16px;gap:12px;flex-wrap:wrap}.stagecard{background:rgba(255,255,255,.94);border:5px solid #fff;border-radius:30px;padding:8px 20px;text-align:center;position:relative;transition:background 1.2s ease,box-shadow 1.2s ease}
+.stagecard img{height:118px;max-width:220px;object-fit:contain}.stagecard img.photo{border-radius:24px;width:150px;object-fit:cover}.stagecard img.photo[src*="scene-ulla"]{object-position:76% 35%}
+.stagecard img.token{height:64px;position:absolute;top:-18px;right:-6px;transform:rotate(10deg)}
+.stagecard span{display:block;font-size:19px;font-weight:bold;color:#5b3a8e}
+.stagecard.glow-warm{background:#fff0c2;box-shadow:0 0 44px 14px rgba(255,190,70,.75)}
+.stagecard.glow-star{background:#dbe0ff;box-shadow:0 0 44px 14px rgba(130,140,255,.65)}
+.stagecard.glow-moon{background:#e3ecff;box-shadow:0 0 44px 14px rgba(170,200,255,.7)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:20px}
+.tile{border:5px solid #fff;background:#fff;border-radius:30px;padding:14px 8px 10px;cursor:pointer;box-shadow:0 8px 20px rgba(120,70,20,.25);text-align:center;transition:transform .25s,opacity .4s;font-family:inherit;min-height:156px;position:relative}
+.tile img{width:100%;height:118px;object-fit:contain;pointer-events:none}.tile img.photo{border-radius:24px;width:118px;object-fit:cover}
+.tile span{display:block;font-size:20px;font-weight:bold;color:#5b3a8e;margin-top:6px;pointer-events:none}
+.tile:active{transform:scale(.96)}.tile.dim{opacity:.35}.tile.glow{outline:7px solid #ffd93d;animation:bounce .7s infinite alternate}
+.tile.done{outline:7px solid #51cf66;background:#eaffef}.tile.twinkle img{animation:twinkle .9s ease}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+@keyframes twinkle{0%{transform:scale(1)}40%{transform:scale(1.18) rotate(4deg)}100%{transform:scale(1)}}
+.chips{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}.chip{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.55);border:4px dashed #fff}
+.chip.done{background:#51cf66;border-style:solid}</style></head>
+<body class=""><div class="wrap"><div class="top"><img class="ulla" src="bilder/scene-ulla-close.png" alt="Ulla"><div class="bubble" id="bubble">Tap a sound. Listen together.</div><div class="ring"><i>N2</i></div></div>
+<div class="stage"><div class="stagecard"><img class="" id="stageimg" src="motiv/stage-scene.svg" alt=""><span id="stagecap">our stage</span></div><div class="stagecard"><img class="photo" src="bilder/scene-ulla-close.png" alt=""><span>Ulla is here</span></div></div><div class="chips"><div class="chip"></div><div class="chip"></div><div class="chip"></div><div class="chip"></div></div><div class="grid"><button class="tile"  data-v="v26002" data-t="[LJUD: en mjuk regnpinne som vänds långsamt, mjukt regn]" data-cv="v26003" data-ct="That is the rain stick. Soft rain." ><img class="" src="motiv/rain-stick.svg" alt=""><span>rain stick</span></button><button class="tile"  data-v="v26004" data-t="[LJUD: ett mjukt tyg som viftas långsamt, mjuk vind]" data-cv="v26005" data-ct="That is the soft cloth. Soft wind." ><img class="" src="motiv/wind-cloth.svg" alt=""><span>wind cloth</span></button><button class="tile"  data-v="v26006" data-t="[LJUD: en liten mjuk trumma långt borta, mjukt avlägset regnmuller, aldrig skrämmande]" data-cv="v26007" data-ct="That is the soft drum. Far away rain drums." ><img class="" src="motiv/soft-drum.svg" alt=""><span>soft drum</span></button></div></div><script>(function(){
+var bubble=document.getElementById('bubble');
+var sayToken=0,ready=false,busy=false,curA=null;
+function say(slug,text){if(!slug)return;sayToken++;bubble.textContent=(text.indexOf('[LJUD')===0)?'Listen...':text;bubble.classList.remove('pulse');void bubble.offsetWidth;bubble.classList.add('pulse');try{if(curA){curA.pause();}curA=new Audio('rost/'+slug+'.mp3');var p=curA.play();if(p&&p.catch){p.catch(function(){});}}catch(e){}}
+function sayLater(slug,text,ms){var tk=sayToken;setTimeout(function(){if(tk===sayToken)say(slug,text);},ms);}
+function tw(t){t.classList.remove('twinkle');void t.offsetWidth;t.classList.add('twinkle');setTimeout(function(){t.classList.remove('twinkle');},950);}
+setTimeout(function(){ready=true;document.body.setAttribute('data-ready','1');},1000);
+var LADDER=[["v25973", "Good trying, friend. Listen again."], ["v25974", "Watch me. Like this."], ["v25975", "Let's do it together."]];
+function ladderSay(w){var L=LADDER[Math.min(w,3)-1];say(L[0],L[1]);}
+var QUESTION=["v26008", "The scene needs rain. Which sound is rain?"];var PRAISE=["v26009", "Yes! The rain stick makes the rain."];var CLOSE=["v26010", "Soft sounds, made by hand. Well done!"];
+var tiles=Array.prototype.slice.call(document.querySelectorAll('.tile'));
+var chipEls=Array.prototype.slice.call(document.querySelectorAll('.chip'));
+var heard={},heardCount=0,phase=0,wrong=0;
+function playTile(t){say(t.getAttribute('data-v'),t.getAttribute('data-t'));
+ sayLater(t.getAttribute('data-cv'),t.getAttribute('data-ct'),1900);}
+function finishFind(){busy=true;var t=tiles[0];playTile(t);t.classList.add('done');t.classList.remove('glow','dim');
+ if(chipEls[3])chipEls[3].classList.add('done');phase=2;
+ setTimeout(function(){say(PRAISE[0],PRAISE[1]);sayLater(CLOSE[0],CLOSE[1],1600);busy=false;},3400);}
+tiles.forEach(function(t,idx){t.addEventListener('click',function(){if(!ready||busy)return;tw(t);
+ if(phase===0){busy=true;playTile(t);
+   if(!heard[idx]){heard[idx]=1;t.classList.add('done');if(chipEls[heardCount])chipEls[heardCount].classList.add('done');heardCount++;}
+   if(heardCount>=3){phase=1;var si=document.getElementById('stageimg'),sc=document.getElementById('stagecap');
+     si.src='motiv/rain-scene.svg';sc.textContent='the rain scene';
+     tiles.forEach(function(x){x.classList.remove('done');});
+     setTimeout(function(){say(QUESTION[0],QUESTION[1]);busy=false;},3400);}
+   else setTimeout(function(){busy=false;},2100);
+   return;}
+ if(phase===2){busy=true;playTile(t);setTimeout(function(){busy=false;},2100);return;}
+ if(idx===0){finishFind();return;}
+ wrong++;busy=true;
+ if(wrong===1){t.classList.add('dim');ladderSay(1);setTimeout(function(){busy=false;},900);}
+ else if(wrong===2){tiles[0].classList.add('glow');ladderSay(2);setTimeout(function(){busy=false;},900);}
+ else{ladderSay(3);setTimeout(function(){finishFind();},1100);}
+});});
+
+say("v26001","Tap a sound. Listen together.");
+})();</script></body></html>

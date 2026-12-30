@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Birds on the Branch — Bamba School</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Verdana,Arial,sans-serif;background:linear-gradient(180deg,#bfe8ff,#fff3d6 55%,#ffe3ec);min-height:100vh;color:#4a2c6d}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 30px}.top{display:flex;align-items:center;gap:12px}.ulla{width:104px;height:104px;object-fit:cover;object-position:78% 30%;border-radius:50%;border:5px solid #fff;box-shadow:0 6px 18px rgba(90,50,140,.25);flex:0 0 auto;background:#fff}
+.bubble{background:#fff;border-radius:26px;padding:16px 18px;font-size:clamp(20px,5vw,30px);font-weight:bold;line-height:1.25;box-shadow:0 6px 18px rgba(90,50,140,.16);position:relative;min-height:76px;display:flex;align-items:center}
+.bubble:before{content:"";position:absolute;left:-12px;top:38px;border:7px solid transparent;border-right-color:#fff}
+.hero{width:100%;max-height:240px;object-fit:cover;border-radius:28px;border:5px solid #fff;margin-top:14px;box-shadow:0 8px 22px rgba(90,50,140,.2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin-top:20px}
+.tile{border:5px solid #fff;background:#fff;border-radius:30px;padding:14px 8px 10px;cursor:pointer;box-shadow:0 8px 20px rgba(90,50,140,.18);text-align:center;transition:transform .25s,opacity .4s,filter .4s;font-family:inherit}
+.tile img{width:100%;height:118px;object-fit:contain;pointer-events:none}.tile .char{object-fit:cover;border-radius:22px}
+.tile span{display:block;font-size:21px;font-weight:bold;color:#5b3a8e;margin-top:6px}
+.tile:active{transform:scale(.96)}.tile.dim{opacity:.35;filter:saturate(.4)}.tile.glow{outline:6px solid #ffd93d;animation:bounce .7s infinite alternate}
+.tile.done{outline:6px solid #51cf66;background:#eaffef}.tile.hide{visibility:hidden}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+@keyframes wiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-34px)}}
+@keyframes run{0%{transform:translateX(-14px)}50%{transform:translateX(14px) translateY(-6px)}100%{transform:translateX(-14px)}}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes slide{0%{transform:translate(-16px,-14px)}100%{transform:translate(16px,14px)}}
+@keyframes swing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.anim-wiggle img{animation:wiggle .5s 3}.anim-jump img{animation:jump .55s 3}.anim-run img{animation:run .45s 4}.anim-spin img{animation:spin .8s 2}.anim-slide img{animation:slide .6s 3 alternate}.anim-swing img{animation:swing .6s 4;transform-origin:top center}
+.again{display:block;margin:22px auto 0;border:5px solid #fff;background:#845ef7;border-radius:50%;width:92px;height:92px;cursor:pointer;box-shadow:0 8px 20px rgba(90,50,140,.3)}
+.again img{width:58px;height:58px}.row{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.slot{width:86px;height:86px;border-radius:24px;background:rgba(255,255,255,.65);border:4px dashed #b197fc;display:flex;align-items:center;justify-content:center}
+.slot img{width:72px;height:72px;object-fit:contain}.slot.filled{border-style:solid;border-color:#51cf66;background:#fff}
+.lunchbox{text-align:center;margin-top:16px}.lunchbox img{width:min(300px,70vw);transition:transform .6s}.lunchbox.closed img{transform:scale(.92);filter:brightness(.92)}
+.heart{position:fixed;font-size:0;width:26px;height:26px;pointer-events:none;z-index:9}
+@media(max-width:480px){.ulla{width:82px;height:82px}.grid{grid-template-columns:repeat(2,1fr)}.tile img{height:96px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.wordtile{display:flex;align-items:center;justify-content:center;min-height:150px}
+.wordtile .bigword{font-size:clamp(44px,11vw,72px);font-weight:bold;color:#5b3a8e;letter-spacing:1px}
+.frame{background:#fff;border-radius:26px;padding:18px;margin-top:18px;text-align:center;font-size:clamp(30px,7vw,46px);font-weight:bold;color:#4a2c6d;box-shadow:0 6px 18px rgba(90,50,140,.16)}
+.frame .blank{color:#b197fc;border-bottom:6px dashed #b197fc;padding:0 18px}
+.stage{background:linear-gradient(180deg,#dff3ff,#fff8e6);border:5px solid #fff;border-radius:30px;margin-top:18px;padding:18px 10px 8px;text-align:center;box-shadow:0 8px 22px rgba(90,50,140,.18);min-height:210px}
+.stage .pic{width:min(230px,55vw);height:190px;object-fit:contain}
+.stage .pic.char{object-fit:cover;border-radius:24px}
+.birds{display:flex;justify-content:center;align-items:flex-end;gap:6px;flex-wrap:wrap;min-height:118px}
+.birds img{width:86px;height:86px;object-fit:contain}
+.birds button{border:none;background:transparent;cursor:pointer;padding:2px;border-radius:24px}
+.birds button.glow{outline:6px solid #ffd93d}
+.branch{width:min(520px,88vw);height:56px;object-fit:contain;display:block;margin:0 auto}
+.numtile{display:flex;align-items:center;justify-content:center;min-height:150px}
+.numtile .bignum{font-size:clamp(56px,13vw,88px);font-weight:bold;color:#5b3a8e}
+.queue{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.tray{display:flex;justify-content:center;gap:8px;min-height:96px;margin-top:12px;flex-wrap:wrap}
+.tray img{width:84px;height:84px;object-fit:contain}
+.famrow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.famrow .tile img{height:74px}.famrow .tile span{font-size:26px}
+@media(max-width:480px){.birds img{width:62px;height:62px}.queue{gap:10px}}
+</style></head>
+<body><main class="wrap">
+<div class="top"><img class="ulla" src="bilder/scene-ulla-close.png" alt="Ulla the owl teacher"><div class="bubble" id="bubble"></div></div>
+<div class="stage" id="stage"></div><button class="again" id="again" aria-label="Play again"><img src="motiv/pil.svg" alt=""></button>
+</main><script>
+const $=s=>document.querySelector(s);
+function say(slug,text){const b=$('#bubble');if(b)b.textContent=text;try{const a=new Audio('rost/'+slug+'.mp3');a.play().catch(()=>{});}catch(e){}}
+function praise(p){say(p[0],p[1]);}
+function celebrate(el){if(!el)return;el.classList.add('done');}
+
+const NUMS=[["v9881", "One."], ["v9882", "Two."], ["v9883", "Three."], ["v9884", "Four."], ["v9885", "Five."]];
+let count=0,busy=false;
+function show(n){$('#stage').innerHTML="<div class=\"birds\"></div><img class=\"branch\" src=\"motiv/gren.svg\" alt=\"\">".replace('<div class="birds"></div>',
+ '<div class="birds">'+Array.from({length:n},(_,k)=>'<button data-n="'+(k+1)+'" aria-label="Bird '+(k+1)+'"><img src="motiv/fagel.svg" alt=""></button>').join('')+'</div>');
+ document.querySelectorAll('.birds button').forEach(b=>b.onclick=()=>{b.classList.add('glow');
+  say(NUMS[+b.dataset.n-1][0],NUMS[+b.dataset.n-1][1]);setTimeout(()=>b.classList.remove('glow'),1400);});}
+function land(){if(busy)return;busy=true;count=0;show(0);
+ const step=()=>{count++;show(count);say(NUMS[count-1][0],NUMS[count-1][1]);
+  if(count<5)setTimeout(step,1900);else setTimeout(()=>{say("v9891","Five birds.");busy=false;},1900);};
+ setTimeout(step,900);}
+$('#again').onclick=land;
+say("v9916","Count with me.");setTimeout(land,1900);
+
+</script></body></html>

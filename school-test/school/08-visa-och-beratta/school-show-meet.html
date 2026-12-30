@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Show and Tell</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Verdana,Geneva,sans-serif;background:linear-gradient(180deg,#fff4e0,#e7f5ff 55%,#e6fcf5);color:#4a3b5c;min-height:100vh}
+header{display:flex;align-items:center;gap:12px;padding:12px 16px 4px;max-width:980px;margin:0 auto}
+header .ulla{width:104px;height:104px;object-fit:cover;border-radius:28px;border:4px solid #fff;box-shadow:0 4px 14px rgba(90,60,120,.18)}
+header .bibo{width:104px;height:104px;object-fit:cover;border-radius:28px;border:4px solid #fff;box-shadow:0 4px 14px rgba(90,60,120,.18)}
+h1{font-size:clamp(24px,5vw,40px);margin:0;line-height:1.15}
+.sub{font-size:clamp(15px,3vw,20px);margin:6px 0 0;color:#6b5b8a}
+main{max-width:980px;margin:0 auto;padding:12px 16px 28px}
+.stage{background:rgba(255,255,255,.82);border:4px solid #fff;border-radius:32px;min-height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;box-shadow:0 6px 20px rgba(90,60,120,.14);text-align:center}
+.stage img.big{width:min(190px,52vw);height:min(190px,52vw);object-fit:contain}
+.stage .word{font-size:clamp(30px,7vw,48px);font-weight:bold}
+.stage .line{font-size:clamp(17px,4vw,24px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:14px;margin-top:16px}
+.tile{border:4px solid #fff;background:#fff;border-radius:28px;padding:12px 8px;min-height:150px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:0 5px 16px rgba(90,60,120,.15);font-family:inherit;color:inherit;transition:transform .18s,opacity .3s}
+.tile:active{transform:scale(.96)}
+.tile img{width:92px;height:92px;object-fit:contain;pointer-events:none}
+.tile img.face{object-fit:cover;border-radius:22px}
+.tile span{font-size:21px;font-weight:bold;pointer-events:none}
+.tile.dim{opacity:.38}
+.tile.glow{outline:6px solid #ffd43b;animation:pulse 1s ease-in-out infinite}
+.tile.good{outline:6px solid #69db7c;background:#ebfbee}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+@media(max-width:560px){.choices{gap:9px}.tile{min-height:128px}.tile img{width:72px;height:72px}header .ulla,header .bibo{width:76px;height:76px}}
+.listen{display:flex;justify-content:center;margin-top:16px}
+.listen .tile{min-width:min(320px,86vw);min-height:104px;background:#fff3bf}
+.listen .tile img{width:64px;height:64px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+nav a{text-decoration:none;color:inherit}
+nav .tile{min-height:112px;width:100%}
+nav .tile img{width:58px;height:58px}
+nav .tile span{font-size:16px}
+nav .here{outline:6px solid #b197fc;background:#f3f0ff}
+.audience{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px}
+.audience img{width:64px;height:64px;object-fit:cover;border-radius:18px;border:3px solid #fff}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.dots i{width:16px;height:16px;border-radius:50%;background:#dee2e6;display:block}
+.dots i.on{background:#69db7c}
+</style></head><body>
+<header><img class="ulla" src="bilder/scene-ulla-close.png" alt="Ulla the teacher">
+<div><h1>Show and Tell</h1><p class="sub">Meet the friends and their things</p></div>
+<img class="bibo" src="bilder/bibo.jpg" alt="Bibo the bus, side view"></header>
+<main>
+<section class="stage" id="stage"><img class="big" id="stageImg" src="motiv/visa-show.svg" alt="">
+<div class="word" id="stageWord">show and tell</div>
+<div class="line" id="stageLine">Tap a friend. Look and listen.</div></section>
+<div class="listen"><button class="tile" id="welcomeTile" type="button"><img src="motiv/visa-tell.svg" alt=""><span>Listen to Ulla</span></button></div>
+<div class="grid" id="wordGrid"><button class="tile word-tile" type="button" data-word="show" data-voice="v13675"><img src="motiv/visa-show.svg" alt=""><span>show</span></button><button class="tile word-tile" type="button" data-word="tell" data-voice="v13676"><img src="motiv/visa-tell.svg" alt=""><span>tell</span></button><button class="tile word-tile" type="button" data-word="shell" data-voice="v13677"><img src="motiv/visa-shell.svg" alt=""><span>shell</span></button><button class="tile word-tile" type="button" data-word="feather" data-voice="v13678"><img src="motiv/visa-feather.svg" alt=""><span>feather</span></button><button class="tile word-tile" type="button" data-word="stone" data-voice="v13679"><img src="motiv/visa-stone.svg" alt=""><span>stone</span></button><button class="tile word-tile" type="button" data-word="leaf" data-voice="v13680"><img src="motiv/visa-leaf.svg" alt=""><span>leaf</span></button><button class="tile word-tile" type="button" data-word="ball" data-voice="v13681"><img src="motiv/visa-ball.svg" alt=""><span>ball</span></button><button class="tile word-tile" type="button" data-word="flower" data-voice="v13682"><img src="motiv/visa-flower.svg" alt=""><span>flower</span></button></div>
+<div class="grid" id="friendGrid"><button class="tile friend-tile" type="button" data-friend="Leo" data-thing="shell" data-line="v13683" data-desc="v13689" data-desc-text="The shell is hard."><img class="face" src="bilder/leo.jpg" alt="Leo"><span>Leo</span></button><button class="tile friend-tile" type="button" data-friend="Gigi" data-thing="feather" data-line="v13684" data-desc="v13690" data-desc-text="The feather is soft and light."><img class="face" src="bilder/gigi.jpg" alt="Gigi"><span>Gigi</span></button><button class="tile friend-tile" type="button" data-friend="Kiki" data-thing="stone" data-line="v13685" data-desc="v13691" data-desc-text="The stone is hard."><img class="face" src="bilder/kiki.jpg" alt="Kiki"><span>Kiki</span></button><button class="tile friend-tile" type="button" data-friend="Lili" data-thing="leaf" data-line="v13686" data-desc="v13692" data-desc-text="The leaf is soft."><img class="face" src="bilder/lili.jpg" alt="Lili"><span>Lili</span></button><button class="tile friend-tile" type="button" data-friend="Nino" data-thing="ball" data-line="v13687" data-desc="v13693" data-desc-text="The ball is round."><img class="face" src="bilder/nino.jpg" alt="Nino"><span>Nino</span></button><button class="tile friend-tile" type="button" data-friend="Mimi" data-thing="flower" data-line="v13688" data-desc="v13694" data-desc-text="The flower is soft."><img class="face" src="bilder/mimi.jpg" alt="Mimi"><span>Mimi</span></button></div>
+<div class="audience" aria-label="The gang is listening"><img src="bilder/bamba.jpg" alt="Bamba"><img src="bilder/bibo.jpg" alt="Bibo"><img src="bilder/zini.jpg" alt="Zini"><img src="bilder/momo.jpg" alt="Momo"><img src="bilder/fifi.jpg" alt="Fifi"><img src="bilder/didi.jpg" alt="Didi"><img src="bilder/toto.jpg" alt="Toto"></div>
+
+<nav aria-label="Show and tell">
+ <a href="school-show-meet.html"><button class="tile here" type="button"><img src="motiv/visa-show.svg" alt=""><span>Meet</span></button></a>
+ <a href="school-show-guess.html"><button class="tile " type="button"><img src="motiv/visa-tell.svg" alt=""><span>Guess</span></button></a>
+ <a href="school-show-missions.html"><button class="tile " type="button"><img src="motiv/visa-flower.svg" alt=""><span>Missions</span></button></a>
+</nav></main>
+<script>
+var queue=[],playing=false;
+function say(list){queue=queue.concat(list);next();}
+function next(){if(playing||!queue.length)return;playing=true;var slug=queue.shift();
+ try{var a=new Audio('rost/'+slug+'.mp3');var done=false;
+  var finish=function(){if(done)return;done=true;playing=false;next();};
+  a.addEventListener('ended',finish);a.addEventListener('error',finish);
+  var p=a.play();if(p&&p.catch)p.catch(finish);
+  setTimeout(finish,6000);
+ }catch(e){playing=false;next();}}
+
+var wordVoice={'show': 'v13675', 'tell': 'v13676', 'shell': 'v13677', 'feather': 'v13678', 'stone': 'v13679', 'leaf': 'v13680', 'ball': 'v13681', 'flower': 'v13682'};
+var visited={},celebrated=false;
+document.getElementById('welcomeTile').addEventListener('click',function(){say(['v13673','v13696','v13674']);});
+document.querySelectorAll('.word-tile').forEach(function(b){b.addEventListener('click',function(){
+ var w=b.getAttribute('data-word');
+ document.getElementById('stageImg').src='motiv/visa-'+w+'.svg';
+ document.getElementById('stageWord').textContent=w;
+ document.getElementById('stageLine').textContent=w;
+ say([b.getAttribute('data-voice')]);});});
+document.querySelectorAll('.friend-tile').forEach(function(b){b.addEventListener('click',function(){
+ var thing=b.getAttribute('data-thing'),name=b.getAttribute('data-friend');
+ document.getElementById('stageImg').src='motiv/visa-'+thing+'.svg';
+ document.getElementById('stageWord').textContent=thing;
+ document.getElementById('stageLine').textContent=name+' brought a '+thing+'. '+b.getAttribute('data-desc-text');
+ b.classList.add('good');visited[name]=true;
+ say([b.getAttribute('data-line'),wordVoice[thing],b.getAttribute('data-desc')]);
+ if(Object.keys(visited).length===6&&!celebrated){celebrated=true;say(['v13695']);}
+});});
+</script></body></html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Healthy Routines — Bamba School</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Verdana,Arial,sans-serif;background:linear-gradient(180deg,#bfe8ff,#fff3d6 55%,#ffe3ec);min-height:100vh;color:#4a2c6d}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 30px}.top{display:flex;align-items:center;gap:12px}.ulla{width:104px;height:104px;object-fit:cover;object-position:78% 30%;border-radius:50%;border:5px solid #fff;box-shadow:0 6px 18px rgba(90,50,140,.25);flex:0 0 auto;background:#fff}
+.bubble{background:#fff;border-radius:26px;padding:16px 18px;font-size:clamp(20px,5vw,30px);font-weight:bold;line-height:1.25;box-shadow:0 6px 18px rgba(90,50,140,.16);position:relative;min-height:76px;display:flex;align-items:center}
+.bubble:before{content:"";position:absolute;left:-12px;top:38px;border:7px solid transparent;border-right-color:#fff}
+.hero{width:100%;max-height:240px;object-fit:cover;border-radius:28px;border:5px solid #fff;margin-top:14px;box-shadow:0 8px 22px rgba(90,50,140,.2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin-top:20px}
+.tile{border:5px solid #fff;background:#fff;border-radius:30px;padding:14px 8px 10px;cursor:pointer;box-shadow:0 8px 20px rgba(90,50,140,.18);text-align:center;transition:transform .25s,opacity .4s,filter .4s;font-family:inherit}
+.tile img{width:100%;height:118px;object-fit:contain;pointer-events:none}.tile .char{object-fit:cover;border-radius:22px}
+.tile span{display:block;font-size:21px;font-weight:bold;color:#5b3a8e;margin-top:6px}
+.tile:active{transform:scale(.96)}.tile.dim{opacity:.35;filter:saturate(.4)}.tile.glow{outline:6px solid #ffd93d;animation:bounce .7s infinite alternate}
+.tile.done{outline:6px solid #51cf66;background:#eaffef}.tile.hide{visibility:hidden}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+@keyframes wiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-34px)}}
+@keyframes run{0%{transform:translateX(-14px)}50%{transform:translateX(14px) translateY(-6px)}100%{transform:translateX(-14px)}}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes slide{0%{transform:translate(-16px,-14px)}100%{transform:translate(16px,14px)}}
+@keyframes swing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.anim-wiggle img{animation:wiggle .5s 3}.anim-jump img{animation:jump .55s 3}.anim-run img{animation:run .45s 4}.anim-spin img{animation:spin .8s 2}.anim-slide img{animation:slide .6s 3 alternate}.anim-swing img{animation:swing .6s 4;transform-origin:top center}
+.again{display:block;margin:22px auto 0;border:5px solid #fff;background:#845ef7;border-radius:50%;width:92px;height:92px;cursor:pointer;box-shadow:0 8px 20px rgba(90,50,140,.3)}
+.again img{width:58px;height:58px}.row{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.slot{width:86px;height:86px;border-radius:24px;background:rgba(255,255,255,.65);border:4px dashed #b197fc;display:flex;align-items:center;justify-content:center}
+.slot img{width:72px;height:72px;object-fit:contain}.slot.filled{border-style:solid;border-color:#51cf66;background:#fff}
+.lunchbox{text-align:center;margin-top:16px}.lunchbox img{width:min(300px,70vw);transition:transform .6s}.lunchbox.closed img{transform:scale(.92);filter:brightness(.92)}
+.heart{position:fixed;font-size:0;width:26px;height:26px;pointer-events:none;z-index:9}
+@media(max-width:480px){.ulla{width:82px;height:82px}.grid{grid-template-columns:repeat(2,1fr)}.tile img{height:96px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.flagimg{height:64px!important}.charimg{height:96px!important;object-fit:cover;border-radius:22px}
+.bagrow{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap;align-items:center}
+.baglabel{font-size:19px;font-weight:bold;color:#5b3a8e}
+</style></head>
+<body><main class="wrap">
+<div class="top"><img class="ulla" src="bilder/scene-ulla-close.png" alt="Ulla the owl teacher"><div class="bubble" id="bubble"></div></div>
+<div class="grid" id="grid"></div><button class="again" id="again" aria-label="Play again"><img src="motiv/pil.svg" alt=""></button>
+</main><script>
+const $=s=>document.querySelector(s);
+function say(slug,text){const b=$('#bubble');if(b)b.textContent=text;try{const a=new Audio('rost/'+slug+'.mp3');a.play().catch(()=>{});}catch(e){}}
+function praise(p){say(p[0],p[1]);}
+function celebrate(el){if(!el)return;el.classList.add('done');}
+function anim(el,t){el.classList.remove('anim-wiggle','anim-jump','anim-run','anim-spin','anim-slide','anim-swing');void el.offsetWidth;el.classList.add('anim-'+(t.anim||'wiggle'));}
+
+const ROUNDS=[{"prompt": ["v10403", "Wash hands, then eat lunch."], "choices": [{"label": "Eat lunch", "img": "motiv/tallrik.svg", "v": "v10402", "say": "Eat.", "anim": "wiggle"}, {"label": "Wash hands", "img": "motiv/tvatta.svg", "v": "v10383", "say": "Wash.", "anim": "wiggle"}, {"label": "Rest and drink", "img": "motiv/vatten.svg", "v": "v10382", "say": "Rest.", "anim": "wiggle"}], "steps": [1, 0], "support": true, "together": ["v10394", "Let's find it together."]}, {"prompt": ["v10404", "Run and jump, then rest and drink."], "choices": [{"label": "Rest and drink", "img": "motiv/vatten.svg", "v": "v10382", "say": "Rest.", "anim": "wiggle"}, {"label": "Run and jump", "img": "bilder/momo.jpg", "v": "v10379", "say": "Run.", "anim": "run", "char": true}, {"label": "Wash hands", "img": "motiv/tvatta.svg", "v": "v10383", "say": "Wash.", "anim": "wiggle"}], "steps": [1, 0], "support": true, "together": ["v10394", "Let's find it together."]}, {"prompt": ["v10403", "Wash hands, then eat lunch."], "choices": [{"label": "Wash hands", "img": "motiv/tvatta.svg", "v": "v10383", "say": "Wash.", "anim": "wiggle"}, {"label": "Rest and drink", "img": "motiv/vatten.svg", "v": "v10382", "say": "Rest.", "anim": "wiggle"}, {"label": "Eat lunch", "img": "motiv/tallrik.svg", "v": "v10402", "say": "Eat.", "anim": "wiggle"}], "steps": [0, 2], "support": false, "together": ["v10394", "Let's find it together."]}, {"prompt": ["v10404", "Run and jump, then rest and drink."], "choices": [{"label": "Run and jump", "img": "bilder/momo.jpg", "v": "v10379", "say": "Run.", "anim": "run", "char": true}, {"label": "Eat lunch", "img": "motiv/tallrik.svg", "v": "v10402", "say": "Eat.", "anim": "wiggle"}, {"label": "Rest and drink", "img": "motiv/vatten.svg", "v": "v10382", "say": "Rest.", "anim": "wiggle"}], "steps": [0, 2], "support": false, "together": ["v10394", "Let's find it together."]}];const INTRO=["v10406", "Healthy habits, friends!"];const PRAISE=["v10386", "Well done, friends!"];const MODEL=["v10393", "Look, friends. Like this."];const ANDTHEN=["v10405", "And then?"];
+let r=0,step=0,miss=0,busy=false;
+function render(){step=0;miss=0;busy=false;const g=$('#grid');g.innerHTML='';
+ ROUNDS[r].choices.forEach((t,i)=>{const b=document.createElement('button');b.className='tile';b.dataset.i=i;b.setAttribute('aria-label',t.label);
+  b.innerHTML='<img class="'+(t.char?'char':'')+'" src="'+t.img+'" alt="'+t.label+'"><span>'+t.label+'</span>';b.onclick=()=>tap(b,i);g.appendChild(b);});
+ say(ROUNDS[r].prompt[0],ROUNDS[r].prompt[1]);
+ if(ROUNDS[r].support)setTimeout(()=>{const m=document.querySelectorAll('.tile')[ROUNDS[r].steps[0]];if(m&&step===0)m.classList.add('glow');},900);}
+function next(){r++;if(r>=ROUNDS.length){praise(PRAISE);r=0;setTimeout(render,2600);}else setTimeout(render,1700);}
+function tap(el,i){if(busy)return;const rd=ROUNDS[r],want=rd.steps[step],t=rd.choices[i];
+ if(i===want){celebrate(el);el.classList.remove('glow');anim(el,t);if(t.v)say(t.v,t.say||t.label);miss=0;step++;
+   if(step>=rd.steps.length){busy=true;setTimeout(()=>{praise(PRAISE);busy=false;next();},1500);}
+   else{setTimeout(()=>say(ANDTHEN[0],ANDTHEN[1]),1400);
+     if(rd.support)setTimeout(()=>{const m=document.querySelectorAll('.tile')[rd.steps[step]];if(m)m.classList.add('glow');},2000);}
+   return;}
+ miss++;
+ if(miss===1){el.classList.add('dim');setTimeout(()=>say(rd.prompt[0],rd.prompt[1]),700);}
+ else if(miss===2){document.querySelectorAll('.tile:not(.done)').forEach(x=>x.classList.add('dim'));
+   const m=document.querySelectorAll('.tile')[want];m.classList.remove('dim');m.classList.add('glow');
+   say(MODEL[0],MODEL[1]);setTimeout(()=>say(rd.choices[want].v||rd.prompt[0],rd.choices[want].say||rd.prompt[1]),1700);}
+ else{const m=document.querySelectorAll('.tile')[want];m.classList.add('glow','anim-jump');
+   say(rd.together[0],rd.together[1]);}}
+$('#again').onclick=()=>{r=0;render();};
+say(INTRO[0],INTRO[1]);setTimeout(render,1900);
+
+</script></body></html>

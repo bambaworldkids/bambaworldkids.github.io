@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photo Day Missions</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Verdana,Geneva,sans-serif;background:linear-gradient(180deg,#fff7e8,#e8f6ff);color:#5c3d1e;min-height:100vh}
+main{max-width:640px;margin:0 auto;padding:14px 14px 28px}
+h1{font-size:26px;text-align:center;margin:8px 0 10px;color:#704214}
+.bubble{background:#fff;border:3px solid #ffe3b3;border-radius:22px;padding:12px 16px;font-size:19px;line-height:1.35;text-align:center;min-height:56px;box-shadow:0 3px 10px rgba(120,80,20,.12);margin-bottom:12px}
+.photo{background:#fff;border:6px solid #fff;border-radius:18px;box-shadow:0 6px 22px rgba(120,80,20,.22),inset 0 0 0 3px #ffe3b3;padding:12px 12px 20px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tile{border:4px solid #ffe8cc;background:#fffaf2;border-radius:20px;padding:6px;cursor:pointer;font:inherit;color:#5c3d1e;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:transform .18s,opacity .3s,border-color .18s}
+.tile img{width:100%;max-width:110px;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block}
+.tile .cap{font-size:16px;font-weight:bold}
+.tile:active{transform:scale(.96)}
+.tile:focus-visible{outline:4px solid #74c0fc;outline-offset:2px}
+.tile.glow{border-color:#ffd43b;box-shadow:0 0 0 5px #fff3bf,0 0 22px #ffe066;transform:scale(1.05)}
+.tile.ring{border-color:#8ce99a;box-shadow:0 0 0 4px #d3f9d8}
+.tile.dim{opacity:.38}
+.tile .badge{position:absolute;top:-8px;right:-8px;background:#51cf66;color:#fff;border:3px solid #fff;border-radius:50%;width:34px;height:34px;font-size:17px;font-weight:bold;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.rel{position:relative}
+.row{display:flex;gap:12px;justify-content:center;align-items:stretch;margin-top:14px;flex-wrap:wrap}
+.row .tile{flex:1 1 110px;max-width:170px;min-height:118px}
+.ullaRow{display:flex;gap:12px;margin-top:14px}
+.ullaRow .tile{flex:1;min-height:132px}
+.ullaRow .tile img{max-width:150px}
+.words{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.words .tile{flex:1 1 84px;max-width:118px;min-height:104px}
+.words .tile img{max-width:72px;aspect-ratio:1;object-fit:contain}
+.num{font-size:54px;font-weight:bold;color:#1971c2;line-height:1}
+.hidden{display:none!important}
+.nextRow{display:flex;justify-content:center;margin-top:16px}
+.nextRow .tile{width:104px;height:104px;border-radius:50%;background:#ebfbee}
+.nextRow .tile img{max-width:78px;object-fit:contain}
+a.tile{text-decoration:none}
+.bookPage{background:#fffdf6;border:4px solid #ffd8a8;border-radius:14px;padding:14px;box-shadow:0 6px 20px rgba(120,80,20,.18)}
+.bookPage .grid{grid-template-columns:repeat(5,1fr);gap:7px}
+.bookPage .tile{min-height:64px;padding:3px;border-width:3px;border-radius:14px}
+.bookPage .tile .cap{font-size:12px}
+@media(max-width:420px){.grid{gap:7px}.tile{min-height:76px}.tile .cap{font-size:13px}h1{font-size:22px}.bubble{font-size:17px}}
+</style></head>
+<body><main><h1>Photo Day Missions</h1>
+<div class="bubble" id="bubble" aria-live="polite"></div>
+
+<div id="stage"></div>
+<div class="ullaRow"><button type="button" class="tile" id="ulla" aria-label="Ulla"><img src="bilder/scene-ulla-close.png" alt="Ulla" style="object-position:92% 50%"><span class="cap">Ulla</span></button></div>
+<div class="nextRow"><button type="button" class="tile hidden" id="next" aria-label="Next"><img src="motiv/foto-nasta.svg" alt=""></button></div>
+</main><script>
+var voiceLog=[];window.voiceLog=voiceLog;
+function say(slug,text){document.getElementById('bubble').textContent=text;voiceLog.push(slug);
+ try{var a=new Audio('rost/'+slug+'.mp3');var p=a.play();if(p&&p.catch)p.catch(function(){});}catch(e){}}
+function glow(el){el.classList.add('glow');setTimeout(function(){el.classList.remove('glow');},1400);}
+var NAMES={"bamba": ["v13773", "Bamba"], "bibo": ["v13774", "Bibo"], "zini": ["v13775", "Zini"], "momo": ["v13776", "Momo"], "fifi": ["v13777", "Fifi"], "didi": ["v13778", "Didi"], "toto": ["v13779", "Toto"], "leo": ["v13780", "Leo"], "gigi": ["v13781", "Gigi"], "kiki": ["v13782", "Kiki"], "lili": ["v13783", "Lili"], "nino": ["v13784", "Nino"], "mimi": ["v13785", "Mimi"]};
+
+var ALL=["bamba", "bibo", "zini", "momo", "fifi", "didi", "toto", "leo", "gigi", "kiki", "lili", "nino", "mimi"];
+var NUM={"1": ["v13798", "one"], "2": ["v13799", "two"], "3": ["v13800", "three"], "4": ["v13801", "four"], "5": ["v13802", "five"], "6": ["v13803", "six"], "7": ["v13804", "seven"], "8": ["v13805", "eight"], "9": ["v13806", "nine"], "10": ["v13807", "ten"], "11": ["v13808", "eleven"], "12": ["v13809", "twelve"], "13": ["v13810", "thirteen"]};
+var stage=document.getElementById('stage'),nextBtn=document.getElementById('next');
+var step='find',steps=0,counted=0,nextAction=null;
+function figBtn(x,fn){var b=document.createElement('button');b.type='button';b.className='tile fig rel';b.dataset.fig=x;
+ b.innerHTML='<img src="bilder/'+x+'.jpg" alt=""><span class="cap">'+NAMES[x][1]+'</span>';
+ b.addEventListener('click',function(){fn(b,x);});return b;}
+function showNext(fn){nextAction=fn;nextBtn.classList.remove('hidden');}
+nextBtn.addEventListener('click',function(){nextBtn.classList.add('hidden');if(nextAction)nextAction();});
+function ladder(b,correctEl,question,questionText){
+ steps++;b.classList.add('dim');
+ if(steps===1)say(question,questionText);
+ else{if(correctEl)correctEl.classList.add('glow');
+   say('v13839','Look. I will show you. Let\'s do it together.');}
+}
+function photoGrid(fn){var wrap=document.createElement('div');wrap.className='photo';
+ var g=document.createElement('div');g.className='grid';
+ ALL.forEach(function(x){g.appendChild(figBtn(x,fn));});wrap.appendChild(g);return wrap;}
+function missionFind(){
+ step='find';steps=0;stage.innerHTML='';
+ var ninoEl=null;
+ var wrap=photoGrid(function(b,x){
+   if(step!=='find')return;
+   if(x==='nino'){step='found';b.classList.add('glow','ring');
+     say('v13832','Yes! Here is Nino.');showNext(missionCount);}
+   else ladder(b,ninoEl,'v13831','Find Nino.');
+ });
+ stage.appendChild(wrap);
+ ninoEl=wrap.querySelector('[data-fig="nino"]');
+ say('v13831','Find Nino.');
+}
+function missionCount(){
+ step='count';counted=0;stage.innerHTML='';
+ var wrap=photoGrid(function(b,x){
+   if(step!=='count')return;
+   if(b.classList.contains('ring')){say('v13841','Tap each friend one time.');return;}
+   counted++;b.classList.add('ring');
+   var badge=document.createElement('span');badge.className='badge';badge.textContent=counted;b.appendChild(badge);
+   var d=NUM[String(counted)];say(d[0],d[1]);
+   if(counted===13){step='counted';
+     setTimeout(function(){say('v13823','Yes! Thirteen friends, all together!');showNext(missionBook);},800);}
+ });
+ stage.appendChild(wrap);
+ say('v13833','Now count all the friends.');
+}
+function thingBtn(id,img,cap,fn){var b=document.createElement('button');b.type='button';
+ b.className='tile choice';b.dataset.thing=id;
+ b.innerHTML='<img src="motiv/'+img+'.svg" alt="" style="object-fit:contain"><span class="cap">'+cap+'</span>';
+ b.addEventListener('click',function(){fn(b,id);});return b;}
+function missionBook(){
+ step='book';steps=0;stage.innerHTML='';
+ var row=document.createElement('div');row.className='row';
+ var bookEl=null;
+ [['camera','foto-kamera','camera'],['book','foto-bok','book'],['photo','foto-foto','photo']].forEach(function(t){
+   var b=thingBtn(t[0],t[1],t[2],function(el,id){
+     if(step!=='book')return;
+     if(id==='book'){step='foundbook';el.classList.add('glow','ring');
+       say('v13835','Yes! This is Ulla\'s book.');showNext(missionOpen);}
+     else ladder(el,bookEl,'v13834','Find Ulla\'s book.');
+   });
+   if(t[0]==='book')bookEl=b;row.appendChild(b);
+ });
+ stage.appendChild(row);
+ var words=document.createElement('div');words.className='words';
+ words.innerHTML='<button type="button" class="tile word" data-word="book" aria-label="book"><img src="motiv/foto-bok.svg" alt=""><span class="cap">book</span></button><button type="button" class="tile word" data-word="page" aria-label="page"><img src="motiv/foto-sida.svg" alt=""><span class="cap">page</span></button>';
+ stage.appendChild(words);bindWords();
+ say('v13834','Find Ulla\'s book.');
+}
+function missionOpen(){
+ step='open';stage.innerHTML='';
+ var row=document.createElement('div');row.className='row';
+ var b=thingBtn('book','foto-bok','book',function(el,id){
+   if(step!=='open')return;step='opened';el.classList.add('glow');openBook();
+ });
+ b.style.maxWidth='220px';b.style.minHeight='190px';row.appendChild(b);stage.appendChild(row);
+ say('v13836','Open the class book.');
+}
+function openBook(){
+ stage.innerHTML='';
+ var bp=document.createElement('div');bp.className='bookPage';bp.id='bookPage';
+ var g=document.createElement('div');g.className='grid';
+ ALL.forEach(function(x){g.appendChild(figBtn(x,function(b,fx){var d=NAMES[fx];say(d[0],d[1]);glow(b);}));});
+ bp.appendChild(g);stage.appendChild(bp);
+ var words=document.createElement('div');words.className='words';
+ words.innerHTML='<button type="button" class="tile word" data-word="page" aria-label="page"><img src="motiv/foto-sida.svg" alt=""><span class="cap">page</span></button><button type="button" class="tile word" data-word="together" aria-label="together"><img src="motiv/foto-tillsammans.svg" alt=""><span class="cap">together</span></button>';
+ stage.appendChild(words);bindWords();
+ var row=document.createElement('div');row.className='nextRow';
+ var fin=document.createElement('a');fin.className='tile';fin.href='school-photo-meet.html';fin.id='finish';
+ fin.setAttribute('aria-label','Class photo');fin.innerHTML='<img src="motiv/foto-foto.svg" alt="">';
+ fin.addEventListener('click',function(ev){ev.preventDefault();
+   say('v13842','Here we all are, together!');
+   stage.querySelectorAll('.fig').forEach(function(f){f.classList.add('ring');});
+   setTimeout(function(){say('v13838','We smile together in our class photo.');},1500);
+ });
+ row.appendChild(fin);stage.appendChild(row);
+ say('v13837','Look! Our class photo is on the first page.');
+}
+function bindWords(){document.querySelectorAll('.word').forEach(function(t){
+ if(t.dataset.bound)return;t.dataset.bound='1';
+ t.addEventListener('click',function(){var d=WORDS[t.dataset.word];say(d[0],d[1]);glow(t);});});}
+
+var WORDS={"photo": ["v13786", "photo"], "class": ["v13787", "class"], "friend": ["v13788", "friend"], "count": ["v13789", "count"], "missing": ["v13790", "missing"], "all": ["v13791", "all"], "smile": ["v13792", "smile"], "camera": ["v13793", "camera"], "book": ["v13794", "book"], "page": ["v13795", "page"], "name": ["v13796", "name"], "together": ["v13797", "together"]};
+document.querySelectorAll('.word').forEach(function(t){t.addEventListener('click',function(){var d=WORDS[t.dataset.word];say(d[0],d[1]);glow(t);});});
+
+document.getElementById('ulla').addEventListener('click',function(){
+ if(step==='opened'){say('v13811','Say cheese, friends!');}
+ else if(step==='find')say('v13831','Find Nino.');
+ else if(step==='count')say('v13833','Now count all the friends.');
+ else if(step==='book')say('v13834','Find Ulla\'s book.');
+ else if(step==='open')say('v13836','Open the class book.');
+ else say('v13811','Say cheese, friends!');
+ glow(this);
+});
+missionFind();
+</script></body></html>

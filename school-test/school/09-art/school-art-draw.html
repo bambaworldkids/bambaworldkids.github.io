@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Draw with Ulla — Bamba School</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Verdana,Arial,sans-serif;background:linear-gradient(180deg,#bfe8ff,#fff3d6 55%,#ffe3ec);min-height:100vh;color:#4a2c6d}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 30px}.top{display:flex;align-items:center;gap:12px}.ulla{width:104px;height:104px;object-fit:cover;object-position:78% 30%;border-radius:50%;border:5px solid #fff;box-shadow:0 6px 18px rgba(90,50,140,.25);flex:0 0 auto;background:#fff}
+.bubble{background:#fff;border-radius:26px;padding:16px 18px;font-size:clamp(20px,5vw,30px);font-weight:bold;line-height:1.25;box-shadow:0 6px 18px rgba(90,50,140,.16);position:relative;min-height:76px;display:flex;align-items:center}
+.bubble:before{content:"";position:absolute;left:-12px;top:38px;border:7px solid transparent;border-right-color:#fff}
+.hero{width:100%;max-height:240px;object-fit:cover;border-radius:28px;border:5px solid #fff;margin-top:14px;box-shadow:0 8px 22px rgba(90,50,140,.2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin-top:20px}
+.tile{border:5px solid #fff;background:#fff;border-radius:30px;padding:14px 8px 10px;cursor:pointer;box-shadow:0 8px 20px rgba(90,50,140,.18);text-align:center;transition:transform .25s,opacity .4s,filter .4s;font-family:inherit}
+.tile img{width:100%;height:118px;object-fit:contain;pointer-events:none}.tile .char{object-fit:cover;border-radius:22px}
+.tile span{display:block;font-size:21px;font-weight:bold;color:#5b3a8e;margin-top:6px}
+.tile:active{transform:scale(.96)}.tile.dim{opacity:.35;filter:saturate(.4)}.tile.glow{outline:6px solid #ffd93d;animation:bounce .7s infinite alternate}
+.tile.done{outline:6px solid #51cf66;background:#eaffef}.tile.hide{visibility:hidden}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+@keyframes wiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-34px)}}
+@keyframes run{0%{transform:translateX(-14px)}50%{transform:translateX(14px) translateY(-6px)}100%{transform:translateX(-14px)}}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes slide{0%{transform:translate(-16px,-14px)}100%{transform:translate(16px,14px)}}
+@keyframes swing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.anim-wiggle img{animation:wiggle .5s 3}.anim-jump img{animation:jump .55s 3}.anim-run img{animation:run .45s 4}.anim-spin img{animation:spin .8s 2}.anim-slide img{animation:slide .6s 3 alternate}.anim-swing img{animation:swing .6s 4;transform-origin:top center}
+.again{display:block;margin:22px auto 0;border:5px solid #fff;background:#845ef7;border-radius:50%;width:92px;height:92px;cursor:pointer;box-shadow:0 8px 20px rgba(90,50,140,.3)}
+.again img{width:58px;height:58px}.row{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.slot{width:86px;height:86px;border-radius:24px;background:rgba(255,255,255,.65);border:4px dashed #b197fc;display:flex;align-items:center;justify-content:center}
+.slot img{width:72px;height:72px;object-fit:contain}.slot.filled{border-style:solid;border-color:#51cf66;background:#fff}
+.lunchbox{text-align:center;margin-top:16px}.lunchbox img{width:min(300px,70vw);transition:transform .6s}.lunchbox.closed img{transform:scale(.92);filter:brightness(.92)}
+.heart{position:fixed;font-size:0;width:26px;height:26px;pointer-events:none;z-index:9}
+@media(max-width:480px){.ulla{width:82px;height:82px}.grid{grid-template-columns:repeat(2,1fr)}.tile img{height:96px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.board{background:#fff;border:5px solid #fff;border-radius:28px;margin-top:16px;padding:10px;box-shadow:0 8px 22px rgba(90,50,140,.18);text-align:center}
+.board svg{width:min(420px,88vw);height:auto;display:block;margin:0 auto}
+.scene{text-align:center;margin-top:16px}.scene img{width:min(300px,72vw);height:210px;object-fit:cover;border-radius:28px;border:5px solid #fff;box-shadow:0 8px 22px rgba(90,50,140,.2)}
+.scene img.motif{object-fit:contain;background:#fff;padding:14px}
+.part{transition:opacity .6s}.part.off{opacity:.08}
+</style></head>
+<body><main class="wrap">
+<div class="top"><img class="ulla" src="bilder/scene-ulla-close.png" alt="Ulla the owl teacher"><div class="bubble" id="bubble"></div></div>
+<div class="board" id="board"></div><div class="grid" id="grid"></div><button class="again" id="again" aria-label="Play again"><img src="motiv/pil.svg" alt=""></button>
+</main><script>
+const $=s=>document.querySelector(s);
+function say(slug,text){const b=$('#bubble');if(b)b.textContent=text;try{const a=new Audio('rost/'+slug+'.mp3');a.play().catch(()=>{});}catch(e){}}
+function praise(p){say(p[0],p[1]);}
+function celebrate(el){if(!el)return;el.classList.add('done');}
+
+const PICS=[{"board": "<svg viewBox=\"0 0 200 160\"><g id=\"part-rays\" class=\"part off\" stroke=\"#f5a623\" stroke-width=\"7\" stroke-linecap=\"round\"><path d=\"M100 8 V28\"/><path d=\"M100 132 V152\"/><path d=\"M28 80 H48\"/><path d=\"M152 80 H172\"/><path d=\"M48 28 L62 42\"/><path d=\"M152 28 L138 42\"/><path d=\"M48 132 L62 118\"/><path d=\"M152 132 L138 118\"/></g><circle id=\"part-circle\" class=\"part off\" cx=\"100\" cy=\"80\" r=\"42\" fill=\"#ffd93d\" stroke=\"rgba(60,30,10,.25)\" stroke-width=\"4\"/></svg>", "finish": ["v10206", "Look! The sun!"], "tiles": [{"label": "Rays", "img": "motiv/stralar.svg", "v": "v10205", "say": "Then, the rays.", "anim": "wiggle"}, {"label": "Circle", "img": "motiv/cirkel.svg", "v": "v10188", "say": "Circle.", "anim": "wiggle"}, {"label": "Draw", "img": "motiv/rita.svg", "v": "v10182", "say": "Draw.", "anim": "wiggle"}], "steps": [{"tile": 1, "part": "part-circle", "prompt": ["v10204", "First, a circle."], "done": ["v10188", "Circle."]}, {"tile": 0, "part": "part-rays", "prompt": ["v10205", "Then, the rays."], "done": ["v10185", "Sun."]}]}, {"board": "<svg viewBox=\"0 0 200 160\"><path id=\"part-stem\" class=\"part off\" d=\"M100 152 C100 116 100 92 100 66\" fill=\"none\" stroke=\"#2f9e44\" stroke-width=\"9\" stroke-linecap=\"round\"/><g id=\"part-petals\" class=\"part off\" fill=\"#ff8fab\" stroke=\"rgba(60,30,10,.25)\" stroke-width=\"3\"><ellipse cx=\"100\" cy=\"22\" rx=\"14\" ry=\"20\"/><ellipse cx=\"66\" cy=\"48\" rx=\"20\" ry=\"14\"/><ellipse cx=\"134\" cy=\"48\" rx=\"20\" ry=\"14\"/><ellipse cx=\"78\" cy=\"72\" rx=\"16\" ry=\"12\"/><ellipse cx=\"122\" cy=\"72\" rx=\"16\" ry=\"12\"/><circle cx=\"100\" cy=\"50\" r=\"16\" fill=\"#ffd93d\"/></g><path id=\"part-leaf\" class=\"part off\" d=\"M100 116 C76 116 62 102 60 84 C82 84 96 96 100 116 Z\" fill=\"#51cf66\" stroke=\"rgba(60,30,10,.25)\" stroke-width=\"3\"/></svg>", "finish": ["v10210", "Look! The flower!"], "tiles": [{"label": "Petals", "img": "motiv/kronblad.svg", "v": "v10208", "say": "Then, the petals.", "anim": "wiggle"}, {"label": "Leaf", "img": "motiv/lov.svg", "v": "v10209", "say": "Then, the leaf.", "anim": "wiggle"}, {"label": "Stem", "img": "motiv/stjalk.svg", "v": "v10207", "say": "First, the stem.", "anim": "wiggle"}], "steps": [{"tile": 2, "part": "part-stem", "prompt": ["v10207", "First, the stem."], "done": ["v10207", "First, the stem."]}, {"tile": 0, "part": "part-petals", "prompt": ["v10208", "Then, the petals."], "done": ["v10208", "Then, the petals."]}, {"tile": 1, "part": "part-leaf", "prompt": ["v10209", "Then, the leaf."], "done": ["v10186", "Flower."]}]}];const INTRO=["v10203", "Draw with me!"];const PRAISE=["v10223", "You made a picture!"];const MODEL=["v10194", "Watch me. Like this."];const TOGETHER=["v10195", "Let's make it together."];
+let r=0,pos=0,miss=0,busy=false;
+function render(){pos=0;miss=0;const pic=PICS[r];
+ $('#board').innerHTML=pic.board;
+ const g=$('#grid');g.innerHTML='';
+ pic.tiles.forEach((t,i)=>{const b=document.createElement('button');b.className='tile';b.dataset.i=i;b.setAttribute('aria-label',t.label);
+  b.innerHTML='<img src="'+t.img+'" alt="'+t.label+'"><span>'+t.label+'</span>';b.onclick=()=>tap(b,i);g.appendChild(b);});
+ say(pic.steps[0].prompt[0],pic.steps[0].prompt[1]);
+ if(r===0)setTimeout(support,900);}
+function support(){document.querySelectorAll('.tile').forEach(x=>x.classList.remove('glow'));
+ const want=PICS[r].steps[pos];if(!want)return;
+ const el=document.querySelectorAll('.tile')[want.tile];el.classList.remove('dim');el.classList.add('glow');}
+function tap(el,i){if(busy)return;const pic=PICS[r],step=pic.steps[pos];
+ if(i===step.tile){busy=true;celebrate(el);el.classList.add('anim-wiggle');
+   const part=document.getElementById(step.part);if(part)part.classList.remove('off');
+   say(step.done[0],step.done[1]);pos++;miss=0;
+   if(pos>=pic.steps.length){setTimeout(()=>{say(pic.finish[0],pic.finish[1]);busy=false;
+     setTimeout(()=>{r++;if(r>=PICS.length){praise(PRAISE);r=0;}render();},2200);},1500);}
+   else setTimeout(()=>{busy=false;say(pic.steps[pos].prompt[0],pic.steps[pos].prompt[1]);
+     if(r===0)setTimeout(support,900);},1600);
+   return;}
+ miss++;el.classList.add('anim-wiggle');
+ if(miss===1){el.classList.add('dim');setTimeout(()=>say(step.prompt[0],step.prompt[1]),700);}
+ else if(miss===2){say(MODEL[0],MODEL[1]);setTimeout(support,800);}
+ else{say(TOGETHER[0],TOGETHER[1]);setTimeout(support,800);}
+}
+$('#again').onclick=()=>{r=0;render();};
+say(INTRO[0],INTRO[1]);setTimeout(render,1900);
+
+</script></body></html>

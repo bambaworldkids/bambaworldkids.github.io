@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Meet the Stage — Bamba School</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Verdana,Arial,sans-serif;background:linear-gradient(180deg,#ffe3ec,#fff3d6 55%,#d3f9d8);min-height:100vh;color:#4a2c6d}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 30px}.top{display:flex;align-items:center;gap:12px}.ulla{width:104px;height:104px;object-fit:cover;object-position:78% 32%;border-radius:50%;border:5px solid #fff;box-shadow:0 6px 18px rgba(90,50,140,.25);flex:0 0 auto;background:#fff}
+.bubble{background:#fff;border-radius:26px;padding:16px 18px;font-size:clamp(20px,5vw,30px);font-weight:bold;line-height:1.25;box-shadow:0 6px 18px rgba(90,50,140,.16);position:relative;min-height:76px;display:flex;align-items:center;flex:1}
+.bubble:before{content:"";position:absolute;left:-12px;top:38px;border:7px solid transparent;border-right-color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin-top:20px}
+.tile{border:5px solid #fff;background:#fff;border-radius:30px;padding:14px 8px 10px;cursor:pointer;box-shadow:0 8px 20px rgba(90,50,140,.18);text-align:center;transition:transform .25s,opacity .4s,filter .4s;font-family:inherit;position:relative}
+.tile img{width:100%;height:118px;object-fit:contain;pointer-events:none}.tile .char{object-fit:cover;border-radius:22px}
+.tile span{display:block;font-size:21px;font-weight:bold;color:#5b3a8e;margin-top:6px}
+.tile:active{transform:scale(.96)}.tile.dim{opacity:.35;filter:saturate(.4)}.tile.glow{outline:6px solid #ffd93d;animation:bounce .7s infinite alternate}
+.tile.done{outline:6px solid #51cf66;background:#eaffef}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+@keyframes wiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-30px)}}
+@keyframes bowanim{0%,100%{transform:rotate(0) translateY(0)}50%{transform:rotate(9deg) translateY(12px)}}
+@keyframes floatup{from{transform:translateY(0);opacity:1}to{transform:translateY(-130px);opacity:0}}
+.anim-wiggle img{animation:wiggle .5s 3}.anim-jump img{animation:jump .55s 3}.anim-bow img{animation:bowanim .8s 3}
+.again{display:block;margin:22px auto 0;border:5px solid #fff;background:#845ef7;border-radius:50%;width:92px;height:92px;cursor:pointer;box-shadow:0 8px 20px rgba(90,50,140,.3)}
+.again img{width:58px;height:58px}
+.row{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap;align-items:center}
+.slot{width:96px;height:96px;border-radius:24px;background:rgba(255,255,255,.65);border:4px dashed #b197fc;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.slot img{width:62px;height:62px;object-fit:cover;border-radius:16px}.slot .mot{object-fit:contain}.slot small{font-weight:bold;color:#5b3a8e;font-size:14px}
+.slot.filled{border-style:solid;border-color:#51cf66;background:#fff}
+.stage-scene{position:relative;margin-top:18px;border:5px solid #fff;border-radius:30px;overflow:hidden;background:linear-gradient(180deg,#3b4a8f,#7b6fd6 60%,#c5a3e0);box-shadow:0 8px 22px rgba(90,50,140,.25);padding:26px 54px 16px}
+.stage-scene:before,.stage-scene:after{content:"";position:absolute;top:0;bottom:0;width:46px;background:repeating-linear-gradient(90deg,#ff6b9d 0 12px,#e64980 12px 24px);z-index:2}
+.stage-scene:before{left:0;border-radius:0 0 26px 0}.stage-scene:after{right:0;border-radius:0 0 0 26px}
+.sky-mot{position:absolute;width:64px;height:64px;z-index:1}
+.actors{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;position:relative;z-index:3}
+.floor{height:26px;margin:14px -40px -16px;background:repeating-linear-gradient(90deg,#e8b06a 0 44px,#d99a4e 44px 88px);position:relative;z-index:1}
+.badge{position:absolute;top:6px;right:6px;width:44px!important;height:44px!important}
+.gangrow{display:none;gap:8px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.gangrow.show{display:flex}.gangrow figure{margin:0;text-align:center;width:82px}
+.gangrow img{width:82px;height:82px;object-fit:cover;border-radius:22px;border:4px solid #fff;box-shadow:0 6px 14px rgba(90,50,140,.2)}
+.gangrow figcaption{font-weight:bold;color:#5b3a8e;font-size:14px;margin-top:3px}
+.gangrow.bowing img{animation:bowanim .8s 3}
+.heart{position:fixed;width:30px;height:30px;pointer-events:none;z-index:9;animation:floatup 1.8s ease-out forwards}
+.big-one{max-width:300px;margin:20px auto 0;display:block;width:100%}
+@media(max-width:480px){.ulla{width:82px;height:82px}.grid{grid-template-columns:repeat(2,1fr)}.tile img{height:96px}.stage-scene{padding:20px 40px 12px}.actors{gap:8px}.actors .tile span{font-size:16px}.actors .tile img{height:82px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><main class="wrap">
+<div class="top"><img class="ulla" src="bilder/scene-ulla-close.png" alt="Ulla the owl teacher"><div class="bubble" id="bubble"></div></div>
+<div class="grid" id="grid"><button class="tile" data-v="v13274" data-t="Stage." aria-label="Stage"><img src="motiv/scen.svg" alt="Stage"><span>Stage</span></button><button class="tile" data-v="v13275" data-t="Curtain." aria-label="Curtain"><img src="motiv/rida.svg" alt="Curtain"><span>Curtain</span></button><button class="tile" data-v="v13276" data-t="Actor." aria-label="Actor"><img src="motiv/skadespelare.svg" alt="Actor"><span>Actor</span></button><button class="tile" data-v="v13277" data-t="Costume." aria-label="Costume"><img src="motiv/kostym.svg" alt="Costume"><span>Costume</span></button><button class="tile" data-v="v13278" data-t="Bow." aria-label="Bow"><img src="motiv/buga.svg" alt="Bow"><span>Bow</span></button><button class="tile" data-v="v13279" data-t="Clap." aria-label="Clap"><img src="motiv/klappa.svg" alt="Clap"><span>Clap</span></button><button class="tile" data-v="v13280" data-t="Show." aria-label="Show"><img src="motiv/show.svg" alt="Show"><span>Show</span></button><button class="tile" data-v="v13281" data-t="Star." aria-label="Star"><img src="motiv/stjarna.svg" alt="Star"><span>Star</span></button></div>
+<button class="again" id="again" aria-label="Play again"><img src="motiv/pil.svg" alt=""></button>
+</main><script>const $=s=>document.querySelector(s);
+function say(slug,text){const b=$('#bubble');if(b)b.textContent=text;try{const a=new Audio('rost/'+slug+'.mp3');const p=a.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}}
+function hearts(){for(let i=0;i<7;i++){const h=document.createElement('img');h.src='motiv/hjarta.svg';h.className='heart';h.style.left=(12+i*12)+'%';h.style.bottom='18%';document.body.appendChild(h);setTimeout(()=>h.remove(),1900);}}
+
+let seen=new Set();
+function start(){seen=new Set();document.querySelectorAll('.tile').forEach(t=>t.classList.remove('done','anim-wiggle'));say('v13273','Welcome to the stage!');}
+document.querySelectorAll('.tile').forEach(t=>{t.onclick=()=>{say(t.dataset.v,t.dataset.t);t.classList.remove('anim-wiggle');void t.offsetWidth;t.classList.add('anim-wiggle','done');seen.add(t.dataset.v);
+ if(seen.size===8){setTimeout(()=>{say('v13284','Hooray! What a lovely show!');hearts();},1100);}};});
+$('#again').onclick=start;start();
+</script></body></html>

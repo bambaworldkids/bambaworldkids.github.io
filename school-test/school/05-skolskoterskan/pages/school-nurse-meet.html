@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Nurse's Room</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Verdana,Geneva,sans-serif;background:linear-gradient(180deg,#fff4e0,#e7f5ff 55%,#e6fcf5);color:#4a3b5c;min-height:100vh}
+header{display:flex;align-items:center;gap:12px;padding:12px 16px 4px;max-width:980px;margin:0 auto}
+header .ulla,header .bibo{width:104px;height:104px;object-fit:cover;border-radius:28px;border:4px solid #fff;box-shadow:0 4px 14px rgba(90,60,120,.18);cursor:pointer}
+h1{font-size:clamp(24px,5vw,40px);margin:0;line-height:1.15}
+.sub{font-size:clamp(15px,3vw,20px);margin:6px 0 0;color:#6b5b8a}
+main{max-width:980px;margin:0 auto;padding:12px 16px 28px}
+.stage{background:rgba(255,255,255,.85);border:4px solid #fff;border-radius:32px;min-height:215px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;box-shadow:0 6px 20px rgba(90,60,120,.14);text-align:center}
+.stage img.big{width:min(185px,50vw);height:min(185px,50vw);object-fit:contain}
+.stage img.big.face{object-fit:cover;border-radius:30px}
+.stage .word{font-size:clamp(30px,7vw,48px);font-weight:bold}
+.stage .line{font-size:clamp(17px,4vw,24px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:14px;margin-top:16px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.tile{border:4px solid #fff;background:#fff;border-radius:28px;padding:12px 8px;min-height:150px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:0 5px 16px rgba(90,60,120,.15);font-family:inherit;color:inherit;transition:transform .18s,opacity .3s}
+.tile:active{transform:scale(.96)}
+.tile img{width:92px;height:92px;object-fit:contain;pointer-events:none}
+.tile img.face{object-fit:cover;border-radius:22px}
+.tile span{font-size:21px;font-weight:bold;pointer-events:none}
+.tile.dim{opacity:.38}
+.tile.glow{outline:6px solid #ffd43b;animation:pulse 1s ease-in-out infinite}
+.tile.softglow{outline:5px solid #ffe8a3}
+.tile.good{outline:6px solid #69db7c;background:#ebfbee}
+.tile.picked{outline:6px solid #74c0fc;background:#e7f5ff}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-26px)}}
+.hopping{animation:hop .55s ease-in-out 2}
+@media(max-width:560px){.choices{gap:9px}.tile{min-height:128px}.tile img{width:72px;height:72px}header .ulla,header .bibo{width:76px;height:76px}}
+.listen{display:flex;justify-content:center;margin-top:16px}
+.listen .tile{min-width:min(320px,86vw);min-height:104px;background:#fff3bf}
+.listen .tile img{width:64px;height:64px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+nav a{text-decoration:none;color:inherit}
+nav .tile{min-height:112px;width:100%}
+nav .tile img{width:58px;height:58px}
+nav .tile span{font-size:16px}
+nav .here{outline:6px solid #b197fc;background:#f3f0ff}
+.audience{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px}
+.audience img{width:64px;height:64px;object-fit:cover;border-radius:18px;border:3px solid #fff}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.dots i{width:16px;height:16px;border-radius:50%;background:#dee2e6;display:block}
+.dots i.on{background:#69db7c}
+.squares{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.square{min-height:130px;border:5px solid #fff;border-radius:28px;cursor:pointer;box-shadow:0 5px 16px rgba(90,60,120,.18);display:flex;align-items:center;justify-content:center}
+.square img{width:78px;height:78px;object-fit:cover;border-radius:20px;pointer-events:none}
+.square.dim{opacity:.38}.square.glow{outline:7px solid #ffd43b;animation:pulse 1s ease-in-out infinite}
+.square.softglow{outline:5px solid #fff3bf}.square.good{outline:7px solid #69db7c}
+.ring{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+@media(max-width:560px){.ring{grid-template-columns:repeat(2,1fr)}nav{grid-template-columns:repeat(2,1fr)}}</style></head><body>
+<header><img class="ulla" id="ullaTile" src="../bilder/scene-ulla-close.png" alt="Ulla the teacher">
+<div><h1>The Nurse's Room</h1><p class="sub">A kind and quiet room.</p></div>
+<img class="bibo" src="../bilder/bibo.jpg" alt="Bibo the bus, side view"></header>
+<main>
+<section class="stage"><img class="big" id="stageImg" src="../motiv/nurse-nurse.svg" alt="">
+<div class="word" id="stageWord">nurse</div>
+<div class="line" id="stageLine">Welcome to the nurse's room.</div>
+<div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></section>
+<div class="grid" id="grid"></div>
+<nav aria-label="School room">
+ <a href="school-nurse-meet.html"><button class="tile here" type="button"><img src="../motiv/nurse-nurse.svg" alt=""><span>Meet</span></button></a>
+ <a href="school-nurse-check.html"><button class="tile" type="button"><img src="../motiv/nurse-measure.svg" alt=""><span>Check</span></button></a>
+ <a href="school-nurse-plaster.html"><button class="tile" type="button"><img src="../motiv/nurse-plaster.svg" alt=""><span>Plaster</span></button></a>
+ <a href="school-nurse-missions.html"><button class="tile" type="button"><img src="../motiv/nurse-kind.svg" alt=""><span>Missions</span></button></a>
+</nav>
+<div class="audience" aria-label="The gang"><img src="../bilder/bamba.jpg" alt="Bamba"><img src="../bilder/bibo.jpg" alt="Bibo"><img src="../bilder/zini.jpg" alt="Zini"><img src="../bilder/momo.jpg" alt="Momo"><img src="../bilder/fifi.jpg" alt="Fifi"><img src="../bilder/didi.jpg" alt="Didi"><img src="../bilder/toto.jpg" alt="Toto"></div>
+</main>
+<script>
+var queue=[],playing=false;
+function say(list){if(!list)return;if(typeof list==='string')list=[list];queue=queue.concat(list);next();}
+function next(){if(playing||!queue.length)return;playing=true;var slug=queue.shift();
+ try{var a=new Audio('../rost/'+slug+'.mp3');var done=false;
+  var finish=function(){if(done)return;done=true;playing=false;next();};
+  a.addEventListener('ended',finish);a.addEventListener('error',finish);
+  var p=a.play();if(p&&p.catch)p.catch(finish);setTimeout(finish,6000);
+ }catch(e){playing=false;next();}}
+function setStage(img,word,line,face){var i=document.getElementById('stageImg');if(img){i.src=img;i.className='big'+(face?' face':'');}
+ if(word!==null)document.getElementById('stageWord').textContent=word;
+ if(line!==null)document.getElementById('stageLine').textContent=line;}
+function markDots(n,total){var d=document.querySelectorAll('#dots i');d.forEach(function(x,i){x.className=i<n?'on':'';});}
+function makeTile(img,label,face){var b=document.createElement('button');b.type='button';b.className='tile';
+ b.innerHTML='<img '+(face?'class="face" ':'')+'src="'+img+'" alt=""><span>'+label+'</span>';return b;}
+/* 3-step ladder: 1 dim+say again, 2 model shows, 3 do together. Never ends on a miss. */
+function ladder(tries,el,targets,lines,repeat,show){tries++;
+ if(tries===1){el.classList.add('dim');setStage(null,null,lines[0]);say([lines[3]].concat(repeat||[]));}
+ else if(tries===2){el.classList.add('dim');targets.forEach(function(t){t.classList.add('glow');});
+  setStage(null,null,lines[1]);say([lines[4]].concat(show||[]));}
+ else{targets.forEach(function(t){t.classList.add('glow');});
+  setStage(null,null,lines[2]);say([lines[5]]);}
+ return tries;}
+
+document.getElementById('ullaTile').addEventListener('click',function(){say(['v15773']);});
+var TILES=[{"img": "../motiv/nurse-nurse.svg", "label": "nurse", "voices": ["v15775", "v15788"], "line": "The nurse helps us feel better."}, {"img": "../motiv/nurse-help.svg", "label": "help", "voices": ["v15776", "v15789"], "line": "Ulla can help you."}, {"img": "../motiv/nurse-tall.svg", "label": "tall", "voices": ["v15777", "v15790"], "line": "You are growing tall!"}, {"img": "../motiv/nurse-measure.svg", "label": "measure", "voices": ["v15778", "v15791"], "line": "We measure how tall you are."}, {"img": "../motiv/nurse-ear.svg", "label": "ear", "voices": ["v15779", "v15792"], "line": "We listen with our ears."}, {"img": "../motiv/nurse-whisper.svg", "label": "whisper", "voices": ["v15780", "v15793"], "line": "A soft, quiet whisper."}, {"img": "../motiv/nurse-plaster.svg", "label": "plaster", "voices": ["v15781", "v15794"], "line": "A plaster helps a little scrape."}, {"img": "../motiv/nurse-kind.svg", "label": "kind", "voices": ["v15787", "v15795"], "line": "Kind words help too."}],seen={};
+var box=document.getElementById('grid');
+TILES.forEach(function(t){var b=makeTile(t.img,t.label);b.setAttribute('data-word',t.label);
+ b.addEventListener('click',function(){setStage(t.img,t.label,t.line);say(t.voices);
+  if(!seen[t.label]){seen[t.label]=1;markDots(Object.keys(seen).length,8);
+   if(Object.keys(seen).length===8)say(['v15796','v15797']);}});
+ box.appendChild(b);});
+say(['v15773','v15774']);
+</script></body></html>
